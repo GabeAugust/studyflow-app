@@ -603,6 +603,23 @@ def repetir_metas(usuario_id):
         conn.close()
 
 
+# --- Dias com registro (para a sequência). ---
+
+def dias_com_registro(usuario_id, hoje_iso):
+    """Os dias distintos (texto AAAA-MM-DD) em que a pessoa registrou estudo, até hoje. Todo o histórico."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        linhas = conn.execute(
+            "SELECT DISTINCT dia FROM registros WHERE usuario_id = ? AND dia <= ?", (usuario_id, hoje_iso)
+        ).fetchall()
+        return [l[0] for l in linhas]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
 # --- Tempo livre. Sempre pelo usuario_id da sessão. ---
 
 def ler_tempo_livre(usuario_id):
