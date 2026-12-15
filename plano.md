@@ -376,7 +376,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 10 | API: matérias | Dev Back | 4 | pronta | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
 | 11 | Tela: matérias | Dev Front | 9, 10 | pronta | [#12](https://github.com/GabeAugust/studyflow-app/pull/12) |
 | 12 | API: metas | Dev Back | 10 | pronta | [#11](https://github.com/GabeAugust/studyflow-app/pull/11) |
-| 13 | Tela: metas | Dev Front | 11, 12 | fazendo | — |
+| 13 | Tela: metas | Dev Front | 11, 12 | pronta | [#14](https://github.com/GabeAugust/studyflow-app/pull/14) |
 | 14 | API: repetir metas | Dev Back | 12 | em teste | [#13](https://github.com/GabeAugust/studyflow-app/pull/13) |
 | 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
 | 16 | API: tempo livre | Dev Back | 4 | a fazer | — |
@@ -584,10 +584,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos da 6.7 aparecem iguais ao briefing, menos os de repetir. "Semana de {dd/mm} a {dd/mm}" usa as datas da API.
-- [ ] Tempo aparece como "45 min", "1 h" e "1 h 30 min".
-- [ ] Sem matérias, aparece "Cadastre uma matéria antes de criar metas." e não dá para criar meta.
-- [ ] Marcar e desmarcar uma tarefa muda a etiqueta "Concluída" na hora.
+- [x] Todos os textos da 6.7 aparecem iguais ao briefing, menos os de repetir. "Semana de {dd/mm} a {dd/mm}" usa as datas da API.
+- [x] Tempo aparece como "45 min", "1 h" e "1 h 30 min".
+- [x] Sem matérias, aparece "Cadastre uma matéria antes de criar metas." e não dá para criar meta.
+- [x] Marcar e desmarcar uma tarefa muda a etiqueta "Concluída" na hora.
 
 #### 14. API: repetir metas
 
