@@ -378,7 +378,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 12 | API: metas | Dev Back | 10 | pronta | [#11](https://github.com/GabeAugust/studyflow-app/pull/11) |
 | 13 | Tela: metas | Dev Front | 11, 12 | pronta | [#14](https://github.com/GabeAugust/studyflow-app/pull/14) |
 | 14 | API: repetir metas | Dev Back | 12 | pronta | [#13](https://github.com/GabeAugust/studyflow-app/pull/13) |
-| 15 | Tela: repetir metas | Dev Front | 13, 14 | em teste | [#15](https://github.com/GabeAugust/studyflow-app/pull/15) |
+| 15 | Tela: repetir metas | Dev Front | 13, 14 | pronta | [#15](https://github.com/GabeAugust/studyflow-app/pull/15) |
 | 16 | API: tempo livre | Dev Back | 4 | em teste | [#16](https://github.com/GabeAugust/studyflow-app/pull/16) |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | a fazer | — |
 | 18 | API: registros | Dev Back | 12 | a fazer | — |
@@ -614,8 +614,8 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Com metas na semana passada, aparece "Metas da semana passada copiadas." e a lista atualiza.
-- [ ] Sem metas na semana passada, aparece "A semana passada não tem metas para copiar."
+- [x] Com metas na semana passada, aparece "Metas da semana passada copiadas." e a lista atualiza.
+- [x] Sem metas na semana passada, aparece "A semana passada não tem metas para copiar."
 
 #### 16. API: tempo livre
 
