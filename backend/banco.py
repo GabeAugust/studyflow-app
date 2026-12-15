@@ -296,6 +296,19 @@ def apagar_sessao_usuario(hash_sessao):
         conn.close()
 
 
+def apagar_usuario(usuario_id):
+    """Apaga a conta. O banco apaga o resto em cascata (sessões, matérias, metas, tempo livre, registros)."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute("DELETE FROM usuarios WHERE id = ?", (usuario_id,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
 def usuario_por_email(email):
     """Devolve (id, nome, email, senha_hash) da conta com esse e-mail, ou None."""
     criar_tabelas()
