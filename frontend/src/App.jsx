@@ -16,7 +16,7 @@ const TITULO_INICIAL = "StudyFlow: seus estudos de TI organizados";
 // Telas do app: título da aba (briefing) e o que aparece dentro do menu.
 // As telas ainda não feitas mostram só o título.
 const TELAS_DO_APP = {
-  "/hoje": { titulo: "Hoje no StudyFlow", render: (nome) => <Hoje nome={nome} /> },
+  "/hoje": { titulo: "Hoje no StudyFlow", render: () => <Hoje /> },
   "/metas": { titulo: "Metas da semana", render: () => <Metas /> },
   "/materias": { titulo: "Suas matérias e cursos", render: () => <Materias /> },
   "/progresso": { titulo: "Seu progresso", render: () => <Progresso /> },

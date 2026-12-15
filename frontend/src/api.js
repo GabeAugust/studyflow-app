@@ -334,3 +334,17 @@ export async function lerProgresso() {
     return { estado: "falha" };
   }
 }
+
+// Plano de hoje: nome, estado, tempo livre, blocos, tarefas e sequência.
+// Devolve { estado: "ok", dados } ou { estado: "falha" }.
+export async function lerHoje() {
+  try {
+    const resposta = await chamarApi("/api/hoje");
+    if (resposta.status !== 200) return { estado: "falha" };
+    const dados = await resposta.json();
+    const certo = typeof dados.estado === "string" && Array.isArray(dados.blocos) && Array.isArray(dados.tarefas) && typeof dados.sequencia === "number";
+    return certo ? { estado: "ok", dados } : { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
