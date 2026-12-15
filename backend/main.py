@@ -8,6 +8,7 @@ from starlette.exceptions import HTTPException
 
 import banco
 import conta
+import materias
 
 MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_EXCLUIDO = "Pronto. Se este e-mail estava na lista, os dados foram apagados."
@@ -30,6 +31,7 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(conta.router)
+app.include_router(materias.router)
 
 
 erro = conta.erro  # todo erro tem o formato {"erro", "mensagem"}
