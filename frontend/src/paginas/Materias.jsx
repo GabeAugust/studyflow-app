@@ -145,7 +145,7 @@ export default function Materias() {
 
           <label htmlFor="materia-nome">Nome</label>
           <input
-            id="materia-nome" type="text" maxLength={60} placeholder="Banco de Dados"
+            id="materia-nome" type="text" placeholder="Banco de Dados"
             ref={campoNome} value={form.nome} onChange={(e) => mudar("nome", e.target.value)}
             aria-invalid={erroForm && erroForm.campo === "nome" ? true : undefined}
             aria-describedby={erroForm && erroForm.campo === "nome" ? "erro-materia-nome" : undefined}
