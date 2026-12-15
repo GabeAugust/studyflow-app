@@ -136,6 +136,16 @@ def criar_tabelas():
                 chave TEXT NOT NULL,
                 feito_em TEXT NOT NULL
             )""")
+        # Matérias de cada pessoa. Apagar a conta apaga as matérias (CASCADE).
+        conn.execute(f"""
+            CREATE TABLE IF NOT EXISTS materias (
+                id {chave},
+                usuario_id BIGINT NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
+                nome TEXT NOT NULL,
+                tipo TEXT NOT NULL,
+                cor TEXT NOT NULL,
+                criado_em TEXT NOT NULL
+            )""")
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -273,6 +283,75 @@ def apagar_erros_de_login(chave):
     try:
         conn.execute("DELETE FROM tentativas_login WHERE chave = ?", (chave,))
         conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+# --- Matérias. Toda consulta filtra por usuario_id (dono dos dados). ---
+
+def listar_materias(usuario_id):
+    """Matérias da pessoa, da mais antiga para a mais nova."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        return conn.execute(
+            "SELECT id, nome, tipo, cor FROM materias WHERE usuario_id = ? ORDER BY id", (usuario_id,)
+        ).fetchall()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_materia(usuario_id, nome, tipo, cor):
+    """Cria a matéria e devolve o id."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "INSERT INTO materias (usuario_id, nome, tipo, cor, criado_em) VALUES (?, ?, ?, ?, ?) RETURNING id",
+            (usuario_id, nome, tipo, cor, agora()),
+        )
+        id_novo = cur.fetchone()[0]
+        conn.commit()
+        return id_novo
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def editar_materia(usuario_id, materia_id, nome, tipo, cor):
+    """True se a matéria é dessa pessoa e foi editada; False se não existe ou é de outra."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "UPDATE materias SET nome = ?, tipo = ?, cor = ? WHERE id = ? AND usuario_id = ? RETURNING id",
+            (nome, tipo, cor, materia_id, usuario_id),
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_materia(usuario_id, materia_id):
+    """True se a matéria era dessa pessoa e foi apagada; False se não existe ou é de outra."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "DELETE FROM materias WHERE id = ? AND usuario_id = ? RETURNING id", (materia_id, usuario_id)
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
     except Exception as e:
         falhou(e)
     finally:

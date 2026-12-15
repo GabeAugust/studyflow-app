@@ -451,6 +451,8 @@ Texto da página (texto exato):
 | Página não encontrada | Página não encontrada. |
 | Link | Voltar ao início |
 | Item de outra pessoa ou apagado | Não encontramos este item. |
+| Falha ao conferir se a pessoa está logada (vale para todas as telas do app) | Não foi possível abrir o StudyFlow agora. Tente de novo. |
+| Botão dessa falha | Tentar de novo |
 
 ### 6.15 Compartilhamento
 

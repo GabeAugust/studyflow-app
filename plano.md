@@ -372,10 +372,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | pronta | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | pronta | [#6](https://github.com/GabeAugust/studyflow-app/pull/6) |
 | 8 | Tela: entrar | Dev Front | 6, 7 | pronta | [#8](https://github.com/GabeAugust/studyflow-app/pull/8) |
-| 9 | Menu do app e acesso com sessão | Dev Front | 8 | fazendo | — |
-| 10 | API: matérias | Dev Back | 4 | em teste | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
+| 9 | Menu do app e acesso com sessão | Dev Front | 8 | em teste | [#10](https://github.com/GabeAugust/studyflow-app/pull/10) |
+| 10 | API: matérias | Dev Back | 4 | pronta | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
 | 11 | Tela: matérias | Dev Front | 9, 10 | a fazer | — |
-| 12 | API: metas | Dev Back | 10 | a fazer | — |
+| 12 | API: metas | Dev Back | 10 | fazendo | — |
 | 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
 | 14 | API: repetir metas | Dev Back | 12 | a fazer | — |
 | 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
@@ -540,9 +540,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Criar, listar, editar e apagar funcionam, com os erros da tabela 6.5 (nome vazio, 61 caracteres, tipo ou cor fora da lista).
-- [ ] Teste de duas contas: B não vê, não edita e não apaga matéria de A, trocando o id. Tudo dá `404` e nada muda.
-- [ ] Sem sessão, todas as rotas dão `401`.
+- [x] Criar, listar, editar e apagar funcionam, com os erros da tabela 6.5 (nome vazio, 61 caracteres, tipo ou cor fora da lista).
+- [x] Teste de duas contas: B não vê, não edita e não apaga matéria de A, trocando o id. Tudo dá `404` e nada muda.
+- [x] Sem sessão, todas as rotas dão `401`.
 
 #### 11. Tela: matérias
 
