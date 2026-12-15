@@ -33,6 +33,7 @@ Nunca coloque o endereço real do banco no código nem no GitHub.
 - `POST /api/conta`: cria a conta (nome, e-mail, senha) e já entra (cookie `sessao`).
 - `GET /api/conta`: nome e e-mail de quem está logado (`401 sem_sessao` sem sessão).
 - `DELETE /api/sessao`: sai (`204`, também sem sessão).
+- `GET` e `PUT /api/tempo-livre`: minutos livres de segunda a domingo (`{dias: [7 inteiros de 0 a 720]}`; `{dias: null}` se nunca salvou).
 - `POST /api/exclusao`: apaga um e-mail da lista de espera do teste.
 
 Qualquer outra rota de `/api/*` responde `404`. `POST`, `PUT` e `PATCH` sem `Content-Type: application/json`, ou com JSON quebrado, respondem `422 dados_invalidos`. Toda resposta de `/api/*` leva `Cache-Control: no-store`, e todo erro tem o formato `{"erro": "...", "mensagem": "..."}`.
@@ -74,3 +75,11 @@ Pare a API e apague o arquivo. Ele volta vazio, com o formato novo, na próxima 
 ```bash
 rm studyflow.db
 ```
+
+## Testes automáticos
+
+```bash
+.venv/bin/python -m unittest discover -s tests
+```
+
+Rodam no SQLite, num banco temporário (não mexem no `studyflow.db`), com contas `@exemplo.com` e senha sorteada na hora.

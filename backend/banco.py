@@ -161,6 +161,13 @@ def criar_tabelas():
                 concluida INTEGER NOT NULL DEFAULT 0,
                 criado_em TEXT NOT NULL
             )""")
+        # Tempo livre por dia da semana (minutos): uma linha por pessoa.
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS tempo_livre (
+                usuario_id BIGINT PRIMARY KEY REFERENCES usuarios (id) ON DELETE CASCADE,
+                seg INTEGER NOT NULL, ter INTEGER NOT NULL, qua INTEGER NOT NULL, qui INTEGER NOT NULL,
+                sex INTEGER NOT NULL, sab INTEGER NOT NULL, dom INTEGER NOT NULL
+            )""")
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -560,6 +567,43 @@ def repetir_metas(usuario_id):
                 copiadas += 1
         conn.commit()
         return copiadas
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+# --- Tempo livre. Sempre pelo usuario_id da sessão. ---
+
+def ler_tempo_livre(usuario_id):
+    """Os 7 valores (seg a dom) como lista, ou None se a pessoa nunca salvou."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        linha = conn.execute(
+            "SELECT seg, ter, qua, qui, sex, sab, dom FROM tempo_livre WHERE usuario_id = ?", (usuario_id,)
+        ).fetchone()
+        return list(linha) if linha else None
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def salvar_tempo_livre(usuario_id, dias):
+    """Grava os 7 valores. Se a pessoa já tinha, troca (upsert: roda igual no SQLite e no Postgres)."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute(
+            """INSERT INTO tempo_livre (usuario_id, seg, ter, qua, qui, sex, sab, dom)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT (usuario_id) DO UPDATE SET
+                 seg = excluded.seg, ter = excluded.ter, qua = excluded.qua, qui = excluded.qui,
+                 sex = excluded.sex, sab = excluded.sab, dom = excluded.dom""",
+            (usuario_id, *dias),
+        )
+        conn.commit()
     except Exception as e:
         falhou(e)
     finally:
