@@ -387,7 +387,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
 | 23 | Tela: progresso | Dev Front | 19, 20 | a fazer | — |
-| 24 | API: apagar a conta | Dev Back | 6 | fazendo | — |
+| 24 | API: apagar a conta | Dev Back | 6 | em teste | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | a fazer | — |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
