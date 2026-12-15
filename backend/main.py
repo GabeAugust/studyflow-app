@@ -10,6 +10,7 @@ import banco
 import conta
 import materias
 import metas
+import plano
 import registros
 import tempo_livre
 
@@ -36,6 +37,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(conta.router)
 app.include_router(materias.router)
 app.include_router(metas.router)
+app.include_router(plano.router)
 app.include_router(registros.router)
 app.include_router(tempo_livre.router)
 
