@@ -369,11 +369,11 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | pronta | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
 | 4 | API: criar conta, sessão e sair | Dev Back | 1 | pronta | [#5](https://github.com/GabeAugust/studyflow-app/pull/5) |
 | 5 | Privacidade: texto novo | Dev Front | 3 | pronta | [#4](https://github.com/GabeAugust/studyflow-app/pull/4) |
-| 6 | API: entrar e limite de tentativas | Dev Back | 4 | em teste | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
+| 6 | API: entrar e limite de tentativas | Dev Back | 4 | pronta | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | pronta | [#6](https://github.com/GabeAugust/studyflow-app/pull/6) |
-| 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
+| 8 | Tela: entrar | Dev Front | 6, 7 | fazendo | — |
 | 9 | Menu do app e acesso com sessão | Dev Front | 8 | a fazer | — |
-| 10 | API: matérias | Dev Back | 4 | a fazer | — |
+| 10 | API: matérias | Dev Back | 4 | fazendo | — |
 | 11 | Tela: matérias | Dev Front | 9, 10 | a fazer | — |
 | 12 | API: metas | Dev Back | 10 | a fazer | — |
 | 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
@@ -480,10 +480,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Senha certa dá 200 com cookie novo. Senha errada e e-mail que não existe dão a mesma resposta: `401 dados_incorretos`.
-- [ ] Depois de 5 senhas erradas para um e-mail, a 6ª tentativa dá `429`, mesmo com a senha certa. Outro e-mail continua entrando.
-- [ ] Com as tentativas mais velhas que 15 minutos (o QA pode mudar `feito_em` no SQLite), a senha certa volta a entrar.
-- [ ] `tentativas_login` não guarda e-mail em texto, IP nem nada do navegador.
+- [x] Senha certa dá 200 com cookie novo. Senha errada e e-mail que não existe dão a mesma resposta: `401 dados_incorretos`.
+- [x] Depois de 5 senhas erradas para um e-mail, a 6ª tentativa dá `429`, mesmo com a senha certa. Outro e-mail continua entrando.
+- [x] Com as tentativas mais velhas que 15 minutos (o QA pode mudar `feito_em` no SQLite), a senha certa volta a entrar.
+- [x] `tentativas_login` não guarda e-mail em texto, IP nem nada do navegador.
 
 #### 7. Tela: criar conta
 
