@@ -381,13 +381,13 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 15 | Tela: repetir metas | Dev Front | 13, 14 | pronta | [#15](https://github.com/GabeAugust/studyflow-app/pull/15) |
 | 16 | API: tempo livre | Dev Back | 4 | pronta | [#16](https://github.com/GabeAugust/studyflow-app/pull/16) |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | pronta | [#17](https://github.com/GabeAugust/studyflow-app/pull/17) |
-| 18 | API: registros | Dev Back | 12 | em teste | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
-| 19 | Janela: registrar estudo | Dev Front | 13, 18 | a fazer | — |
+| 18 | API: registros | Dev Back | 12 | pronta | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
+| 19 | Janela: registrar estudo | Dev Front | 13, 18 | fazendo | — |
 | 20 | API: progresso e sequência | Dev Back | 16, 18 | a fazer | — |
 | 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
 | 23 | Tela: progresso | Dev Front | 19, 20 | a fazer | — |
-| 24 | API: apagar a conta | Dev Back | 6 | a fazer | — |
+| 24 | API: apagar a conta | Dev Back | 6 | fazendo | — |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | a fazer | — |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
@@ -656,11 +656,11 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Registrar 5 e 720 minutos funciona. 4 e 721 dão `tempo_fora`. Amanhã e 7 dias atrás dão `dia_invalido`.
-- [ ] Registrar soma no `feito_min` da meta de tempo da matéria. Apagar o registro tira.
-- [ ] `concluir_meta_id` marca a tarefa da mesma matéria. Tarefa de outra matéria dá `422`.
-- [ ] Teste de duas contas: B não registra em matéria de A, não conclui tarefa de A, não lista nem apaga registro de A. Tudo `404`.
-- [ ] Apagar a matéria apaga os registros dela. Apagar a meta não apaga.
+- [x] Registrar 5 e 720 minutos funciona. 4 e 721 dão `tempo_fora`. Amanhã e 7 dias atrás dão `dia_invalido`.
+- [x] Registrar soma no `feito_min` da meta de tempo da matéria. Apagar o registro tira.
+- [x] `concluir_meta_id` marca a tarefa da mesma matéria. Tarefa de outra matéria dá `422`.
+- [x] Teste de duas contas: B não registra em matéria de A, não conclui tarefa de A, não lista nem apaga registro de A. Tudo `404`.
+- [x] Apagar a matéria apaga os registros dela. Apagar a meta não apaga.
 
 #### 19. Janela: registrar estudo
 
