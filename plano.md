@@ -371,9 +371,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 5 | Privacidade: texto novo | Dev Front | 3 | pronta | [#4](https://github.com/GabeAugust/studyflow-app/pull/4) |
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | pronta | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | pronta | [#6](https://github.com/GabeAugust/studyflow-app/pull/6) |
-| 8 | Tela: entrar | Dev Front | 6, 7 | fazendo | — |
-| 9 | Menu do app e acesso com sessão | Dev Front | 8 | a fazer | — |
-| 10 | API: matérias | Dev Back | 4 | fazendo | — |
+| 8 | Tela: entrar | Dev Front | 6, 7 | pronta | [#8](https://github.com/GabeAugust/studyflow-app/pull/8) |
+| 9 | Menu do app e acesso com sessão | Dev Front | 8 | fazendo | — |
+| 10 | API: matérias | Dev Back | 4 | em teste | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
 | 11 | Tela: matérias | Dev Front | 9, 10 | a fazer | — |
 | 12 | API: metas | Dev Back | 10 | a fazer | — |
 | 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
@@ -510,10 +510,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos da 6.3 aparecem iguais ao briefing.
-- [ ] Senha certa leva a `/hoje`. Senha errada mostra "E-mail ou senha incorretos.".
-- [ ] Depois de 5 erros, aparece "Muitas tentativas. Espere alguns minutos e tente de novo."
-- [ ] O botão mostra "Entrando..." e não envia duas vezes.
+- [x] Todos os textos da 6.3 aparecem iguais ao briefing.
+- [x] Senha certa leva a `/hoje`. Senha errada mostra "E-mail ou senha incorretos.".
+- [x] Depois de 5 erros, aparece "Muitas tentativas. Espere alguns minutos e tente de novo."
+- [x] O botão mostra "Entrando..." e não envia duas vezes.
 
 #### 9. Menu do app e acesso com sessão
 
