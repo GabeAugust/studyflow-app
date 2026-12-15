@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{frontend/**,node_modules/**,**/node_modules/**,**/tests/**,**/test_*.py,.venv/**,**/*.db}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/painel", "destination": "/index.html" },
+    { "source": "/convites", "destination": "/index.html" },
+    { "source": "/privacidade", "destination": "/index.html" }
+  ]
+}

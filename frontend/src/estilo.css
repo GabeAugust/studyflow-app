@@ -1,0 +1,130 @@
+/* Cores: índigo #4F46E5, azul-noite #0F172A, verde #10B981, branco */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #0F172A;
+  background: #fff;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* Título do painel (não mudou) */
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; }
+
+/* Topo (celular primeiro): fundo azul-noite com brilhos suaves de índigo e verde */
+.hero {
+  color: #fff; padding: 24px 0 32px;
+  background:
+    radial-gradient(520px 320px at 100% 0%, rgba(79, 70, 229, 0.3), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(16, 185, 129, 0.12), transparent 70%),
+    #0F172A;
+}
+/* Topo, benefícios e rodapé têm a mesma largura (o painel segue com 960 px) */
+.hero .container, .beneficios, footer .container { max-width: 1080px; }
+.hero-grade { display: grid; gap: 24px; }
+.marca { margin: 0; font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+.marca::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #10B981; }
+.slogan { margin: 2px 0 16px; color: #10B981; font-weight: 600; }
+.hero h1 { font-size: 2rem; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 12px; }
+.subtitulo { margin: 0; font-size: 1.05rem; }
+
+/* Formulário em destaque: cartão branco com sombra e faixa índigo no topo */
+.form {
+  background: #fff; color: #0F172A; padding: 20px; border-radius: 16px;
+  border-top: 6px solid #4F46E5; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4); /* sombra índigo, cabe no espaço de baixo do topo */
+}
+.form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.form input {
+  width: 100%; padding: 12px; font-size: 1rem; background: #fff;
+  color: #0F172A; border: 2px solid #0F172A; border-radius: 10px;
+}
+/* Exemplo dentro do campo: azul-noite com transparência (não o cinza do navegador) */
+.form input::placeholder { color: rgba(15, 23, 42, 0.62); opacity: 1; }
+.form input:focus-visible { border-color: #4F46E5; }
+button {
+  width: 100%; margin-top: 12px; padding: 14px; font-size: 1.05rem; font-weight: 700;
+  color: #fff; background: #4F46E5; border: 0; border-radius: 10px; cursor: pointer;
+}
+button:disabled { cursor: progress; } /* sem opacidade: o texto "Enviando..." mantém o contraste */
+:focus-visible { outline: 3px solid #4F46E5; outline-offset: 2px; }
+.hero :focus-visible { outline-color: #10B981; }
+.form :focus-visible { outline-color: #4F46E5; }
+.aviso { margin: 12px 0 0; font-size: 0.9rem; }
+.mensagem { margin: 0; }
+.mensagem:not(:empty) {
+  margin-top: 12px; padding: 10px 12px; border-left: 6px solid #4F46E5;
+  background: rgba(79, 70, 229, 0.08); border-radius: 4px;
+}
+.mensagem.sucesso { border-left-color: #10B981; background: rgba(16, 185, 129, 0.12); }
+
+/* Benefícios */
+.beneficios { padding-top: 48px; padding-bottom: 56px; }
+.beneficios h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 24px; }
+.beneficios ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.cartao-beneficio {
+  padding: 24px; background: #fff; border-radius: 16px; border-top: 4px solid #10B981;
+  border-right: 1px solid rgba(15, 23, 42, 0.12); border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  border-left: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.icone {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px;
+  border-radius: 14px; color: #4F46E5; background: rgba(79, 70, 229, 0.1);
+}
+.cartao-beneficio h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.cartao-beneficio p { margin: 0; }
+
+footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
+
+/* Painel */
+.painel main { padding-top: 40px; padding-bottom: 40px; }
+.cartao { border: 2px solid #0F172A; border-top: 6px solid #4F46E5; border-radius: 12px; padding: 24px; text-align: center; }
+.rotulo { margin: 0; font-weight: 600; }
+.numero { margin: 0; font-size: 4rem; font-weight: 700; color: #4F46E5; line-height: 1.2; }
+.texto { margin: 0; }
+
+/* Computador */
+@media (min-width: 768px) {
+  h1 { font-size: 2.5rem; }
+  .beneficios ul { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .hero { padding: 72px 0; }
+  .hero-grade { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 56px; }
+  .hero h1 { font-size: 3.5rem; margin-bottom: 16px; }
+  .subtitulo { font-size: 1.15rem; }
+  .form { padding: 28px; }
+}
+
+/* Animações leves: só opacity e transform. Quem pede menos movimento não vê nenhuma. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada curta (máx. 0,5 s com atraso). O formulário já pode ser usado durante ela. */
+  @keyframes entrada { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .hero-texto { animation: entrada 0.4s ease-out backwards; }
+  .form { animation: entrada 0.4s ease-out 0.1s backwards; }
+  .cartao-beneficio { animation: entrada 0.35s ease-out backwards; }
+  .cartao-beneficio:nth-child(2) { animation-delay: 0.075s; }
+  .cartao-beneficio:nth-child(3) { animation-delay: 0.15s; }
+
+  /* Resposta ao mouse e ao toque */
+  .form button, .cartao-beneficio { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+  .form button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(79, 70, 229, 0.4); }
+  .form button:active:not(:disabled) { transform: scale(0.97); box-shadow: none; }
+  .cartao-beneficio:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
+  .cartao-beneficio:active { transform: scale(0.98); }
+}
+
+/* Bloco do convite (dentro do cartão do formulário) */
+.convite { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
+.convite h2 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 8px; }
+.convite p { margin: 0 0 12px; }
+.convite input { margin-bottom: 0; font-size: 0.95rem; }
+/* Rótulo só para leitor de tela */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Aviso para quem chega por um convite (no alto do cartão do formulário) */
+.convite-aviso {
+  margin: 0 0 16px; padding: 10px 12px; font-weight: 600; border-left: 6px solid #10B981;
+  background: rgba(16, 185, 129, 0.12); border-radius: 4px;
+}
