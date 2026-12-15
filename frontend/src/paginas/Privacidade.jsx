@@ -1,6 +1,6 @@
 import Rodape from "../componentes/Rodape.jsx";
 import ApagarDados from "../componentes/ApagarDados.jsx";
-import { comEntrada } from "../entrada.js";
+import { Link } from "../navegacao.jsx";
 
 // Página de privacidade (texto do briefing 6.6, sem a parte da exclusão)
 export default function Privacidade() {
@@ -33,7 +33,7 @@ export default function Privacidade() {
         <p>Digite abaixo o e-mail que você usou na inscrição. Apagamos seus dados da lista na hora.</p>
         <ApagarDados />
 
-        <p><a href={comEntrada("/")}>Voltar ao início</a></p>
+        <p><Link href="/">Voltar ao início</Link></p>
       </main>
       <Rodape semPrivacidade />
     </>

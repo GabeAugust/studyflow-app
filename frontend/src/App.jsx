@@ -1,39 +1,48 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Inicio from "./paginas/Inicio.jsx";
-import Painel from "./paginas/Painel.jsx";
 import Privacidade from "./paginas/Privacidade.jsx";
-import Convites from "./paginas/Convites.jsx";
+import Simples from "./paginas/Simples.jsx";
+import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
+
+const TITULO_INICIAL = "StudyFlow: seus estudos de TI organizados";
 
 // Escolhe a página pelo endereço, sem biblioteca de rotas.
-// /painel, /privacidade e /convites abrem a página própria (com ou sem "/" no fim); o resto abre a inicial.
+// Aceita "/" no fim. Qualquer caminho desconhecido abre "Página não encontrada."
 export default function App() {
-  const ehPainel = /^\/painel\/?$/.test(window.location.pathname);
-  const ehPrivacidade = /^\/privacidade\/?$/.test(window.location.pathname);
-  const ehConvites = /^\/convites\/?$/.test(window.location.pathname);
+  const [caminho, setCaminho] = useState(window.location.pathname);
+
+  // Botão voltar/avançar e os links internos (ver navegacao.jsx) disparam "popstate"
+  useEffect(() => {
+    const atualizar = () => setCaminho(window.location.pathname);
+    window.addEventListener("popstate", atualizar);
+    return () => window.removeEventListener("popstate", atualizar);
+  }, []);
+
+  // "/privacidade/" vira "/privacidade"
+  const rota = caminho.length > 1 ? caminho.replace(/\/+$/, "") : caminho;
+
+  let pagina;
+  let titulo = TITULO_INICIAL;
+  if (rota === "/") {
+    pagina = <Inicio />;
+  } else if (rota === "/privacidade") {
+    pagina = <Privacidade />;
+    titulo = "Privacidade no StudyFlow";
+  } else if (rota === "/criar-conta") {
+    pagina = <Simples titulo="Criar conta" />;
+    titulo = "Criar conta | StudyFlow";
+  } else if (rota === "/entrar") {
+    pagina = <Simples titulo="Entrar" />;
+    titulo = "Entrar | StudyFlow";
+  } else {
+    pagina = <NaoEncontrada />;
+    titulo = "Página não encontrada | StudyFlow";
+  }
 
   // O título da aba muda conforme a página
   useEffect(() => {
-    if (ehPainel) document.title = "Painel da lista de espera";
-    else if (ehConvites) document.title = "Seus convites";
-    else if (ehPrivacidade) document.title = "Privacidade no StudyFlow";
-    else document.title = "StudyFlow: seus estudos de TI organizados";
+    document.title = titulo;
+  }, [titulo]);
 
-    // Painel e convites não devem aparecer em buscas
-    let meta = document.querySelector('meta[name="robots"]');
-    if (ehPainel || ehConvites) {
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.name = "robots";
-        document.head.appendChild(meta);
-      }
-      meta.content = "noindex";
-    } else if (meta) {
-      meta.remove();
-    }
-  }, [ehPainel, ehPrivacidade, ehConvites]);
-
-  if (ehPainel) return <Painel />;
-  if (ehConvites) return <Convites />;
-  if (ehPrivacidade) return <Privacidade />;
-  return <Inicio />;
+  return pagina;
 }

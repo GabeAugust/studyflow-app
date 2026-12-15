@@ -1,4 +1,4 @@
-import { comEntrada } from "../entrada.js";
+import { Link } from "../navegacao.jsx";
 
 // semPrivacidade: na própria página de privacidade, o link não aparece
 export default function Rodape({ semPrivacidade = false }) {
@@ -9,7 +9,7 @@ export default function Rodape({ semPrivacidade = false }) {
         {!semPrivacidade && (
           <>
             {" "}
-            <a href={comEntrada("/privacidade")}>Privacidade</a>
+            <Link href="/privacidade">Privacidade</Link>
           </>
         )}
       </div>
