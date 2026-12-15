@@ -298,3 +298,8 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 .barra-cheia { height: 100%; background: #10B981; }
 .progresso-meta span { flex: none; font-size: 0.95rem; }
 section[aria-labelledby="titulo-metas"], section[aria-labelledby="titulo-sequencia"], section[aria-labelledby="titulo-registros"] { margin-top: 20px; }
+
+/* Tela Hoje */
+.titulo-hoje { margin: 0 0 8px; }
+.conta .sequencia-hoje { margin: 20px 0 0; font-weight: 600; }
+.conta > button { margin-top: 12px; }
