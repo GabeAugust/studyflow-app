@@ -382,7 +382,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 16 | API: tempo livre | Dev Back | 4 | pronta | [#16](https://github.com/GabeAugust/studyflow-app/pull/16) |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | pronta | [#17](https://github.com/GabeAugust/studyflow-app/pull/17) |
 | 18 | API: registros | Dev Back | 12 | pronta | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
-| 19 | Janela: registrar estudo | Dev Front | 13, 18 | fazendo | — |
+| 19 | Janela: registrar estudo | Dev Front | 13, 18 | em teste | [#19](https://github.com/GabeAugust/studyflow-app/pull/19) |
 | 20 | API: progresso e sequência | Dev Back | 16, 18 | a fazer | — |
 | 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
