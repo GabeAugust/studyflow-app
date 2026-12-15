@@ -366,9 +366,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 0 | Ponto de partida: código final do teste e briefing v3 | CTO | — | pronta | — |
 | 1 | API: só a exclusão da lista de espera | Dev Back | — | pronta | [#2](https://github.com/GabeAugust/studyflow-app/pull/2) |
 | 2 | Página inicial do app | Dev Front | — | pronta | [#1](https://github.com/GabeAugust/studyflow-app/pull/1) |
-| 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | em teste | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
+| 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | pronta | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
 | 4 | API: criar conta, sessão e sair | Dev Back | 1 | fazendo | — |
-| 5 | Privacidade: texto novo | Dev Front | 3 | a fazer | — |
+| 5 | Privacidade: texto novo | Dev Front | 3 | fazendo | — |
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | a fazer | — |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | a fazer | — |
 | 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
@@ -435,10 +435,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] `/qualquer-coisa` mostra "Página não encontrada." e "Voltar ao início" leva a `/`.
-- [ ] `/painel` e `/convites` não mostram mais o painel nem os convites (no computador, mostram "Página não encontrada."; no `vercel.json`, redirecionam para `/`).
-- [ ] Os botões da página inicial levam a `/criar-conta` e `/entrar` sem recarregar a página, e o voltar do navegador funciona.
-- [ ] `/privacidade` continua abrindo, com o formulário de exclusão funcionando.
+- [x] `/qualquer-coisa` mostra "Página não encontrada." e "Voltar ao início" leva a `/`.
+- [x] `/painel` e `/convites` não mostram mais o painel nem os convites (no computador, mostram "Página não encontrada."; no `vercel.json`, redirecionam para `/`).
+- [x] Os botões da página inicial levam a `/criar-conta` e `/entrar` sem recarregar a página, e o voltar do navegador funciona.
+- [x] `/privacidade` continua abrindo, com o formulário de exclusão funcionando.
 
 #### 4. API: criar conta, sessão e sair
 
