@@ -383,12 +383,12 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | pronta | [#17](https://github.com/GabeAugust/studyflow-app/pull/17) |
 | 18 | API: registros | Dev Back | 12 | pronta | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
 | 19 | Janela: registrar estudo | Dev Front | 13, 18 | pronta | [#19](https://github.com/GabeAugust/studyflow-app/pull/19) |
-| 20 | API: progresso e sequência | Dev Back | 16, 18 | a fazer | — |
+| 20 | API: progresso e sequência | Dev Back | 16, 18 | fazendo | — |
 | 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
 | 23 | Tela: progresso | Dev Front | 19, 20 | a fazer | — |
-| 24 | API: apagar a conta | Dev Back | 6 | em teste | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
-| 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | a fazer | — |
+| 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
+| 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | fazendo | — |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
@@ -745,10 +745,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Senha certa apaga a conta, as sessões, as matérias, as metas, o tempo livre e os registros. Nenhuma linha da conta sobra no banco.
-- [ ] Senha errada dá `403 senha_incorreta` e conta para o limite (5 erros dão `429`).
-- [ ] A linha da pessoa em `inscritos`, se existir, continua lá.
-- [ ] A conta B continua inteira depois que A se apaga.
+- [x] Senha certa apaga a conta, as sessões, as matérias, as metas, o tempo livre e os registros. Nenhuma linha da conta sobra no banco.
+- [x] Senha errada dá `403 senha_incorreta` e conta para o limite (5 erros dão `429`).
+- [x] A linha da pessoa em `inscritos`, se existir, continua lá.
+- [x] A conta B continua inteira depois que A se apaga.
 
 #### 25. Tela: apagar a conta
 
