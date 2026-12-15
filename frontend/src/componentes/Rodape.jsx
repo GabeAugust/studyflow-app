@@ -5,7 +5,7 @@ export default function Rodape({ semPrivacidade = false }) {
   return (
     <footer>
       <div className="container">
-        StudyFlow é um projeto fictício, criado para fins de estudo.
+        StudyFlow é um projeto criado para fins de estudo.
         {!semPrivacidade && (
           <>
             {" "}
