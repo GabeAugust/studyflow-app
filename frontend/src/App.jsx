@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Inicio from "./paginas/Inicio.jsx";
 import Privacidade from "./paginas/Privacidade.jsx";
+import CriarConta from "./paginas/CriarConta.jsx";
+import Hoje from "./paginas/Hoje.jsx";
 import Simples from "./paginas/Simples.jsx";
 import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
 
@@ -29,8 +31,11 @@ export default function App() {
     pagina = <Privacidade />;
     titulo = "Privacidade no StudyFlow";
   } else if (rota === "/criar-conta") {
-    pagina = <Simples titulo="Criar conta" />;
-    titulo = "Criar conta | StudyFlow";
+    pagina = <CriarConta />;
+    titulo = "Criar conta";
+  } else if (rota === "/hoje") {
+    pagina = <Hoje />;
+    titulo = "Hoje no StudyFlow";
   } else if (rota === "/entrar") {
     pagina = <Simples titulo="Entrar" />;
     titulo = "Entrar | StudyFlow";

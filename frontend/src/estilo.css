@@ -198,3 +198,15 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 .chamada-final p { font-size: 1.25rem; font-weight: 700; margin: 0 0 16px; }
 .chamada-final .botao { border-color: #4F46E5; }
 @media (min-width: 768px) { .passos ol { grid-template-columns: repeat(3, 1fr); } }
+
+/* Tela de criar conta (e as próximas telas de conta) */
+.conta { padding-top: 40px; padding-bottom: 48px; max-width: 480px; }
+.conta h1 { font-size: 2rem; line-height: 1.1; margin: 0 0 20px; }
+.conta .form input { margin-bottom: 4px; }
+.conta .form label { margin-top: 16px; }
+.conta .form label:first-child { margin-top: 0; }
+.dica { margin: 4px 0 0; font-size: 0.9rem; }
+.conta .form .mensagem { margin-top: 8px; }
+.conta .form .mensagem.erro { border-left-color: #0F172A; background: rgba(15, 23, 42, 0.06); font-weight: 600; }
+.texto-conta { margin: 16px 0 0; }
+.texto-conta a { color: #0F172A; }
