@@ -369,8 +369,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | pronta | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
 | 4 | API: criar conta, sessão e sair | Dev Back | 1 | pronta | [#5](https://github.com/GabeAugust/studyflow-app/pull/5) |
 | 5 | Privacidade: texto novo | Dev Front | 3 | pronta | [#4](https://github.com/GabeAugust/studyflow-app/pull/4) |
-| 6 | API: entrar e limite de tentativas | Dev Back | 4 | fazendo | — |
-| 7 | Tela: criar conta | Dev Front | 3, 4 | fazendo | — |
+| 6 | API: entrar e limite de tentativas | Dev Back | 4 | em teste | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
+| 7 | Tela: criar conta | Dev Front | 3, 4 | pronta | [#6](https://github.com/GabeAugust/studyflow-app/pull/6) |
 | 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
 | 9 | Menu do app e acesso com sessão | Dev Front | 8 | a fazer | — |
 | 10 | API: matérias | Dev Back | 4 | a fazer | — |
@@ -495,10 +495,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos e erros da 6.2 aparecem iguais ao briefing, cada erro no seu campo.
-- [ ] Criar conta leva a `/hoje` com "Oi, {nome}!".
-- [ ] O botão mostra "Criando conta..." e não envia duas vezes.
-- [ ] Banco fora do ar mostra "Não foi possível criar sua conta. Tente de novo em instantes."
+- [x] Todos os textos e erros da 6.2 aparecem iguais ao briefing, cada erro no seu campo.
+- [x] Criar conta leva a `/hoje` com "Oi, {nome}!".
+- [x] O botão mostra "Criando conta..." e não envia duas vezes.
+- [x] Banco fora do ar mostra "Não foi possível criar sua conta. Tente de novo em instantes."
 
 #### 8. Tela: entrar
 
