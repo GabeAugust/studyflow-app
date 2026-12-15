@@ -34,6 +34,7 @@ MSG_SENHA_CURTA = "A senha precisa ter pelo menos 10 caracteres."
 MSG_REPETIDO = "Já existe uma conta com este e-mail. Entre com sua senha."
 MSG_INCORRETOS = "E-mail ou senha incorretos."
 MSG_MUITAS = "Muitas tentativas. Espere alguns minutos e tente de novo."
+MSG_SENHA_INCORRETA = "Senha incorreta."
 MSG_SEM_SESSAO = "Sua sessão terminou. Entre de novo."
 
 
@@ -219,4 +220,35 @@ async def entrar(request: Request):
     await limpar_erros(email)
     resposta = JSONResponse(content={"nome": usuario[1], "email": usuario[2]})
     await abrir_sessao(resposta, usuario[0])
+    return resposta
+
+
+@router.post("/api/conta/apagar")
+async def apagar_conta(request: Request):
+    usuario = await sessao_atual(request)
+    corpo = await ler_json(request)
+    senha = corpo.get("senha") if isinstance(corpo, dict) else None
+    if not isinstance(senha, str):
+        raise DadosInvalidos()
+
+    # O limite usa o e-mail da conta da sessão. Bloqueado: 429 sem conferir a senha.
+    email = usuario["email"]
+    if await bloqueado(email):
+        return erro(429, "muitas_tentativas", MSG_MUITAS)
+
+    linha = await run_in_threadpool(banco.usuario_por_email, email)
+    if linha is None:
+        raise SemSessao()
+    if len(senha) > 128 or not texto_seguro(senha):
+        certa = False
+    else:
+        certa = await run_in_threadpool(senha_confere, linha[3], senha)
+    if not certa:
+        await registrar_erro(email)
+        return erro(403, "senha_incorreta", MSG_SENHA_INCORRETA)
+
+    await limpar_erros(email)
+    await run_in_threadpool(banco.apagar_usuario, usuario["id"])
+    resposta = Response(status_code=204)
+    resposta.delete_cookie(COOKIE, **atributos_do_cookie())
     return resposta

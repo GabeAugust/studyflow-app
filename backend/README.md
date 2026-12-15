@@ -33,6 +33,7 @@ Nunca coloque o endereço real do banco no código nem no GitHub.
 - `POST /api/conta`: cria a conta (nome, e-mail, senha) e já entra (cookie `sessao`).
 - `GET /api/conta`: nome e e-mail de quem está logado (`401 sem_sessao` sem sessão).
 - `DELETE /api/sessao`: sai (`204`, também sem sessão).
+- `POST /api/conta/apagar` (`{senha}`): apaga a conta e tudo dela (204 e cookie apagado). Senha errada: 403 `senha_incorreta`. Com 5 erros em 15 min: 429 `muitas_tentativas`. Não mexe em `inscritos`.
 - `GET` e `PUT /api/tempo-livre`: minutos livres de segunda a domingo (`{dias: [7 inteiros de 0 a 720]}`; `{dias: null}` se nunca salvou).
 - `GET /api/registros`: estudos de hoje e dos 6 dias anteriores, do mais novo ao mais antigo (`{id, materia_id, materia_nome, materia_cor, minutos, dia}`).
 - `POST /api/registros` (`{materia_id, minutos, dia, concluir_meta_id?}`): registra um estudo (5 a 720 min, de hoje até 6 dias atrás). Com `concluir_meta_id`, marca na mesma gravação uma meta de tarefa da mesma matéria nesta semana. Responde 201.
