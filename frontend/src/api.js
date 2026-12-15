@@ -141,3 +141,70 @@ export async function apagarMateria(id) {
     return "falha";
   }
 }
+
+// ---- Metas da semana (todas usam chamarApi) ----
+
+// Devolve { estado: "ok", dados: { semana_inicio, semana_fim, metas } } ou { estado: "falha" }.
+export async function listarMetas() {
+  try {
+    const resposta = await chamarApi("/api/metas");
+    if (resposta.status !== 200) return { estado: "falha" };
+    const dados = await resposta.json();
+    return Array.isArray(dados.metas) ? { estado: "ok", dados } : { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Cria (sem id) ou edita (com id) uma meta.
+// dados: { materia_id, tipo, alvo_min } ou { materia_id, tipo, descricao }.
+// Devolve { estado: "ok" }, { estado: "erro", codigo } (tempo_fora, tarefa_vazia, tarefa_longa),
+// { estado: "nao_encontrado" } (404) ou { estado: "falha" }.
+export async function salvarMeta(id, dados) {
+  try {
+    const resposta = await chamarApi(id ? `/api/metas/${id}` : "/api/metas", {
+      method: id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+    if (resposta.status === 200 || resposta.status === 201) return { estado: "ok" };
+    if (resposta.status === 404) return { estado: "nao_encontrado" };
+    if (resposta.status === 422) {
+      const corpo = await resposta.json();
+      if (["tempo_fora", "tarefa_vazia", "tarefa_longa"].includes(corpo.erro)) {
+        return { estado: "erro", codigo: corpo.erro };
+      }
+    }
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Marca ou desmarca uma meta de tarefa. Devolve { estado: "ok", meta }, { estado: "nao_encontrado" } ou { estado: "falha" }.
+export async function marcarMeta(id, concluida) {
+  try {
+    const resposta = await chamarApi(`/api/metas/${id}/concluida`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ concluida }),
+    });
+    if (resposta.status === 200) return { estado: "ok", meta: await resposta.json() };
+    if (resposta.status === 404) return { estado: "nao_encontrado" };
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Apaga uma meta. Devolve "ok" (204), "nao_encontrado" (404) ou "falha".
+export async function apagarMeta(id) {
+  try {
+    const resposta = await chamarApi(`/api/metas/${id}`, { method: "DELETE" });
+    if (resposta.status === 204) return "ok";
+    if (resposta.status === 404) return "nao_encontrado";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
