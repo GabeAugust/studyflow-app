@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import TempoLivre from "../componentes/TempoLivre.jsx";
+import ApagarConta from "../componentes/ApagarConta.jsx";
 import { Link } from "../navegacao.jsx";
 import { lerConta } from "../api.js";
 
-// Tela 6.11. O botão "Apagar minha conta" vem em outra tarefa.
+// Tela 6.11
 export default function Configuracoes() {
   const [conta, setConta] = useState(null); // { nome, email }
 
@@ -28,6 +29,7 @@ export default function Configuracoes() {
           </>
         )}
         <p><Link href="/privacidade">Privacidade</Link></p>
+        <ApagarConta />
       </section>
     </>
   );

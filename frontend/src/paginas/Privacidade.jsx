@@ -1,9 +1,22 @@
+import { useEffect, useState } from "react";
 import Rodape from "../componentes/Rodape.jsx";
 import ApagarDados from "../componentes/ApagarDados.jsx";
+import ApagarConta from "../componentes/ApagarConta.jsx";
 import { Link } from "../navegacao.jsx";
+import { lerConta } from "../api.js";
 
 // Página de privacidade (texto do briefing 6.13) com o formulário de exclusão da lista de espera
 export default function Privacidade() {
+  // O botão "Apagar minha conta" só aparece para quem está logado (a página continua pública)
+  const [comSessao, setComSessao] = useState(false);
+  useEffect(() => {
+    let ativo = true;
+    lerConta().then((r) => {
+      if (ativo && r.estado === "ok") setComSessao(true);
+    });
+    return () => { ativo = false; };
+  }, []);
+
   return (
     <>
       <main className="container privacidade">
@@ -30,6 +43,7 @@ export default function Privacidade() {
 
         <h2>Como apagar sua conta</h2>
         <p>Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora.</p>
+        {comSessao && <ApagarConta />}
 
         <h2>Lista de espera</h2>
         <p>Se você entrou na lista de espera antes do app existir, guardamos seu e-mail, a data, a origem, a resposta opcional e seu convite. Para apagar esses dados, digite o e-mail abaixo.</p>

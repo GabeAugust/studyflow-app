@@ -302,3 +302,21 @@ export async function apagarRegistro(id) {
     return "falha";
   }
 }
+
+// Apaga a conta e todos os dados. A senha vai só no corpo do pedido.
+// Devolve "ok" (204), "incorreta" (403), "muitas" (429) ou "falha".
+export async function apagarConta(senha) {
+  try {
+    const resposta = await chamarApi("/api/conta/apagar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ senha }),
+    });
+    if (resposta.status === 204) return "ok";
+    if (resposta.status === 403) return "incorreta";
+    if (resposta.status === 429) return "muitas";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
