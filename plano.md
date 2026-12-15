@@ -290,6 +290,11 @@ Plano de hoje (`i = 2`):
 | 5 | quarta 0 | alguma meta aberta | 0 | `estado` `folga` |
 | 6 | quarta 60 | alguma meta aberta depois do registro | 60 min | `estado` `tempo_usado` |
 | 7 | quarta > 0 | todas as metas de tempo cumpridas e tarefas concluídas | — | `estado` `todas_cumpridas` |
+| 8 | qualquer | nenhuma matéria | — | `estado` `sem_materias` |
+| 9 | qualquer | matérias, mas nenhuma meta nesta semana | — | `estado` `sem_metas` |
+| 10 | nunca salvo | matéria e meta aberta | — | `estado` `sem_tempo_livre`, `livre_dia` e `livre_hoje` `null` |
+| 11 | quarta 60 | só uma tarefa aberta, nenhuma meta de tempo | 0 | `estado` `plano`, `blocos` vazio, a tarefa em `tarefas` |
+| 12 | todos os dias 120 (LT 840, LA 360) | A tempo 60, feito 0. X tempo 70, feito 60 | 0 | Passo 1: A 25 (atraso 26). Passo 2: A + 35 = 60. X fica fora (extra 10, bloco + extra < 15). Blocos: só A 60 |
 
 Sequência (tempo livre de todos os dias maior que 0, exceto onde dito):
 
@@ -299,6 +304,8 @@ Sequência (tempo livre de todos os dias maior que 0, exceto onde dito):
 | 2 | 15 e 14/12. Nada hoje | 2 (conta até ontem) |
 | 3 | 16 e 14/12. 15/12 é terça, e terça tem 0 min | 2 (folga não quebra) |
 | 4 | Nada em 16 e 15/12 | 0 |
+| 5 | 15 e 14/12. Nada hoje, e quarta tem 0 min | 2 (sem registro hoje, começa ontem) |
+| 6 | 16 e 14/12. Nada em 15/12. Tempo livre nunca salvo | 1 (sem tempo livre, nenhum dia é folga) |
 
 ## 7. Rotas antigas e páginas
 
@@ -679,7 +686,7 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 4 exemplos de sequência da seção 6.11 dão o resultado da tabela (com `STUDYFLOW_HOJE`).
+- [ ] Os 6 exemplos de sequência da seção 6.11 dão o resultado da tabela (com `STUDYFLOW_HOJE`).
 - [ ] As metas e os registros são os mesmos de `GET /api/metas` e `GET /api/registros`.
 - [ ] Teste de duas contas: os registros de A não entram na sequência nem nas metas de B.
 
@@ -693,7 +700,7 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 7 exemplos do plano da seção 6.11 dão o resultado da tabela.
+- [ ] Os 12 exemplos do plano da seção 6.11 dão o resultado da tabela.
 - [ ] Os 7 estados aparecem cada um na sua situação, na ordem da tabela.
 - [ ] Registrar estudo muda `livre_hoje` e os blocos no pedido seguinte.
 - [ ] Teste de duas contas: metas, registros e tempo livre de A não mudam o plano de B.
