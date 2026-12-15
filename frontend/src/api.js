@@ -255,3 +255,50 @@ export async function salvarTempoLivre(dias) {
     return { estado: "falha" };
   }
 }
+
+// ---- Registros de estudo (usam chamarApi) ----
+
+// Registros de hoje e dos 6 dias anteriores, do mais novo para o mais antigo.
+// Devolve { estado: "ok", lista } ou { estado: "falha" }.
+export async function listarRegistros() {
+  try {
+    const resposta = await chamarApi("/api/registros");
+    if (resposta.status !== 200) return { estado: "falha" };
+    const lista = await resposta.json();
+    return Array.isArray(lista) ? { estado: "ok", lista } : { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Cria um registro. dados: { materia_id, minutos, dia, concluir_meta_id? }.
+// Devolve { estado: "ok", registro }, { estado: "erro", codigo } (tempo_fora ou dia_invalido) ou { estado: "falha" }.
+export async function criarRegistro(dados) {
+  try {
+    const resposta = await chamarApi("/api/registros", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+    if (resposta.status === 201) return { estado: "ok", registro: await resposta.json() };
+    if (resposta.status === 422) {
+      const corpo = await resposta.json();
+      if (corpo.erro === "tempo_fora" || corpo.erro === "dia_invalido") return { estado: "erro", codigo: corpo.erro };
+    }
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Apaga um registro. Devolve "ok" (204), "nao_encontrado" (404) ou "falha".
+export async function apagarRegistro(id) {
+  try {
+    const resposta = await chamarApi(`/api/registros/${id}`, { method: "DELETE" });
+    if (resposta.status === 204) return "ok";
+    if (resposta.status === 404) return "nao_encontrado";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
