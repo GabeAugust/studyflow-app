@@ -383,10 +383,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | pronta | [#17](https://github.com/GabeAugust/studyflow-app/pull/17) |
 | 18 | API: registros | Dev Back | 12 | pronta | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
 | 19 | Janela: registrar estudo | Dev Front | 13, 18 | pronta | [#19](https://github.com/GabeAugust/studyflow-app/pull/19) |
-| 20 | API: progresso e sequência | Dev Back | 16, 18 | em teste | [#22](https://github.com/GabeAugust/studyflow-app/pull/22) |
-| 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
+| 20 | API: progresso e sequência | Dev Back | 16, 18 | pronta | [#22](https://github.com/GabeAugust/studyflow-app/pull/22) |
+| 21 | API: plano de hoje | Dev Back | 20 | fazendo | — |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
-| 23 | Tela: progresso | Dev Front | 19, 20 | a fazer | — |
+| 23 | Tela: progresso | Dev Front | 19, 20 | fazendo | — |
 | 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
@@ -687,9 +687,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 6 exemplos de sequência da seção 6.11 dão o resultado da tabela (com `STUDYFLOW_HOJE`).
-- [ ] As metas e os registros são os mesmos de `GET /api/metas` e `GET /api/registros`.
-- [ ] Teste de duas contas: os registros de A não entram na sequência nem nas metas de B.
+- [x] Os 6 exemplos de sequência da seção 6.11 dão o resultado da tabela (com `STUDYFLOW_HOJE`).
+- [x] As metas e os registros são os mesmos de `GET /api/metas` e `GET /api/registros`.
+- [x] Teste de duas contas: os registros de A não entram na sequência nem nas metas de B.
 
 #### 21. API: plano de hoje
 
