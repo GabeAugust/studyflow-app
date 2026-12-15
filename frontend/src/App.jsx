@@ -3,7 +3,7 @@ import Inicio from "./paginas/Inicio.jsx";
 import Privacidade from "./paginas/Privacidade.jsx";
 import CriarConta from "./paginas/CriarConta.jsx";
 import Hoje from "./paginas/Hoje.jsx";
-import Simples from "./paginas/Simples.jsx";
+import Entrar from "./paginas/Entrar.jsx";
 import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
 
 const TITULO_INICIAL = "StudyFlow: seus estudos de TI organizados";
@@ -37,8 +37,8 @@ export default function App() {
     pagina = <Hoje />;
     titulo = "Hoje no StudyFlow";
   } else if (rota === "/entrar") {
-    pagina = <Simples titulo="Entrar" />;
-    titulo = "Entrar | StudyFlow";
+    pagina = <Entrar />;
+    titulo = "Entrar";
   } else {
     pagina = <NaoEncontrada />;
     titulo = "Página não encontrada | StudyFlow";

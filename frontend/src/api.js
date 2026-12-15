@@ -56,3 +56,22 @@ export async function criarConta(nome, email, senha) {
     return { estado: "falha" };
   }
 }
+
+// Entra na conta. A senha vai só no corpo do pedido.
+// Devolve "ok" (200), "incorretos" (401), "muitas" (429) ou "falha" (503, outro status, sem conexão).
+export async function entrar(email, senha) {
+  try {
+    const resposta = await fetch("/api/sessao", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, senha }),
+    });
+    if (resposta.status === 200) return "ok";
+    if (resposta.status === 401) return "incorretos";
+    if (resposta.status === 429) return "muitas";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
