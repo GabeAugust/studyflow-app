@@ -9,16 +9,39 @@ import { lerConta } from "../api.js";
 // render: função que recebe o nome da pessoa e devolve o conteúdo da tela.
 export default function AreaApp({ rota, render }) {
   const [nome, setNome] = useState(null); // null = ainda não sabemos
+  const [falhou, setFalhou] = useState(false); // não deu para conferir a sessão (rede, 503...)
+  const [tentativa, setTentativa] = useState(0); // "Tentar de novo" soma 1 e confere outra vez
 
   useEffect(() => {
     let ativo = true;
     lerConta().then((r) => {
       if (!ativo) return;
-      if (r.estado === "ok") setNome(r.nome);
-      else if (r.estado === "sem_sessao") irParaEntrarSemSessao();
+      if (r.estado === "ok") {
+        setNome(r.nome);
+        setFalhou(false);
+      } else if (r.estado === "sem_sessao") {
+        irParaEntrarSemSessao();
+      } else {
+        setFalhou(true);
+      }
     });
     return () => { ativo = false; };
-  }, []);
+  }, [tentativa]);
+
+  // Texto do briefing 6.14. Sem menu nem dados da tela até a conferência dar certo.
+  if (falhou) {
+    return (
+      <>
+        <main className="container conta">
+          <p className="mensagem erro" role="alert">Não foi possível abrir o StudyFlow agora. Tente de novo.</p>
+          <button type="button" onClick={() => { setFalhou(false); setTentativa(tentativa + 1); }}>
+            Tentar de novo
+          </button>
+        </main>
+        <Rodape />
+      </>
+    );
+  }
 
   if (nome === null) return null;
 
