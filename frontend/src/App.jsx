@@ -5,6 +5,7 @@ import CriarConta from "./paginas/CriarConta.jsx";
 import Hoje from "./paginas/Hoje.jsx";
 import AreaApp from "./componentes/AreaApp.jsx";
 import Materias from "./paginas/Materias.jsx";
+import Metas from "./paginas/Metas.jsx";
 import Entrar from "./paginas/Entrar.jsx";
 import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
 
@@ -14,7 +15,7 @@ const TITULO_INICIAL = "StudyFlow: seus estudos de TI organizados";
 // As telas ainda não feitas mostram só o título.
 const TELAS_DO_APP = {
   "/hoje": { titulo: "Hoje no StudyFlow", render: (nome) => <Hoje nome={nome} /> },
-  "/metas": { titulo: "Metas da semana", render: () => <h1>Metas da semana</h1> },
+  "/metas": { titulo: "Metas da semana", render: () => <Metas /> },
   "/materias": { titulo: "Suas matérias e cursos", render: () => <Materias /> },
   "/progresso": { titulo: "Seu progresso", render: () => <h1>Seu progresso</h1> },
   "/configuracoes": { titulo: "Configurações", render: () => <h1>Configurações</h1> },
