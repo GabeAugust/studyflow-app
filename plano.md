@@ -384,8 +384,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 18 | API: registros | Dev Back | 12 | pronta | [#18](https://github.com/GabeAugust/studyflow-app/pull/18) |
 | 19 | Janela: registrar estudo | Dev Front | 13, 18 | pronta | [#19](https://github.com/GabeAugust/studyflow-app/pull/19) |
 | 20 | API: progresso e sequência | Dev Back | 16, 18 | pronta | [#22](https://github.com/GabeAugust/studyflow-app/pull/22) |
-| 21 | API: plano de hoje | Dev Back | 20 | em teste | [#24](https://github.com/GabeAugust/studyflow-app/pull/24) |
-| 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
+| 21 | API: plano de hoje | Dev Back | 20 | pronta | [#24](https://github.com/GabeAugust/studyflow-app/pull/24) |
+| 22 | Tela: hoje | Dev Front | 17, 19, 21 | fazendo | — |
 | 23 | Tela: progresso | Dev Front | 19, 20 | pronta | [#23](https://github.com/GabeAugust/studyflow-app/pull/23) |
 | 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
@@ -701,10 +701,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 12 exemplos do plano da seção 6.11 dão o resultado da tabela.
-- [ ] Os 7 estados aparecem cada um na sua situação, na ordem da tabela.
-- [ ] Registrar estudo muda `livre_hoje` e os blocos no pedido seguinte.
-- [ ] Teste de duas contas: metas, registros e tempo livre de A não mudam o plano de B.
+- [x] Os 12 exemplos do plano da seção 6.11 dão o resultado da tabela.
+- [x] Os 7 estados aparecem cada um na sua situação, na ordem da tabela.
+- [x] Registrar estudo muda `livre_hoje` e os blocos no pedido seguinte.
+- [x] Teste de duas contas: metas, registros e tempo livre de A não mudam o plano de B.
 
 #### 22. Tela: hoje
 
