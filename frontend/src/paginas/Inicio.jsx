@@ -1,15 +1,15 @@
 import Topo from "../componentes/Topo.jsx";
 import Beneficios from "../componentes/Beneficios.jsx";
+import ComoFunciona from "../componentes/ComoFunciona.jsx";
 import Rodape from "../componentes/Rodape.jsx";
-import { lerEntrada } from "../entrada.js";
 
-// Landing page: topo com formulário, benefícios e rodapé
+// Página inicial: topo, benefícios, passos, chamada final e rodapé
 export default function Inicio() {
-  const entrada = lerEntrada();
   return (
     <>
-      <Topo entrada={entrada} />
+      <Topo />
       <Beneficios />
+      <ComoFunciona />
       <Rodape />
     </>
   );
