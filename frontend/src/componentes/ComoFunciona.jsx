@@ -1,3 +1,5 @@
+import { Link } from "../navegacao.jsx";
+
 // Textos do briefing (6.1)
 const PASSOS = [
   "Cadastre suas matérias, cursos e projetos.",
@@ -19,7 +21,7 @@ export default function ComoFunciona() {
       </ol>
       <div className="chamada-final">
         <p>Comece hoje. Leva menos de um minuto.</p>
-        <a className="botao" href="/criar-conta">Criar conta</a>
+        <Link className="botao" href="/criar-conta">Criar conta</Link>
       </div>
     </main>
   );

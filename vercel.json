@@ -9,9 +9,35 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/painel", "destination": "/index.html" },
-    { "source": "/convites", "destination": "/index.html" },
-    { "source": "/privacidade", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/painel",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/painel/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/convites",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/convites/",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
