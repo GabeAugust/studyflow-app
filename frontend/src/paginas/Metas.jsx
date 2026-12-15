@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import CorMateria from "../componentes/CorMateria.jsx";
 import { Link } from "../navegacao.jsx";
-import { apagarMeta, listarMaterias, listarMetas, marcarMeta, salvarMeta } from "../api.js";
+import { apagarMeta, listarMaterias, listarMetas, marcarMeta, repetirMetas, salvarMeta } from "../api.js";
 import { formatarMinutos } from "../tempo.js";
 
 // Textos do briefing 6.7 e 6.14
@@ -150,6 +150,25 @@ export default function Metas() {
     }
   }
 
+  // Copia as metas da semana passada. O botão fica desativado enquanto o pedido está em andamento
+  async function repetir() {
+    if (jaEnviando.current) return;
+    jaEnviando.current = true;
+    setEnviando(true);
+    setAviso("");
+    const r = await repetirMetas();
+    if (r === "ok") {
+      await carregar();
+      setAviso("Metas da semana passada copiadas.");
+    } else if (r === "nada_para_repetir") {
+      setAviso("A semana passada não tem metas para copiar.");
+    } else {
+      setAviso(FALHA_SALVAR);
+    }
+    jaEnviando.current = false;
+    setEnviando(false);
+  }
+
   async function apagar() {
     if (jaEnviando.current) return;
     jaEnviando.current = true;
@@ -191,9 +210,14 @@ export default function Metas() {
         <p>Cadastre uma matéria antes de criar metas. <Link href="/materias">Ir para matérias</Link></p>
       ) : (
         !form && (
-          <button type="button" className="botao-nova" ref={botaoNova} onClick={() => abrirForm(null)}>
-            Nova meta
-          </button>
+          <>
+            <button type="button" className="botao-nova" ref={botaoNova} onClick={() => abrirForm(null)}>
+              Nova meta
+            </button>
+            <button type="button" className="secundario" onClick={repetir} disabled={enviando}>
+              Repetir metas da semana passada
+            </button>
+          </>
         )
       )}
 

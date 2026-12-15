@@ -208,3 +208,16 @@ export async function apagarMeta(id) {
     return "falha";
   }
 }
+
+// Copia as metas da semana passada para esta semana (sem corpo).
+// Devolve "ok" (200, mesmo com 0 copiadas), "nada_para_repetir" (409) ou "falha".
+export async function repetirMetas() {
+  try {
+    const resposta = await chamarApi("/api/metas/repetir", { method: "POST" });
+    if (resposta.status === 200) return "ok";
+    if (resposta.status === 409) return "nada_para_repetir";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}
