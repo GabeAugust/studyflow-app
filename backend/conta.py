@@ -6,6 +6,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 from argon2 import PasswordHasher
+from argon2.exceptions import VerificationError
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -14,6 +15,11 @@ import banco
 
 router = APIRouter()
 hasher = PasswordHasher()  # Argon2id, com os padrões da biblioteca
+# Hash de uma senha qualquer: confere-se contra ele quando o e-mail não existe,
+# para o tempo de resposta ser parecido e o erro não revelar se a conta existe.
+HASH_FALSO = hasher.hash("senha-que-ninguem-usa")
+
+MAX_ERROS = 5  # senhas erradas permitidas em 15 minutos, por e-mail
 
 COOKIE = "sessao"
 DIAS = 30  # vida da sessão e do cookie
@@ -26,6 +32,8 @@ MSG_NOME_VAZIO = "Digite como podemos te chamar."
 MSG_EMAIL = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_SENHA_CURTA = "A senha precisa ter pelo menos 10 caracteres."
 MSG_REPETIDO = "Já existe uma conta com este e-mail. Entre com sua senha."
+MSG_INCORRETOS = "E-mail ou senha incorretos."
+MSG_MUITAS = "Muitas tentativas. Espere alguns minutos e tente de novo."
 MSG_SEM_SESSAO = "Sua sessão terminou. Entre de novo."
 
 
@@ -148,4 +156,67 @@ async def sair(request: Request):
         await run_in_threadpool(banco.apagar_sessao_usuario, hash_da_sessao(valor))
     resposta = Response(status_code=204)
     resposta.delete_cookie(COOKIE, **atributos_do_cookie())
+    return resposta
+
+
+# --- Limite de tentativas (plano 6.3). A tarefa de apagar a conta usa as mesmas três funções. ---
+
+def chave_do_email(email):
+    """O limite usa só o SHA-256 do e-mail já limpo, nunca o e-mail."""
+    return hashlib.sha256(email.encode()).hexdigest()
+
+
+async def bloqueado(email):
+    """True se esse e-mail já teve 5 senhas erradas nos últimos 15 minutos.
+    Também apaga as tentativas com mais de 15 minutos."""
+    erros = await run_in_threadpool(banco.erros_de_login, chave_do_email(email))
+    return erros >= MAX_ERROS
+
+
+async def registrar_erro(email):
+    await run_in_threadpool(banco.registrar_erro_de_login, chave_do_email(email))
+
+
+async def limpar_erros(email):
+    await run_in_threadpool(banco.apagar_erros_de_login, chave_do_email(email))
+
+
+def senha_confere(senha_hash, senha):
+    """True se a senha bate com o hash (Argon2id)."""
+    try:
+        return hasher.verify(senha_hash, senha)
+    except VerificationError:
+        return False
+
+
+@router.post("/api/sessao")
+async def entrar(request: Request):
+    # Nesta rota qualquer corpo errado (até sem Content-Type JSON) é 401 dados_incorretos.
+    try:
+        corpo = await ler_json(request)
+    except DadosInvalidos:
+        return erro(401, "dados_incorretos", MSG_INCORRETOS)
+    corpo = corpo if isinstance(corpo, dict) else {}
+    email, senha = normalizar_email(corpo.get("email")), corpo.get("senha")
+    if email is None or not isinstance(senha, str):
+        return erro(401, "dados_incorretos", MSG_INCORRETOS)
+
+    # Bloqueado: responde 429 sem conferir a senha.
+    if await bloqueado(email):
+        return erro(429, "muitas_tentativas", MSG_MUITAS)
+
+    usuario = await run_in_threadpool(banco.usuario_por_email, email)
+    # E-mail que não existe: confere contra o hash falso (mesmo tempo, mesma resposta).
+    # Senha fora do limite de tamanho nunca é a certa: nem gasta tempo conferindo.
+    if len(senha) > 128 or not texto_seguro(senha):
+        certa = False
+    else:
+        certa = await run_in_threadpool(senha_confere, usuario[3] if usuario else HASH_FALSO, senha)
+    if usuario is None or not certa:
+        await registrar_erro(email)
+        return erro(401, "dados_incorretos", MSG_INCORRETOS)
+
+    await limpar_erros(email)
+    resposta = JSONResponse(content={"nome": usuario[1], "email": usuario[2]})
+    await abrir_sessao(resposta, usuario[0])
     return resposta
