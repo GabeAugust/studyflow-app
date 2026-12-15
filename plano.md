@@ -364,10 +364,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Ponto de partida: código final do teste e briefing v3 | CTO | — | pronta | — |
-| 1 | API: só a exclusão da lista de espera | Dev Back | — | em teste | [#2](https://github.com/GabeAugust/studyflow-app/pull/2) |
+| 1 | API: só a exclusão da lista de espera | Dev Back | — | pronta | [#2](https://github.com/GabeAugust/studyflow-app/pull/2) |
 | 2 | Página inicial do app | Dev Front | — | pronta | [#1](https://github.com/GabeAugust/studyflow-app/pull/1) |
-| 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | fazendo | — |
-| 4 | API: criar conta, sessão e sair | Dev Back | 1 | a fazer | — |
+| 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | em teste | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
+| 4 | API: criar conta, sessão e sair | Dev Back | 1 | fazendo | — |
 | 5 | Privacidade: texto novo | Dev Front | 3 | a fazer | — |
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | a fazer | — |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | a fazer | — |
@@ -405,10 +405,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 
 Pronto quando:
 
-- [ ] `/api/inscritos`, `/api/convites`, `/api/convite-existe`, `/api/resposta` e `/api/painel` dão 404.
-- [ ] `POST /api/exclusao` responde igual ao teste (200 com a mesma mensagem, exista o e-mail ou não; 422 para e-mail inválido) e apaga a linha.
-- [ ] Com `LISTA_DATABASE_URL` apontando para outro banco de teste, a linha some de lá, e o banco do app não muda.
-- [ ] Toda resposta de `/api/*` tem `Cache-Control: no-store`.
+- [x] `/api/inscritos`, `/api/convites`, `/api/convite-existe`, `/api/resposta` e `/api/painel` dão 404.
+- [x] `POST /api/exclusao` responde igual ao teste (200 com a mesma mensagem, exista o e-mail ou não; 422 para e-mail inválido) e apaga a linha.
+- [x] Com `LISTA_DATABASE_URL` apontando para outro banco de teste, a linha some de lá, e o banco do app não muda.
+- [x] Toda resposta de `/api/*` tem `Cache-Control: no-store`.
 
 #### 2. Página inicial do app
 
