@@ -529,6 +529,11 @@ def repetir_metas(usuario_id):
     criar_tabelas()
     conn = abrir(os.environ.get("DATABASE_URL"))
     try:
+        # Trava por pessoa (só no Postgres): se dois pedidos da mesma pessoa chegam juntos,
+        # o segundo espera o primeiro terminar. Aí o NOT EXISTS já enxerga as cópias e não duplica.
+        # Outras pessoas não esperam. No SQLite, a gravação já é uma de cada vez.
+        if conn.postgres:
+            conn.execute("SELECT id FROM usuarios WHERE id = ? FOR UPDATE", (usuario_id,))
         atual = semana_atual()[0]
         passadas = conn.execute(
             "SELECT materia_id, tipo, alvo_min, descricao FROM metas WHERE usuario_id = ? AND semana = ? ORDER BY id",
