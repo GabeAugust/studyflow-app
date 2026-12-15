@@ -419,6 +419,7 @@ Texto da página (texto exato):
 > - Da sua conta: nome, e-mail e senha. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.
 > - Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo.
 > - Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas.
+> - Quando alguém erra a senha, guardamos por 15 minutos uma versão embaralhada do e-mail digitado. Isso serve só para bloquear quem tenta adivinhar senhas.
 >
 > **Para que usamos**
 >

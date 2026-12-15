@@ -21,7 +21,7 @@ Palavras do Gabriel, dono do projeto, enviadas pelo Marketing:
 | Back-end | FastAPI em Python. Na Vercel, `api/index.py` importa `backend/main.py` | Igual ao teste |
 | Banco no computador | SQLite (`backend/studyflow.db`) | Roda sem conta e sem internet |
 | Banco do app | Neon novo, só do app. Ramo `main` para produção e ramo `preview` para as prévias dos PRs | Teste e dado real nunca se misturam. Ramos são grátis no Neon |
-| Lista de espera | Fica no banco do teste. Só a exclusão usa esse banco, pela variável `LISTA_DATABASE_URL` (só em produção) | Os e-mails não saem de lá e a exclusão prometida continua funcionando |
+| Lista de espera | Fica no banco do teste. Só a exclusão usa esse banco, pela variável `LISTA_DATABASE_URL` (só em produção). No fim, o site do teste para de aceitar e-mails e manda as visitas para o app (tarefa 28) | Os e-mails não saem de lá e a exclusão prometida continua funcionando |
 | Senha | Argon2id com `argon2-cffi` (padrões da biblioteca) | Pedido de segurança. Tem pacote pronto para Python 3.14 |
 | Sessão | Cookie `sessao`, valor aleatório. O banco guarda só o SHA-256 dele | Quem lê o banco não consegue entrar como ninguém |
 | Datas | Dia em `America/Sao_Paulo` (`zoneinfo` + pacote `tzdata`). Semana de segunda a domingo | Briefing 5.2 |
@@ -391,6 +391,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | a fazer | — |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
+| 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
 
 ### Detalhes
 
@@ -788,3 +789,21 @@ Pronto quando:
 - [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
 - [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
 - [ ] As outras contas criadas pela equipe no endereço público foram apagadas.
+
+#### 28. Site do teste manda as visitas para o app
+
+Decisão do Gabriel, enviada pelo Marketing: "Site novo, separado. O site antigo para de aceitar e-mails e manda os visitantes para o app."
+
+- **Quem:** Dev Front
+- **Repositório:** `GabeAugust/studyflow` (o antigo), pasta do Dev Front de lá. É a única tarefa permitida nesse repositório.
+- **O que fazer:** No `vercel.json` do teste, redirecionar todas as visitas para o endereço público do app, com o mesmo caminho e os mesmos parâmetros (`/?origem=…`, `/?convite=…`, `/privacidade`). Ficam de fora só `/painel` e `/api/painel*`, para o Gabriel continuar vendo os números da lista. A inscrição para de funcionar porque a página e `/api/inscritos` passam a redirecionar.
+- **Não entra:** apagar e-mails, mudar o banco ou as variáveis do projeto do teste. A exclusão do app usa esse banco.
+- **Branch:** `feat/redirecionar-para-app`
+- **Depende de:** tarefa 27. O merge só acontece com o app publicado e testado.
+
+Pronto quando:
+
+- [ ] Na prévia do PR, `/`, `/?origem=linkedin`, `/?convite=abc` e `/privacidade` levam ao mesmo caminho no endereço do app.
+- [ ] `POST /api/inscritos` não grava mais nada.
+- [ ] `/painel` continua abrindo no site do teste.
+- [ ] O total de inscritos no banco do teste é o mesmo antes e depois.
