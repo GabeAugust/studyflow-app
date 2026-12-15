@@ -374,10 +374,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 8 | Tela: entrar | Dev Front | 6, 7 | pronta | [#8](https://github.com/GabeAugust/studyflow-app/pull/8) |
 | 9 | Menu do app e acesso com sessão | Dev Front | 8 | pronta | [#10](https://github.com/GabeAugust/studyflow-app/pull/10) |
 | 10 | API: matérias | Dev Back | 4 | pronta | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
-| 11 | Tela: matérias | Dev Front | 9, 10 | fazendo | — |
-| 12 | API: metas | Dev Back | 10 | fazendo | — |
+| 11 | Tela: matérias | Dev Front | 9, 10 | em teste | [#12](https://github.com/GabeAugust/studyflow-app/pull/12) |
+| 12 | API: metas | Dev Back | 10 | pronta | [#11](https://github.com/GabeAugust/studyflow-app/pull/11) |
 | 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
-| 14 | API: repetir metas | Dev Back | 12 | a fazer | — |
+| 14 | API: repetir metas | Dev Back | 12 | fazendo | — |
 | 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
 | 16 | API: tempo livre | Dev Back | 4 | a fazer | — |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | a fazer | — |
@@ -568,11 +568,11 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Metas de tempo (15 a 2400) e de tarefa (até 80) são criadas, editadas, marcadas e apagadas, com os erros da tabela 6.6.
-- [ ] `semana_inicio` é a segunda-feira e `semana_fim` o domingo, pelo horário de Brasília (o QA testa com `STUDYFLOW_HOJE` num domingo e numa segunda).
-- [ ] Meta de uma semana passada não aparece e dá `404` em editar ou apagar.
-- [ ] Teste de duas contas: B não vê, não muda e não apaga meta de A, nem cria meta numa matéria de A. Tudo `404`.
-- [ ] Apagar a matéria apaga as metas dela.
+- [x] Metas de tempo (15 a 2400) e de tarefa (até 80) são criadas, editadas, marcadas e apagadas, com os erros da tabela 6.6.
+- [x] `semana_inicio` é a segunda-feira e `semana_fim` o domingo, pelo horário de Brasília (o QA testa com `STUDYFLOW_HOJE` num domingo e numa segunda).
+- [x] Meta de uma semana passada não aparece e dá `404` em editar ou apagar.
+- [x] Teste de duas contas: B não vê, não muda e não apaga meta de A, nem cria meta numa matéria de A. Tudo `404`.
+- [x] Apagar a matéria apaga as metas dela.
 
 #### 13. Tela: metas
 
