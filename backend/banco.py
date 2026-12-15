@@ -5,7 +5,7 @@ Por enquanto só a exclusão da lista de espera usa o banco.
 import logging
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # O banco fica ao lado deste arquivo, não importa de onde o comando roda.
@@ -130,6 +130,12 @@ def criar_tabelas():
                 usuario_id BIGINT NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
                 vence_em TEXT NOT NULL
             )""")
+        # Erros de senha: só o SHA-256 do e-mail e a hora. Sem e-mail, IP ou dados do navegador.
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS tentativas_login (
+                chave TEXT NOT NULL,
+                feito_em TEXT NOT NULL
+            )""")
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -211,6 +217,61 @@ def apagar_sessao_usuario(hash_sessao):
     conn = abrir(os.environ.get("DATABASE_URL"))
     try:
         conn.execute("DELETE FROM sessoes_usuario WHERE hash = ?", (hash_sessao,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def usuario_por_email(email):
+    """Devolve (id, nome, email, senha_hash) da conta com esse e-mail, ou None."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        return conn.execute(
+            "SELECT id, nome, email, senha_hash FROM usuarios WHERE email = ?", (email,)
+        ).fetchone()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def erros_de_login(chave, minutos=15):
+    """Apaga as tentativas com mais de 15 minutos (de todos) e conta as dessa chave."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        limite = (datetime.now(timezone.utc) - timedelta(minutes=minutos)).isoformat()
+        conn.execute("DELETE FROM tentativas_login WHERE feito_em < ?", (limite,))
+        conn.commit()
+        return conn.execute("SELECT COUNT(*) FROM tentativas_login WHERE chave = ?", (chave,)).fetchone()[0]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def registrar_erro_de_login(chave):
+    """Grava uma senha errada (só o hash do e-mail e a hora)."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute("INSERT INTO tentativas_login (chave, feito_em) VALUES (?, ?)", (chave, agora()))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_erros_de_login(chave):
+    """Apaga as tentativas dessa chave (depois de uma entrada com sucesso)."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute("DELETE FROM tentativas_login WHERE chave = ?", (chave,))
         conn.commit()
     except Exception as e:
         falhou(e)
