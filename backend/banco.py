@@ -5,8 +5,9 @@ Por enquanto só a exclusão da lista de espera usa o banco.
 import logging
 import os
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # O banco fica ao lado deste arquivo, não importa de onde o comando roda.
 CAMINHO = Path(__file__).resolve().parent / "studyflow.db"
@@ -146,12 +147,50 @@ def criar_tabelas():
                 cor TEXT NOT NULL,
                 criado_em TEXT NOT NULL
             )""")
+        # Metas da semana. Apagar a matéria ou a conta apaga as metas (CASCADE).
+        # semana = a segunda-feira (AAAA-MM-DD). Meta de tempo usa alvo_min; meta de tarefa usa descricao.
+        conn.execute(f"""
+            CREATE TABLE IF NOT EXISTS metas (
+                id {chave},
+                usuario_id BIGINT NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
+                materia_id BIGINT NOT NULL REFERENCES materias (id) ON DELETE CASCADE,
+                semana TEXT NOT NULL,
+                tipo TEXT NOT NULL,
+                alvo_min INTEGER,
+                descricao TEXT,
+                concluida INTEGER NOT NULL DEFAULT 0,
+                criado_em TEXT NOT NULL
+            )""")
         conn.commit()
     except Exception as e:
         falhou(e)
     finally:
         conn.close()
     _tabelas_prontas = True
+
+
+def data_em_brasilia(instante):
+    """A data (no horário de Brasília) de um instante em UTC."""
+    return instante.astimezone(ZoneInfo("America/Sao_Paulo")).date()
+
+
+def hoje():
+    """Data de hoje em Brasília. No computador, STUDYFLOW_HOJE=AAAA-MM-DD fixa o dia (para testes).
+    Com VERCEL definida, essa variável é ignorada."""
+    fixa = os.environ.get("STUDYFLOW_HOJE")
+    if fixa and not os.environ.get("VERCEL"):
+        try:
+            return date.fromisoformat(fixa)
+        except ValueError:
+            pass  # data mal escrita: usa o dia de verdade
+    return data_em_brasilia(datetime.now(timezone.utc))
+
+
+def semana_atual():
+    """(segunda, domingo) da semana de hoje, como texto AAAA-MM-DD."""
+    d = hoje()
+    segunda = d - timedelta(days=d.weekday())  # weekday(): segunda = 0
+    return segunda.isoformat(), (segunda + timedelta(days=6)).isoformat()
 
 
 def agora():
@@ -348,6 +387,126 @@ def apagar_materia(usuario_id, materia_id):
     try:
         cur = conn.execute(
             "DELETE FROM materias WHERE id = ? AND usuario_id = ? RETURNING id", (materia_id, usuario_id)
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+# --- Metas. Toda consulta filtra por usuario_id e só enxerga a semana atual. ---
+
+# Colunas lidas: id, materia_id, nome e cor da matéria, tipo, alvo_min, descricao, concluida.
+SELECT_META = """
+    SELECT m.id, m.materia_id, ma.nome, ma.cor, m.tipo, m.alvo_min, m.descricao, m.concluida
+    FROM metas m JOIN materias ma ON ma.id = m.materia_id AND ma.usuario_id = m.usuario_id
+"""
+
+
+def listar_metas(usuario_id):
+    """Metas da semana atual, da mais antiga para a mais nova."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        return conn.execute(
+            SELECT_META + " WHERE m.usuario_id = ? AND m.semana = ? ORDER BY m.id",
+            (usuario_id, semana_atual()[0]),
+        ).fetchall()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def buscar_meta(usuario_id, meta_id):
+    """Uma meta da semana atual dessa pessoa, ou None."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        return conn.execute(
+            SELECT_META + " WHERE m.usuario_id = ? AND m.semana = ? AND m.id = ?",
+            (usuario_id, semana_atual()[0], meta_id),
+        ).fetchone()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_meta(usuario_id, materia_id, tipo, alvo_min, descricao):
+    """Cria a meta na semana atual e devolve o id. Devolve None se a matéria não é dessa pessoa."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        # O SELECT só devolve linha se a matéria for do usuário: assim nada é criado por engano.
+        cur = conn.execute(
+            """INSERT INTO metas (usuario_id, materia_id, semana, tipo, alvo_min, descricao, concluida, criado_em)
+               SELECT ?, id, ?, ?, ?, ?, 0, ? FROM materias WHERE id = ? AND usuario_id = ?
+               RETURNING id""",
+            (usuario_id, semana_atual()[0], tipo, alvo_min, descricao, agora(), materia_id, usuario_id),
+        )
+        linha = cur.fetchone()
+        conn.commit()
+        return linha[0] if linha else None
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def editar_meta(usuario_id, meta_id, materia_id, tipo, alvo_min, descricao):
+    """True se a meta (da semana atual) e a matéria são dessa pessoa e a meta foi editada.
+    A marcação de concluída fica se a meta continua tarefa; se virou tempo, volta a 0."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            """UPDATE metas SET materia_id = ?, tipo = ?, alvo_min = ?, descricao = ?,
+                      concluida = CASE WHEN ? = 'tarefa' THEN concluida ELSE 0 END
+               WHERE id = ? AND usuario_id = ? AND semana = ?
+                 AND EXISTS (SELECT 1 FROM materias WHERE id = ? AND usuario_id = ?)
+               RETURNING id""",
+            (materia_id, tipo, alvo_min, descricao, tipo,
+             meta_id, usuario_id, semana_atual()[0], materia_id, usuario_id),
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def marcar_meta(usuario_id, meta_id, concluida):
+    """Marca ou desmarca uma meta de tarefa da semana atual. True se achou."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "UPDATE metas SET concluida = ? WHERE id = ? AND usuario_id = ? AND semana = ? AND tipo = 'tarefa' RETURNING id",
+            (1 if concluida else 0, meta_id, usuario_id, semana_atual()[0]),
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_meta(usuario_id, meta_id):
+    """True se a meta (da semana atual) era dessa pessoa e foi apagada."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "DELETE FROM metas WHERE id = ? AND usuario_id = ? AND semana = ? RETURNING id",
+            (meta_id, usuario_id, semana_atual()[0]),
         )
         achou = cur.fetchone() is not None
         conn.commit()
