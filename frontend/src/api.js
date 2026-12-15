@@ -27,7 +27,7 @@ export async function lerConta() {
     if (resposta.status !== 200) return { estado: "falha" };
     const dados = await resposta.json();
     if (typeof dados.nome !== "string") return { estado: "falha" };
-    return { estado: "ok", nome: dados.nome };
+    return { estado: "ok", nome: dados.nome, email: dados.email };
   } catch {
     return { estado: "falha" }; // sem conexão ou resposta que não é JSON
   }
@@ -219,5 +219,39 @@ export async function repetirMetas() {
     return "falha";
   } catch {
     return "falha";
+  }
+}
+
+// ---- Tempo livre (usa chamarApi) ----
+
+// Devolve { estado: "ok", dias } (dias = 7 números ou null se nunca salvou) ou { estado: "falha" }.
+export async function lerTempoLivre() {
+  try {
+    const resposta = await chamarApi("/api/tempo-livre");
+    if (resposta.status !== 200) return { estado: "falha" };
+    const corpo = await resposta.json();
+    return { estado: "ok", dias: Array.isArray(corpo.dias) ? corpo.dias : null };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Salva os 7 minutos (segunda a domingo).
+// Devolve { estado: "ok", dias }, { estado: "fora_do_limite" } (422) ou { estado: "falha" }.
+export async function salvarTempoLivre(dias) {
+  try {
+    const resposta = await chamarApi("/api/tempo-livre", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dias }),
+    });
+    if (resposta.status === 200) {
+      const corpo = await resposta.json();
+      return { estado: "ok", dias: corpo.dias };
+    }
+    if (resposta.status === 422) return { estado: "fora_do_limite" };
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
   }
 }
