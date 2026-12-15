@@ -93,3 +93,51 @@ export async function sairDaConta() {
     // sem conexão: a tela volta para a página inicial do mesmo jeito
   }
 }
+
+// ---- Matérias (todas usam chamarApi: 401 vai para /entrar com o aviso) ----
+
+// Devolve { estado: "ok", lista } ou { estado: "falha" }.
+export async function listarMaterias() {
+  try {
+    const resposta = await chamarApi("/api/materias");
+    if (resposta.status !== 200) return { estado: "falha" }; // 401 já foi tratado por chamarApi
+    const lista = await resposta.json();
+    return Array.isArray(lista) ? { estado: "ok", lista } : { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Cria (id vazio) ou edita (com id) uma matéria. dados: { nome, tipo, cor }.
+// Devolve { estado: "ok" }, { estado: "erro", codigo } (nome_vazio ou nome_longo),
+// { estado: "nao_encontrado" } (404) ou { estado: "falha" }.
+export async function salvarMateria(id, dados) {
+  try {
+    const resposta = await chamarApi(id ? `/api/materias/${id}` : "/api/materias", {
+      method: id ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+    if (resposta.status === 200 || resposta.status === 201) return { estado: "ok" };
+    if (resposta.status === 404) return { estado: "nao_encontrado" };
+    if (resposta.status === 422) {
+      const corpo = await resposta.json();
+      if (corpo.erro === "nome_vazio" || corpo.erro === "nome_longo") return { estado: "erro", codigo: corpo.erro };
+    }
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
+
+// Apaga uma matéria. Devolve "ok" (204), "nao_encontrado" (404) ou "falha".
+export async function apagarMateria(id) {
+  try {
+    const resposta = await chamarApi(`/api/materias/${id}`, { method: "DELETE" });
+    if (resposta.status === 204) return "ok";
+    if (resposta.status === 404) return "nao_encontrado";
+    return "falha";
+  } catch {
+    return "falha";
+  }
+}

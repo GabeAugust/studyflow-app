@@ -234,3 +234,30 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
   .menu-app a, .menu-app button { flex: 1; min-height: 56px; padding: 0 4px; font-size: 0.72rem; }
   .menu-app ~ footer .container { padding-bottom: 56px; } /* o menu fixo não cobre o rodapé */
 }
+
+/* Tela de matérias */
+.botao-nova { margin: 0 0 12px; }
+.form-materia { margin: 16px 0 24px; animation: none; }
+.form-materia h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.form-materia select {
+  width: 100%; padding: 12px; font-size: 1rem; background: #fff; color: #0F172A;
+  border: 2px solid #0F172A; border-radius: 10px;
+}
+.form-materia button.secundario { margin-top: 8px; }
+.escolha-cor { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.escolha-cor legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.cores { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Cada cor é um botão de rádio de verdade: escondido na tela, mas com foco e teclado */
+.opcao-cor { position: relative; display: inline-flex; margin: 0 !important; cursor: pointer; }
+.opcao-cor input { position: absolute; opacity: 0; width: 44px; height: 44px; margin: 0; cursor: pointer; }
+.opcao-cor .bolinha-cor { width: 44px; height: 44px; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.35); }
+.opcao-cor input:checked + .bolinha-cor { box-shadow: 0 0 0 3px #0F172A; }
+.opcao-cor input:focus-visible + .bolinha-cor { outline: 3px solid #4F46E5; outline-offset: 3px; }
+.bolinha-cor { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%; }
+.lista-materias { list-style: none; margin: 16px 0 0; padding: 0; }
+.lista-materias > li { padding: 14px 0; border-top: 1px solid rgba(15, 23, 42, 0.15); }
+.materia-linha { display: flex; align-items: center; gap: 12px; }
+.materia-texto { display: flex; flex-direction: column; min-width: 0; }
+.materia-botoes { display: flex; gap: 8px; margin-top: 10px; }
+.materia-botoes button { margin-top: 0; padding: 10px; min-height: 44px; font-size: 1rem; }
+.lista-materias .confirmacao button { margin-top: 8px; }
