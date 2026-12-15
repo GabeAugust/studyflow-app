@@ -367,10 +367,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 1 | API: só a exclusão da lista de espera | Dev Back | — | pronta | [#2](https://github.com/GabeAugust/studyflow-app/pull/2) |
 | 2 | Página inicial do app | Dev Front | — | pronta | [#1](https://github.com/GabeAugust/studyflow-app/pull/1) |
 | 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | pronta | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
-| 4 | API: criar conta, sessão e sair | Dev Back | 1 | fazendo | — |
+| 4 | API: criar conta, sessão e sair | Dev Back | 1 | pronta | [#5](https://github.com/GabeAugust/studyflow-app/pull/5) |
 | 5 | Privacidade: texto novo | Dev Front | 3 | pronta | [#4](https://github.com/GabeAugust/studyflow-app/pull/4) |
-| 6 | API: entrar e limite de tentativas | Dev Back | 4 | a fazer | — |
-| 7 | Tela: criar conta | Dev Front | 3, 4 | a fazer | — |
+| 6 | API: entrar e limite de tentativas | Dev Back | 4 | fazendo | — |
+| 7 | Tela: criar conta | Dev Front | 3, 4 | fazendo | — |
 | 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
 | 9 | Menu do app e acesso com sessão | Dev Front | 8 | a fazer | — |
 | 10 | API: matérias | Dev Back | 4 | a fazer | — |
@@ -450,11 +450,11 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Criar conta dá 201 com cookie `sessao` `HttpOnly`, `SameSite=Lax`, `Path=/` (e `Secure` com `VERCEL` definida), e `GET /api/conta` devolve nome e e-mail.
-- [ ] `Ana@Exemplo.com ` e `ana@exemplo.com` são a mesma conta: a segunda dá `409 email_repetido`.
-- [ ] Nome vazio, e-mail inválido e senha com 9 caracteres dão os erros da tabela 6.4.
-- [ ] No banco, a senha começa com `$argon2id$` e a sessão guarda só o SHA-256 (o valor do cookie não aparece no banco).
-- [ ] `DELETE /api/sessao` apaga a sessão: o mesmo cookie depois dá `401 sem_sessao`.
+- [x] Criar conta dá 201 com cookie `sessao` `HttpOnly`, `SameSite=Lax`, `Path=/` (e `Secure` com `VERCEL` definida), e `GET /api/conta` devolve nome e e-mail.
+- [x] `Ana@Exemplo.com ` e `ana@exemplo.com` são a mesma conta: a segunda dá `409 email_repetido`.
+- [x] Nome vazio, e-mail inválido e senha com 9 caracteres dão os erros da tabela 6.4.
+- [x] No banco, a senha começa com `$argon2id$` e a sessão guarda só o SHA-256 (o valor do cookie não aparece no banco).
+- [x] `DELETE /api/sessao` apaga a sessão: o mesmo cookie depois dá `401 sem_sessao`.
 
 #### 5. Privacidade: texto novo
 
