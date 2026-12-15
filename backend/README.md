@@ -30,14 +30,34 @@ Nunca coloque o endereço real do banco no código nem no GitHub.
 
 ## Rotas
 
-Por enquanto a API só tem `POST /api/exclusao` (apagar um e-mail da lista de espera do teste). Qualquer outra rota de `/api/*` responde `404`. Toda resposta de `/api/*` leva `Cache-Control: no-store`, e todo erro tem o formato `{"erro": "...", "mensagem": "..."}`.
+- `POST /api/conta`: cria a conta (nome, e-mail, senha) e já entra (cookie `sessao`).
+- `GET /api/conta`: nome e e-mail de quem está logado (`401 sem_sessao` sem sessão).
+- `DELETE /api/sessao`: sai (`204`, também sem sessão).
+- `POST /api/exclusao`: apaga um e-mail da lista de espera do teste.
+
+Qualquer outra rota de `/api/*` responde `404`. `POST`, `PUT` e `PATCH` sem `Content-Type: application/json`, ou com JSON quebrado, respondem `422 dados_invalidos`. Toda resposta de `/api/*` leva `Cache-Control: no-store`, e todo erro tem o formato `{"erro": "...", "mensagem": "..."}`.
 
 ## Lista de espera (LISTA_DATABASE_URL)
 
 - Com a variável `LISTA_DATABASE_URL`, a exclusão apaga no banco da lista (Postgres, ou o caminho de um arquivo SQLite, só para testes). A API não cria tabela nesse banco e não mexe no banco do app.
 - Sem ela, a exclusão usa a tabela `inscritos` do banco do app.
 
+## Conta e sessão
+
+A senha é guardada com Argon2id (nunca em texto). O cookie `sessao` tem um valor sorteado; o banco guarda só o SHA-256 dele. A sessão dura 30 dias. O cookie é `HttpOnly` e `SameSite=Lax`, e ganha `Secure` quando a variável `VERCEL` existe. O código fica em `conta.py`; as outras rotas com login usam `conta.sessao_atual(request)`.
+
 ## Exemplo com curl
+
+Criar conta, ver a conta e sair (o `-c`/`-b` guarda e manda o cookie num arquivo temporário):
+
+```bash
+curl -i -c cookies.txt -X POST http://127.0.0.1:8000/api/conta \
+  -H "Content-Type: application/json" \
+  -d '{"nome": "Ana", "email": "ana@exemplo.com", "senha": "uma-senha-de-teste"}'
+curl -i -b cookies.txt http://127.0.0.1:8000/api/conta
+curl -i -b cookies.txt -X DELETE http://127.0.0.1:8000/api/sessao
+rm cookies.txt
+```
 
 Apagar um e-mail (200 com a mesma mensagem, exista ou não; 422 para e-mail inválido):
 

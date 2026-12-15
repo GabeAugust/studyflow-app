@@ -5,6 +5,7 @@ Por enquanto só a exclusão da lista de espera usa o banco.
 import logging
 import os
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 
 # O banco fica ao lado deste arquivo, não importa de onde o comando roda.
@@ -23,15 +24,23 @@ CREATE TABLE IF NOT EXISTS inscritos (
 """
 
 
+class EmailRepetido(Exception):
+    """Já existe uma conta com este e-mail."""
+
+
 class BancoIndisponivel(Exception):
     """O banco não existe ou não responde. Nunca leva detalhes do erro."""
 
+
+_tabelas_prontas = False
 
 registro = logging.getLogger("uvicorn.error")
 
 
 def falhou(erro):
     """Anota só o TIPO do erro (a mensagem pode ter endereço do banco) e levanta 503."""
+    global _tabelas_prontas
+    _tabelas_prontas = False  # confere as tabelas de novo no próximo pedido
     registro.warning("banco indisponivel (%s)", type(erro).__name__)
     raise BancoIndisponivel() from None
 
@@ -70,6 +79,7 @@ def abrir(url):
             return Conexao(psycopg.connect(url, prepare_threshold=None, connect_timeout=5), True)
         # Sem endereço: o SQLite do app. Com um caminho (só em testes): esse arquivo SQLite.
         conn = sqlite3.connect(url or CAMINHO, timeout=10)
+        conn.execute("PRAGMA foreign_keys = ON")  # o SQLite deixa isso desligado por padrão
         return Conexao(conn, False)
     except Exception as e:
         falhou(e)
@@ -87,6 +97,120 @@ def apagar_inscrito(email):
         if not lista:
             conn.execute(TABELA)
         conn.execute("DELETE FROM inscritos WHERE email = ?", (email,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_tabelas():
+    """Cria as tabelas do app se ainda não existirem (nunca apaga dados).
+
+    Se o banco estiver fora do ar, levanta BancoIndisponivel e tenta de novo no próximo pedido.
+    """
+    global _tabelas_prontas
+    if _tabelas_prontas:
+        return
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        # A chave automática muda de sintaxe entre os bancos.
+        chave = "BIGSERIAL PRIMARY KEY" if conn.postgres else "INTEGER PRIMARY KEY AUTOINCREMENT"
+        conn.execute(f"""
+            CREATE TABLE IF NOT EXISTS usuarios (
+                id {chave},
+                nome TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                senha_hash TEXT NOT NULL,
+                criado_em TEXT NOT NULL
+            )""")
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS sessoes_usuario (
+                hash TEXT PRIMARY KEY,
+                usuario_id BIGINT NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
+                vence_em TEXT NOT NULL
+            )""")
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+    _tabelas_prontas = True
+
+
+def agora():
+    """Data e hora de agora, em UTC, como texto."""
+    return datetime.now(timezone.utc).isoformat()
+
+
+def criar_usuario(nome, email, senha_hash):
+    """Cria a conta e devolve o id. Levanta EmailRepetido se o e-mail já existe."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "INSERT INTO usuarios (nome, email, senha_hash, criado_em) VALUES (?, ?, ?, ?) RETURNING id",
+            (nome, email, senha_hash, agora()),
+        )
+        id_novo = cur.fetchone()[0]
+        conn.commit()
+        return id_novo
+    except Exception as e:
+        # SQLite: IntegrityError. Postgres: UniqueViolation (código 23505). Só o e-mail é único.
+        if isinstance(e, sqlite3.IntegrityError) or getattr(e, "sqlstate", None) == "23505":
+            raise EmailRepetido() from None
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_sessao_usuario(hash_sessao, usuario_id, vence_em):
+    """Guarda a sessão: só o hash do cookie, nunca o valor."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute(
+            "INSERT INTO sessoes_usuario (hash, usuario_id, vence_em) VALUES (?, ?, ?)",
+            (hash_sessao, usuario_id, vence_em),
+        )
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def usuario_da_sessao(hash_sessao):
+    """Devolve (id, nome, email) de quem tem essa sessão, ou None.
+    Sessão vencida é apagada aqui, quando aparece."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        linha = conn.execute(
+            """SELECT u.id, u.nome, u.email, s.vence_em
+               FROM sessoes_usuario s JOIN usuarios u ON u.id = s.usuario_id
+               WHERE s.hash = ?""",
+            (hash_sessao,),
+        ).fetchone()
+        if linha is None:
+            return None
+        if datetime.fromisoformat(linha[3]) <= datetime.now(timezone.utc):
+            conn.execute("DELETE FROM sessoes_usuario WHERE hash = ?", (hash_sessao,))
+            conn.commit()
+            return None
+        return linha[:3]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_sessao_usuario(hash_sessao):
+    """Apaga a sessão (sem erro se ela não existir)."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        conn.execute("DELETE FROM sessoes_usuario WHERE hash = ?", (hash_sessao,))
         conn.commit()
     except Exception as e:
         falhou(e)

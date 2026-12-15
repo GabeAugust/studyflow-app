@@ -1,16 +1,13 @@
-"""API do StudyFlow. Por enquanto só a exclusão da lista de espera."""
-import re
+"""API do StudyFlow: conta e sessão, e a exclusão da lista de espera."""
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
 import banco
-
-# Formato aceito de e-mail (já em minúsculas).
-EMAIL_REGEX = r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}"
+import conta
 
 MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
 MSG_EXCLUIDO = "Pronto. Se este e-mail estava na lista, os dados foram apagados."
@@ -18,12 +15,24 @@ MSG_DADOS = "Confira os dados e tente de novo."
 MSG_NAO_ENCONTRADO = "Não encontramos este item."
 MSG_INDISPONIVEL = "Não foi possível fazer sua inscrição. Tente de novo em instantes."
 
-app = FastAPI()
 
 
-def erro(status, codigo, mensagem):
-    """Todo erro tem o formato {"erro", "mensagem"}."""
-    return JSONResponse(status_code=status, content={"erro": codigo, "mensagem": mensagem})
+@asynccontextmanager
+async def lifespan(app):
+    # Ao iniciar, cria as tabelas. Se o banco estiver fora do ar, a API sobe mesmo
+    # assim e tenta de novo no próximo pedido.
+    try:
+        await run_in_threadpool(banco.criar_tabelas)
+    except banco.BancoIndisponivel:
+        pass
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(conta.router)
+
+
+erro = conta.erro  # todo erro tem o formato {"erro", "mensagem"}
 
 
 # Nada de /api/* fica guardado em cache (vale também para erros).
@@ -48,30 +57,27 @@ async def http_erro(request: Request, exc: HTTPException):
     return erro(exc.status_code, "metodo_invalido", "Esta rota não aceita este método.")
 
 
+@app.exception_handler(conta.DadosInvalidos)
+async def dados_invalidos(request: Request, exc: conta.DadosInvalidos):
+    return erro(422, "dados_invalidos", MSG_DADOS)
+
+
+@app.exception_handler(conta.SemSessao)
+async def sem_sessao(request: Request, exc: conta.SemSessao):
+    return erro(401, "sem_sessao", conta.MSG_SEM_SESSAO)
+
+
 # Banco fora do ar: 503 sem nenhum detalhe do erro.
 @app.exception_handler(banco.BancoIndisponivel)
 async def indisponivel(request: Request, exc: banco.BancoIndisponivel):
     return erro(503, "indisponivel", MSG_INDISPONIVEL)
 
 
-def normalizar(email):
-    """Devolve o e-mail limpo, ou None se for inválido."""
-    if not isinstance(email, str):
-        return None
-    email = email.strip().lower()
-    if len(email) > 254 or not re.fullmatch(EMAIL_REGEX, email):
-        return None
-    return email
-
-
 @app.post("/api/exclusao")
 async def excluir(request: Request):
-    # Lemos o corpo à mão para tratar JSON quebrado e tipos errados.
-    try:
-        corpo = await request.json()
-    except Exception:
-        return erro(422, "dados_invalidos", MSG_DADOS)
-    email = normalizar(corpo.get("email") if isinstance(corpo, dict) else None)
+    # Sem Content-Type JSON ou com JSON quebrado: 422 dados_invalidos.
+    corpo = await conta.ler_json(request)
+    email = conta.normalizar_email(corpo.get("email") if isinstance(corpo, dict) else None)
     if email is None:
         return erro(422, "email_invalido", MSG_INVALIDO)
 
