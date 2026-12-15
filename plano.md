@@ -377,9 +377,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 11 | Tela: matérias | Dev Front | 9, 10 | pronta | [#12](https://github.com/GabeAugust/studyflow-app/pull/12) |
 | 12 | API: metas | Dev Back | 10 | pronta | [#11](https://github.com/GabeAugust/studyflow-app/pull/11) |
 | 13 | Tela: metas | Dev Front | 11, 12 | pronta | [#14](https://github.com/GabeAugust/studyflow-app/pull/14) |
-| 14 | API: repetir metas | Dev Back | 12 | em teste | [#13](https://github.com/GabeAugust/studyflow-app/pull/13) |
-| 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
-| 16 | API: tempo livre | Dev Back | 4 | a fazer | — |
+| 14 | API: repetir metas | Dev Back | 12 | pronta | [#13](https://github.com/GabeAugust/studyflow-app/pull/13) |
+| 15 | Tela: repetir metas | Dev Front | 13, 14 | fazendo | — |
+| 16 | API: tempo livre | Dev Back | 4 | fazendo | — |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | a fazer | — |
 | 18 | API: registros | Dev Back | 12 | a fazer | — |
 | 19 | Janela: registrar estudo | Dev Front | 13, 18 | a fazer | — |
@@ -599,10 +599,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] As metas da semana passada viram metas desta semana, com tarefas desmarcadas e tempo feito da semana nova.
-- [ ] Apertar duas vezes não duplica.
-- [ ] Semana passada sem metas dá `409 nada_para_repetir`.
-- [ ] Só copia metas da própria pessoa (teste de duas contas).
+- [x] As metas da semana passada viram metas desta semana, com tarefas desmarcadas e tempo feito da semana nova.
+- [x] Apertar duas vezes não duplica.
+- [x] Semana passada sem metas dá `409 nada_para_repetir`.
+- [x] Só copia metas da própria pessoa (teste de duas contas).
 
 #### 15. Tela: repetir metas
 
