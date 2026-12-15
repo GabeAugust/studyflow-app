@@ -16,3 +16,43 @@ export async function apagarDados(email) {
     return "falha";
   }
 }
+
+// Confere se há sessão (o cookie vai sozinho, na mesma origem).
+// Devolve { estado: "ok", nome }, { estado: "sem_sessao" } (401) ou { estado: "falha" }.
+export async function lerConta() {
+  try {
+    const resposta = await fetch("/api/conta", { credentials: "same-origin" });
+    if (resposta.status === 401) return { estado: "sem_sessao" };
+    if (resposta.status !== 200) return { estado: "falha" };
+    const dados = await resposta.json();
+    if (typeof dados.nome !== "string") return { estado: "falha" };
+    return { estado: "ok", nome: dados.nome };
+  } catch {
+    return { estado: "falha" }; // sem conexão ou resposta que não é JSON
+  }
+}
+
+// Cria a conta. A senha vai só no corpo do pedido.
+// Devolve { estado: "ok", nome }, { estado: "erro", codigo } (nome_vazio, email_invalido,
+// email_repetido ou senha_curta) ou { estado: "falha" } (503, rede, dados_invalidos...).
+export async function criarConta(nome, email, senha) {
+  try {
+    const resposta = await fetch("/api/conta", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome, email, senha }),
+    });
+    if (resposta.status === 201) {
+      const dados = await resposta.json();
+      return { estado: "ok", nome: dados.nome };
+    }
+    const dados = await resposta.json();
+    if (["nome_vazio", "email_invalido", "email_repetido", "senha_curta"].includes(dados.erro)) {
+      return { estado: "erro", codigo: dados.erro };
+    }
+    return { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}
