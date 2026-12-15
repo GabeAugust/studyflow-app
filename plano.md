@@ -283,9 +283,9 @@ Plano de hoje (`i = 2`):
 
 | # | Tempo livre | Metas e feito | Registrado hoje | Resultado esperado |
 | --- | --- | --- | --- | --- |
-| 1 | seg–sex 60, sáb 120, dom 0 (LT 420, LA 180) | BD tempo 300, feito 60 antes de hoje. Redes tempo 120, feito 60. Algoritmos tarefa aberta | 0 | `livre_hoje` 60. Blocos: BD 60 (atraso 69). Redes fora (atraso −8, sem tempo sobrando). Tarefas: Algoritmos |
-| 2 | igual ao 1 | igual ao 1 | 20 min de BD | `livre_hoje` 40. Blocos: BD 40 |
-| 3 | todos os dias 120 (LT 840, LA 360) | A tempo 180, feito 0. B tempo 120, feito 0. C tempo 60, feito 50 | 0 | Blocos: A 75 (atraso 78), B 45 (atraso 52, limitado ao que sobrou). C fora (falta 10) |
+| 1 | seg–sex 60, sáb 120, dom 0 (LT 420, LA 180) | BD tempo 300, feito 60 antes de hoje. Redes tempo 120, feito 60. Algoritmos tarefa aberta | 0 | em teste | [#2](https://github.com/GabeAugust/studyflow-app/pull/2) 
+| 2 | igual ao 1 | igual ao 1 | 20 min de BD | pronta | [#1](https://github.com/GabeAugust/studyflow-app/pull/1) 
+| 3 | todos os dias 120 (LT 840, LA 360) | A tempo 180, feito 0. B tempo 120, feito 0. C tempo 60, feito 50 | 0 | fazendo |
 | 4 | todos os dias 180 (LT 1260, LA 540) | igual ao 3 | 0 | Passo 1: A 75, B 50. Passo 2: A + 55. Blocos: A 130 ("2 h 10 min"), B 50 |
 | 5 | quarta 0 | alguma meta aberta | 0 | `estado` `folga` |
 | 6 | quarta 60 | alguma meta aberta depois do registro | 60 min | `estado` `tempo_usado` |
@@ -420,10 +420,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos da 6.1 e da seção 3 estão iguais ao briefing. Visual, cores, cartões e animações continuam.
-- [ ] Não há campo de e-mail na página inicial.
-- [ ] `/?origem=linkedin` e `/?convite=abc` abrem a página sem erro e sem nada no `localStorage`, `sessionStorage` ou cookie.
-- [ ] As três descrições do `index.html` têm o texto exato da 6.15.
+- [x] Todos os textos da 6.1 e da seção 3 estão iguais ao briefing. Visual, cores, cartões e animações continuam.
+- [x] Não há campo de e-mail na página inicial.
+- [x] `/?origem=linkedin` e `/?convite=abc` abrem a página sem erro e sem nada no `localStorage`, `sessionStorage` ou cookie.
+- [x] As três descrições do `index.html` têm o texto exato da 6.15.
 
 #### 3. Rotas, página não encontrada e links antigos
 
