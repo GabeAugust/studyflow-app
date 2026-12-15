@@ -368,7 +368,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 2 | Página inicial do app | Dev Front | — | pronta | [#1](https://github.com/GabeAugust/studyflow-app/pull/1) |
 | 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | pronta | [#3](https://github.com/GabeAugust/studyflow-app/pull/3) |
 | 4 | API: criar conta, sessão e sair | Dev Back | 1 | fazendo | — |
-| 5 | Privacidade: texto novo | Dev Front | 3 | fazendo | — |
+| 5 | Privacidade: texto novo | Dev Front | 3 | pronta | [#4](https://github.com/GabeAugust/studyflow-app/pull/4) |
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | a fazer | — |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | a fazer | — |
 | 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
@@ -466,9 +466,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] O título da aba e todo o texto estão iguais à 6.13.
-- [ ] O formulário de exclusão funciona como antes (mensagens da versão 2).
-- [ ] O link "Privacidade" do rodapé leva a esta página.
+- [x] O título da aba e todo o texto estão iguais à 6.13.
+- [x] O formulário de exclusão funciona como antes (mensagens da versão 2).
+- [x] O link "Privacidade" do rodapé leva a esta página.
 
 #### 6. API: entrar e limite de tentativas
 
