@@ -1,4 +1,5 @@
 // Chamadas à API. Endereço relativo: o Vite (ou o site publicado) repassa /api.
+import { irParaEntrarSemSessao } from "./navegacao.jsx";
 
 // Pede a exclusão dos dados. O e-mail vai no corpo, nunca no endereço.
 // Devolve "ok" (200), "invalido" (422) ou "falha" (503, outro status ou sem conexão).
@@ -73,5 +74,22 @@ export async function entrar(email, senha) {
     return "falha";
   } catch {
     return "falha";
+  }
+}
+
+// Jeito único de chamar a API a partir das telas do app (com sessão).
+// Se a API responder 401, vai para /entrar com o aviso. Quem chama recebe a resposta de volta.
+export async function chamarApi(url, opcoes = {}) {
+  const resposta = await fetch(url, { credentials: "same-origin", ...opcoes });
+  if (resposta.status === 401) irParaEntrarSemSessao();
+  return resposta;
+}
+
+// Sai da conta (a API apaga a sessão e o cookie). Se a rede falhar, o resultado é o mesmo para a tela.
+export async function sairDaConta() {
+  try {
+    await fetch("/api/sessao", { method: "DELETE", credentials: "same-origin" });
+  } catch {
+    // sem conexão: a tela volta para a página inicial do mesmo jeito
   }
 }
