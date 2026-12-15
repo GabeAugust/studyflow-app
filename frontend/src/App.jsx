@@ -3,10 +3,21 @@ import Inicio from "./paginas/Inicio.jsx";
 import Privacidade from "./paginas/Privacidade.jsx";
 import CriarConta from "./paginas/CriarConta.jsx";
 import Hoje from "./paginas/Hoje.jsx";
+import AreaApp from "./componentes/AreaApp.jsx";
 import Entrar from "./paginas/Entrar.jsx";
 import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
 
 const TITULO_INICIAL = "StudyFlow: seus estudos de TI organizados";
+
+// Telas do app: título da aba (briefing) e o que aparece dentro do menu.
+// As telas ainda não feitas mostram só o título.
+const TELAS_DO_APP = {
+  "/hoje": { titulo: "Hoje no StudyFlow", render: (nome) => <Hoje nome={nome} /> },
+  "/metas": { titulo: "Metas da semana", render: () => <h1>Metas da semana</h1> },
+  "/materias": { titulo: "Suas matérias e cursos", render: () => <h1>Suas matérias e cursos</h1> },
+  "/progresso": { titulo: "Seu progresso", render: () => <h1>Seu progresso</h1> },
+  "/configuracoes": { titulo: "Configurações", render: () => <h1>Configurações</h1> },
+};
 
 // Escolhe a página pelo endereço, sem biblioteca de rotas.
 // Aceita "/" no fim. Qualquer caminho desconhecido abre "Página não encontrada."
@@ -33,9 +44,11 @@ export default function App() {
   } else if (rota === "/criar-conta") {
     pagina = <CriarConta />;
     titulo = "Criar conta";
-  } else if (rota === "/hoje") {
-    pagina = <Hoje />;
-    titulo = "Hoje no StudyFlow";
+  } else if (TELAS_DO_APP[rota]) {
+    // Todas as telas do app passam por AreaApp (sessão + menu)
+    const tela = TELAS_DO_APP[rota];
+    titulo = tela.titulo;
+    pagina = <AreaApp rota={rota} render={tela.render} />;
   } else if (rota === "/entrar") {
     pagina = <Entrar />;
     titulo = "Entrar";
