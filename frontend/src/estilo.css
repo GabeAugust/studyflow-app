@@ -288,3 +288,6 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 .tempo-registro input { width: 7rem; margin: 0; }
 .atalhos-tempo { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .atalhos-tempo button { margin: 0; min-height: 44px; padding: 10px 14px; font-size: 1rem; }
+
+/* Apagar a conta */
+.apagar-conta { margin-top: 16px; padding: 16px; border: 2px solid #0F172A; border-radius: 12px; }

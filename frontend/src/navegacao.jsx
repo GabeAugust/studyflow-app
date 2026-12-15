@@ -26,6 +26,21 @@ export function limparAvisoSessao() {
   sessaoTerminou = false;
 }
 
+// Aviso "Sua conta e seus dados foram apagados." também só na memória da página.
+let contaApagada = false;
+
+// Depois de apagar a conta: vai para a página inicial com o aviso.
+export function irParaInicioContaApagada() {
+  contaApagada = true;
+  ir("/", true);
+}
+export function lerAvisoContaApagada() {
+  return contaApagada;
+}
+export function limparAvisoContaApagada() {
+  contaApagada = false;
+}
+
 // Link interno. Com Ctrl, Cmd, Shift ou botão do meio, o navegador abre como sempre.
 export function Link({ href, onClick, ...resto }) {
   function clicar(e) {
