@@ -386,7 +386,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 20 | API: progresso e sequência | Dev Back | 16, 18 | pronta | [#22](https://github.com/GabeAugust/studyflow-app/pull/22) |
 | 21 | API: plano de hoje | Dev Back | 20 | em teste | [#24](https://github.com/GabeAugust/studyflow-app/pull/24) |
 | 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
-| 23 | Tela: progresso | Dev Front | 19, 20 | em teste | [#23](https://github.com/GabeAugust/studyflow-app/pull/23) |
+| 23 | Tela: progresso | Dev Front | 19, 20 | pronta | [#23](https://github.com/GabeAugust/studyflow-app/pull/23) |
 | 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
@@ -731,9 +731,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos da 6.10 aparecem iguais ao briefing.
-- [ ] A barra e "{feito} de {meta}" batem com a API. A barra não passa de 100%.
-- [ ] Apagar um registro pede confirmação e atualiza metas e sequência na hora.
+- [x] Todos os textos da 6.10 aparecem iguais ao briefing.
+- [x] A barra e "{feito} de {meta}" batem com a API. A barra não passa de 100%.
+- [x] Apagar um registro pede confirmação e atualiza metas e sequência na hora.
 
 #### 24. API: apagar a conta
 
