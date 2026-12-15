@@ -128,3 +128,50 @@ footer { background: #0F172A; color: #fff; padding: 20px 0; font-size: 0.9rem; }
   margin: 0 0 16px; padding: 10px 12px; font-weight: 600; border-left: 6px solid #10B981;
   background: rgba(16, 185, 129, 0.12); border-radius: 4px;
 }
+
+/* Links de privacidade e página de privacidade */
+.link-discreto { color: #0F172A; }
+footer a { color: #fff; margin-left: 8px; }
+footer :focus-visible { outline-color: #fff; }
+.privacidade { padding-top: 40px; padding-bottom: 48px; max-width: 720px; }
+.privacidade h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+.privacidade p, .privacidade ul { margin: 0 0 12px; }
+.privacidade ul { padding-left: 22px; }
+
+/* Formulário de exclusão (página de privacidade): usa o cartão .form */
+.form-exclusao { margin: 16px 0 24px; animation: none; }
+.confirmacao { margin-top: 12px; padding: 12px; border-left: 6px solid #4F46E5; background: rgba(79, 70, 229, 0.08); border-radius: 4px; }
+.confirmacao p { margin: 0 0 4px; font-weight: 600; }
+/* Botão secundário: contorno índigo, texto azul-noite */
+button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5; }
+
+/* Página "Seus convites": o bloco do convite dentro do cartão, sem a linha de cima */
+.form-convites .convite { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-convites a, .convite a { color: #0F172A; }
+
+/* Pergunta opcional (dentro do cartão do formulário) */
+.pergunta { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(15, 23, 42, 0.12); }
+.pergunta fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.pergunta legend { font-size: 1.15rem; font-weight: 700; line-height: 1.25; padding: 0; margin-bottom: 8px; }
+.pergunta p { margin: 0 0 12px; }
+.pergunta .opcao { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; }
+.pergunta .opcao input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #4F46E5; }
+.pergunta button { margin-bottom: 8px; }
+.pergunta button[aria-disabled="true"] { cursor: not-allowed; }
+
+/* Tela de senha e botão Sair do painel */
+.form-senha { text-align: left; max-width: 420px; margin: 0 auto; }
+.form-senha label { display: block; font-weight: 600; margin-bottom: 6px; }
+.form-senha input {
+  width: 100%; padding: 12px; font-size: 1rem; background: #fff; color: #0F172A;
+  border: 2px solid #0F172A; border-radius: 10px;
+}
+.form-senha input:focus-visible { border-color: #4F46E5; }
+.form-senha .texto { margin: 12px 0 0; }
+.botao-sair { max-width: 220px; margin-top: 16px; }
+
+/* Blocos de lista no painel (Inscritos por dia, De onde vieram) */
+.bloco-lista { max-width: 420px; margin: 24px auto 0; text-align: left; }
+.bloco-lista h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.bloco-lista ul { list-style: none; margin: 0; padding: 0; }
+.bloco-lista li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid rgba(15, 23, 42, 0.15); }

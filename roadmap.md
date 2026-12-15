@@ -4,47 +4,51 @@ Próximos passos do app, em ordem de importância. **Isto é só um plano. Nada 
 
 As metas são hipóteses iniciais, não resultados. Ajuste cada uma depois dos primeiros usuários reais.
 
-## Visão geral
+## Em construção: versão 1
+
+A versão 1 está no `briefing.md`: conta, matérias e cursos, metas da semana, tempo livre, plano de hoje, registro de estudo, progresso com sequência e privacidade.
+
+**Como saber se a versão 1 deu certo:**
+
+- 60% das contas novas cadastram 1 matéria e 1 meta no primeiro dia.
+- Metade das tarefas do plano de hoje é registrada como estudada.
+- 30% das pessoas ainda registram estudo depois de 4 semanas.
+
+## Próximos passos
 
 | Ordem | Item | Por que nesta posição |
 | --- | --- | --- |
-| 1 | Matérias, cursos e metas da semana | É a base. Todos os outros itens usam esses dados. |
-| 2 | Plano de estudo por dia | Entrega a promessa principal: saber o que estudar hoje. |
-| 3 | Sequência de dias e progresso | Faz a pessoa voltar. Só funciona com metas e plano. |
-| 4 | Grupos de estudo e trilhas prontas | Traz gente nova e ajuda quem não sabe por onde começar. |
-| 5 | Parcerias com faculdades e bootcamps | Precisa de um app que já provou o seu valor. |
-| 6 | Versão grátis e versão paga | Só faz sentido cobrar depois que as pessoas usam e gostam. |
+| 1 | Recuperar senha e confirmar e-mail | Sem isso, quem esquece a senha perde tudo. |
+| 2 | Lembretes | Ajudam a pessoa a voltar no dia certo. |
+| 3 | Grupos de estudo e trilhas prontas | Trazem gente nova e ajudam quem não sabe por onde começar. |
+| 4 | Parcerias com faculdades e bootcamps | Precisam de um app que já provou o seu valor. |
+| 5 | Versão grátis e versão paga | Só faz sentido cobrar depois que as pessoas usam e gostam. |
 
-## 1. Cadastro de matérias, cursos e metas da semana
+## 1. Recuperar senha e confirmar e-mail
 
-- **Problema que resolve:** o material fica espalhado, e a pessoa não vê tudo o que precisa estudar.
-- **O que seria:** um lugar para registrar matérias e cursos e definir poucas metas por semana.
-- **Como saber se deu certo:** a pessoa cadastra algo no primeiro dia e volta na semana seguinte para criar novas metas.
-- **Meta inicial:** 60% dos novos usuários cadastram 1 matéria e 1 meta no primeiro dia.
+- **Problema que resolve:** na versão 1, quem esquece a senha não consegue voltar à conta.
+- **O que seria:** link por e-mail para criar uma senha nova e confirmação do e-mail ao criar a conta.
+- **Como saber se deu certo:** pedidos de ajuda sobre senha caem, e quase ninguém cria uma segunda conta.
+- **Meta inicial:** 90% dos pedidos de nova senha terminam com a pessoa dentro do app.
+- **Depende de:** um serviço de envio de e-mail. O custo precisa de aprovação.
 
-## 2. Plano do que estudar em cada dia
+## 2. Lembretes
 
-- **Problema que resolve:** a pessoa tem pouco tempo e gasta parte dele decidindo o que estudar.
-- **O que seria:** a pessoa informa o tempo livre, e o app sugere o que estudar em cada dia.
-- **Como saber se deu certo:** a pessoa segue a sugestão em vez de trocar tudo.
-- **Meta inicial:** metade das tarefas sugeridas na semana é concluída.
+- **Problema que resolve:** a pessoa esquece de abrir o app e perde a sequência.
+- **O que seria:** um lembrete opcional, no horário que a pessoa escolher, com o plano do dia.
+- **Como saber se deu certo:** quem liga os lembretes estuda mais dias por semana do que quem não liga.
+- **Meta inicial:** 1 dia a mais de estudo por semana para quem usa lembretes.
+- **Cuidado:** fácil de desligar. Nunca mandar mais de 1 por dia.
 
-## 3. Sequência de dias e progresso das metas
-
-- **Problema que resolve:** a pessoa perde o ritmo e abandona o curso porque não percebe o avanço.
-- **O que seria:** contagem de dias de estudo e progresso de cada meta, com tolerância para dias de descanso.
-- **Como saber se deu certo:** mais pessoas continuam ativas depois de um mês, sem relatos de culpa ou pressão.
-- **Meta inicial:** 30% dos usuários ainda estudam com o app depois de 4 semanas.
-
-## 4. Grupos de estudo e trilhas prontas
+## 3. Grupos de estudo e trilhas prontas
 
 - **Problema que resolve:** estudar só desanima, e quem começa não sabe qual caminho seguir.
 - **O que seria:** grupos pequenos com metas em comum e trilhas de front-end, dados e nuvem.
-- **Como saber se deu certo:** quem participa de um grupo ou trilha conclui mais metas do que quem estuda só.
+- **Como saber se deu certo:** quem participa de um grupo ou trilha cumpre mais metas do que quem estuda só.
 - **Meta inicial:** 25% de quem começa uma trilha chega à metade dela.
-- **Comece por:** uma trilha só. Escolha pela demanda dos usuários.
+- **Comece por:** uma trilha só. Escolha pelas matérias mais cadastradas no app.
 
-## 5. Parcerias com faculdades e bootcamps
+## 4. Parcerias com faculdades e bootcamps
 
 - **Problema que resolve:** alunos desistem, e as instituições percebem tarde. O app também precisa de um canal para chegar a mais estudantes.
 - **O que seria:** uma turma usa o StudyFlow com as matérias do curso já cadastradas.
@@ -52,10 +56,10 @@ As metas são hipóteses iniciais, não resultados. Ajuste cada uma depois dos p
 - **Meta inicial:** 1 turma piloto completa, com pedido de continuidade.
 - **Cuidado:** a instituição não vê dados individuais sem a autorização do aluno.
 
-## 6. Versão grátis e versão paga
+## 5. Versão grátis e versão paga
 
 - **Problema que resolve:** o app precisa se pagar sem afastar o estudante com pouco dinheiro.
-- **O que seria:** a versão grátis cobre o essencial, que são os itens 1 a 3. A versão paga traz extras, definidos com base no uso real.
+- **O que seria:** a versão grátis mantém tudo da versão 1. A versão paga traz extras, definidos com base no uso real.
 - **Como saber se deu certo:** há pessoas que pagam e renovam, e o uso da versão grátis não cai.
 - **Meta inicial:** 3% dos usuários ativos assinam, e a maioria renova no segundo mês.
 - **Antes de cobrar:** converse com usuários sobre o que vale o preço.
@@ -66,8 +70,7 @@ As metas são hipóteses iniciais, não resultados. Ajuste cada uma depois dos p
 2. Usuários reais pediram o próximo passo ou mostraram que precisam dele.
 3. O item anterior funciona bem no celular.
 
-## O que a lista de espera já pode ensinar
+## O que já dá para aprender
 
-- **O que estudam:** ajuda a escolher a linguagem, os exemplos e a primeira parceria.
-- **Origem:** mostra em qual rede vale a pena falar mais.
-- **Indicações:** mostra se as pessoas recomendam a ideia, um bom sinal para os grupos de estudo.
+- **Lista de espera:** origem, indicações e "O que você estuda?" mostram onde divulgar o app.
+- **Versão 1:** as matérias mais cadastradas mostram qual trilha criar primeiro.

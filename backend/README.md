@@ -38,10 +38,14 @@ curl -i -X POST http://127.0.0.1:8000/api/inscritos \
   -d '{"email": "ana@exemplo.com"}'
 ```
 
-Ver o total (200):
+Ver os números do painel (200 com o cookie da sessão, 401 sem ele). Primeiro entre, guardando o cookie num arquivo temporário. A senha vem da variável `PAINEL_SENHA`, que você define no seu terminal (nunca escreva a senha em arquivos):
 
 ```bash
-curl http://127.0.0.1:8000/api/inscritos/total
+curl -c cookies.txt -X POST http://127.0.0.1:8000/api/painel/entrar \
+  -H "Content-Type: application/json" \
+  -d "{\"senha\": \"$PAINEL_SENHA\"}"
+curl -b cookies.txt http://127.0.0.1:8000/api/painel
+rm cookies.txt
 ```
 
 ## Atenção: banco local da versão 1

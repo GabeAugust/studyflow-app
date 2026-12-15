@@ -1,8 +1,17 @@
 import { useState } from "react";
 
+// Texto da contagem (do briefing)
+function textoDaContagem(n) {
+  if (n === 0) return "Ninguém entrou pelo seu link ainda.";
+  if (n === 1) return "1 pessoa entrou pelo seu link.";
+  return `${n} pessoas entraram pelo seu link.`;
+}
+
 // Bloco do convite: mostra o link próprio e o botão de copiar.
 // O link usa o endereço atual do site + o código público (nunca a chave nem o e-mail).
-export default function Convite({ codigo }) {
+// chave (opcional): mostra o link "Ver meus convites" (a chave vai depois do #).
+// total (opcional): mostra quantas pessoas entraram pelo link.
+export default function Convite({ codigo, chave, total }) {
   const link = `${window.location.origin}/?convite=${codigo}`;
   const [copia, setCopia] = useState(null); // null, "ok" ou "erro"
 
@@ -32,6 +41,13 @@ export default function Convite({ codigo }) {
       <p className={"mensagem " + (copia === "erro" ? "erro" : "sucesso")} role="status">
         {copia === "ok" ? "Link copiado!" : copia === "erro" ? "Não foi possível copiar. Selecione o link e copie." : ""}
       </p>
+      {total !== undefined && <p role="status">{textoDaContagem(total)}</p>}
+      {chave && (
+        <>
+          <p>Guarde esta página para ver seus convites depois.</p>
+          <p><a href={`/convites#${chave}`}>Ver meus convites</a></p>
+        </>
+      )}
     </section>
   );
 }

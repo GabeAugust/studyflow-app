@@ -1,815 +1,783 @@
-# Plano técnico: StudyFlow, versão 2
+# Plano técnico: StudyFlow App, versão 1
 
-Este plano transforma o `briefing.md` (versão 2) em tarefas. Os textos da página ficam no briefing: copie de lá, sem mudanças. O plano da versão 1 está no histórico do Git.
+Este plano transforma o `briefing.md` (versão 3) em tarefas. Os textos das telas ficam no briefing: copie de lá, sem mudanças. O que vem depois está no `roadmap.md` e não entra agora. O plano do teste (lista de espera) está no histórico do repositório `GabeAugust/studyflow`.
 
 ## 1. Autorização e escopo
 
 Palavras do Gabriel, dono do projeto, enviadas pelo Marketing:
 
-> "Este pedido é meu e libera a equipe a passar das 3 funcionalidades iniciais."
+> "Quero o StudyFlow funcionando de verdade, para um estudante criar conta e organizar os estudos. Este pedido substitui a lista de espera como objetivo e libera a equipe a construir o app."
 
-> "Use React com Vite, em JavaScript. Isto substitui a regra de HTML, CSS e JavaScript puro das instruções, do README.md e do plano.md. O CTO atualiza esses dois arquivos."
+**Entra:** conta, matérias, metas da semana, tempo livre, plano de hoje, registrar estudo, progresso com sequência, privacidade e apagar a conta (briefing, seção 4).
 
-| Etapa | O que entra |
-| --- | --- |
-| A | Front-end em React, com visual novo e o mesmo comportamento |
-| B | Publicação na Vercel, com banco externo |
-| C | Indicação, pergunta opcional, origem, painel com senha, compartilhamento e privacidade |
-
-**Fora do escopo:** tudo o que está no `roadmap.md`, envio de e-mail, contas de usuário, ferramentas de medir visitas, prêmios, depoimentos, números de usuários, preços e data de lançamento.
+**Fora do escopo:** recuperar senha, login com Google, app de celular, lembretes, recursos pagos, grupos, trilhas, parcerias, envio de e-mail e ferramentas de medir visitas. Nenhum gasto, plano pago ou cartão sem aprovação do Gabriel.
 
 ## 2. Decisões técnicas
 
 | Tema | Decisão | Motivo |
 | --- | --- | --- |
-| Front-end | React com Vite, em JavaScript | Pedido do Gabriel |
-| Rotas do site | Escolha do componente por `window.location.pathname`, sem biblioteca | São só 4 páginas |
-| Banco em produção | Neon (Postgres), criado de dentro da Vercel | Plano grátis, sem cartão segundo o Neon, e a Vercel recebe a chave sozinha. Ninguém copia segredo. |
-| Banco no computador | SQLite, como hoje | Roda sem conta e sem internet |
-| API na Vercel | Função Python em `api/index.py`, que importa `backend/main.py` | Site e API no mesmo endereço, em um projeto só |
-| Publicação | Vercel ligada ao GitHub. Cada merge na `main` publica | Pedido do briefing |
-| Prévia dos PRs | Sem banco | A prévia nunca toca nos dados reais |
+| Base do código | Cópia do teste final (`GabeAugust/studyflow`, commit `be8a065`), já aprovado pelo QA | Traz a privacidade, a exclusão da lista de espera, o ícone e a prévia de compartilhamento |
+| Front-end | React com Vite, em JavaScript. Rotas por `window.location.pathname` com `history.pushState`, sem biblioteca | Poucas telas |
+| Back-end | FastAPI em Python. Na Vercel, `api/index.py` importa `backend/main.py` | Igual ao teste |
+| Banco no computador | SQLite (`backend/studyflow.db`) | Roda sem conta e sem internet |
+| Banco do app | Neon novo, só do app. Ramo `main` para produção e ramo `preview` para as prévias dos PRs | Teste e dado real nunca se misturam. Ramos são grátis no Neon |
+| Lista de espera | Fica no banco do teste. Só a exclusão usa esse banco, pela variável `LISTA_DATABASE_URL` (só em produção) | Os e-mails não saem de lá e a exclusão prometida continua funcionando |
+| Senha | Argon2id com `argon2-cffi` (padrões da biblioteca) | Pedido de segurança. Tem pacote pronto para Python 3.14 |
+| Sessão | Cookie `sessao`, valor aleatório. O banco guarda só o SHA-256 dele | Quem lê o banco não consegue entrar como ninguém |
+| Datas | Dia em `America/Sao_Paulo` (`zoneinfo` + pacote `tzdata`). Semana de segunda a domingo | Briefing 5.2 |
+| IDs | Números inteiros. Toda consulta filtra pelo dono | A proteção é o filtro, não o número difícil |
+| Navegador | Só o cookie de sessão. Nada em `localStorage`, `sessionStorage` ou outro cookie | O texto de privacidade (6.13) diz isso |
 
 ## 3. Como trabalhamos
 
-Regra do Gabriel para a versão 2: tarefas menores.
-
-- Cada tarefa entrega uma coisa só e vira um PR só.
-- Back-end e front-end ficam em tarefas separadas. O contrato da API, nas seções 5 e 7, vem antes das duas.
+- Cada tarefa entrega uma coisa só e vira um PR só, pequeno.
+- Back-end e front-end ficam em tarefas separadas. O contrato da API (seção 6) vem antes das duas.
 - Cada Dev recebe uma tarefa por vez. A próxima só sai depois do merge da anterior.
-- Os dois Devs trabalham ao mesmo tempo quando uma tarefa não depende da outra.
-- A `main` continua funcionando depois de cada merge.
-- A cada merge, o CTO atualiza o estado na seção 10.
+- Os dois Devs trabalham ao mesmo tempo quando não há dependência.
+- A `main` funciona depois de cada merge.
+- A cada merge, o CTO atualiza o estado na seção 11.
 
 Passos de cada tarefa:
 
-1. O Dev cria a branch a partir de `origin/main`, na pasta que já tem:
+1. O Dev cria a branch na sua pasta (`studyflow-app-back`, `studyflow-app-front`):
 
    ```bash
    git fetch origin
    git switch --no-track -c <branch> origin/main
    ```
 
-2. O Dev abre o PR e envia o link ao QA.
-3. O QA testa os itens de "Pronto quando" e comenta no PR. Aprovado, avisa o CTO.
-4. O CTO revisa, faz o merge e atualiza o estado. Depois da tarefa 10, a Vercel publica cada merge.
+2. O Dev abre o PR com `--repo GabeAugust/studyflow-app` e envia o link ao QA.
+3. O QA testa os itens de "Pronto quando" na pasta `studyflow-app-qa` e comenta no PR. Até o projeto da Vercel existir, testa no computador. Depois, também na prévia do PR.
+4. Aprovado, o QA avisa o CTO. O CTO revisa, faz o merge e atualiza o plano. A Vercel publica a `main`.
 
-Dúvida técnica: CTO. Dúvida de texto ou produto: Marketing. Ninguém muda o contrato sem o CTO. Ninguém divulga o endereço público antes do fim da etapa C, porque a página de privacidade só entra nela.
+Dúvida técnica: CTO. Dúvida de texto ou produto: Marketing. Ninguém muda o contrato sem o CTO.
 
 ## 4. Pastas
 
-```
-studyflow/
-├── api/index.py           # entrada da API na Vercel (Dev Back)
-├── vercel.json            # publicação (Dev Back)
-├── backend/               # Dev Back
-│   ├── main.py            # rotas
-│   ├── banco.py           # conexão: Neon ou SQLite
-│   ├── requirements.txt
-│   └── README.md
-└── frontend/              # Dev Front
-    ├── index.html
-    ├── package.json e package-lock.json
-    ├── vite.config.js
-    ├── public/            # ícone e imagem de compartilhamento
-    └── src/
-        ├── main.jsx
-        ├── App.jsx        # escolhe a página pelo endereço
-        ├── api.js         # todas as chamadas fetch
-        ├── textos.js      # textos do briefing
-        ├── estilo.css
-        ├── componentes/   # Topo, Formulario, Beneficios, Rodape...
-        └── paginas/       # Inicio, Painel, Convites, Privacidade
-```
-
-Não vão para o GitHub: `node_modules`, `dist`, `.venv`, `.vercel`, `*.db` e `.env`. Não crie pasta com o nome `lib`: o `.gitignore` a ignora.
-
-## 5. Etapa A: regras do React
-
-O comportamento é o da versão 1. A API não muda.
-
-**API, como já existe hoje**
-
-| Rota | Resposta |
-| --- | --- |
-| `POST /api/inscritos` com `{"email": "ana@exemplo.com"}` | `201` `{"email", "mensagem"}`, `422` `{"erro": "email_invalido", "mensagem"}` ou `409` `{"erro": "email_repetido", "mensagem"}` |
-| `GET /api/inscritos/total` | `200` `{"total": 0}` |
-
-**Regras**
-
-- O front-end chama endereços relativos, como `/api/inscritos`. Em desenvolvimento, o `vite.config.js` repassa `/api` para `http://127.0.0.1:8000`, no `server` e também no `preview`. Nenhum endereço de API fica no código das telas.
-- Páginas: `/` e `/painel`. O `painel.html` sai na tarefa 3. Endereço desconhecido mostra a página inicial.
-- Dependências: só `react`, `react-dom`, `vite` e `@vitejs/plugin-react`. Ícones em SVG dentro do projeto. Sem fontes ou arquivos de outros sites.
-- Campo vazio mostra o erro sem chamar a API. `201` sucesso, `422` inválido, `409` repetido, qualquer outro ou sem conexão = falha no envio.
-- Durante o envio, o botão fica desativado com "Enviando..." e volta ao normal em todos os casos.
-- Painel: total maior que 0 mostra rótulo e número; total 0 mostra rótulo, 0 e "Ainda não há inscritos."; erro mostra só o texto de erro.
-- O título da aba muda conforme a página.
-- Visual da seção 5 do briefing: só as cores do briefing, branco, transparências e degradês delas. Inclui o exemplo dentro do campo, que na versão 1 ficou no cinza do navegador.
-- Contraste legível: texto comum com pelo menos 4,5:1. Foco do teclado visível.
-- Com `prefers-reduced-motion`, não há animação.
-
-## 6. Etapa B: regras da publicação
-
-### 6.1 Banco
-
-`backend/banco.py` decide onde salvar:
-
-1. Com a variável `DATABASE_URL`: Neon, com `psycopg` 3.
-2. Sem ela e fora da Vercel: SQLite em `backend/studyflow.db`.
-3. Sem ela e dentro da Vercel (variável `VERCEL` presente): a API responde `503` `{"erro": "indisponivel", "mensagem": "Não foi possível fazer sua inscrição. Tente de novo em instantes."}`. Nunca grava em arquivo temporário, para não perder inscrição em silêncio.
-
-O mesmo SQL serve aos dois bancos. Escreva com `?` e troque por `%s` só na conexão com o Postgres. No `psycopg`, use `prepare_threshold=None`, porque a conexão do Neon é compartilhada.
-
-A tabela já nasce completa, para a etapa C não precisar alterar dados reais:
-
-```sql
-CREATE TABLE IF NOT EXISTS inscritos (
-    email TEXT PRIMARY KEY,
-    criado_em TEXT NOT NULL,          -- data e hora UTC, gerada no Python (ISO 8601)
-    origem TEXT NOT NULL DEFAULT 'direto',
-    codigo TEXT UNIQUE,               -- código público do convite (etapa C)
-    convidado_por TEXT REFERENCES inscritos (codigo) ON DELETE SET NULL,
-    resposta TEXT                     -- o que estuda (etapa C)
-)
+```text
+studyflow-app/
+├── api/index.py          # entrada da API na Vercel
+├── backend/
+│   ├── main.py           # app FastAPI, erros comuns, exclusão da lista
+│   ├── banco.py          # conexão, tabelas, data de hoje
+│   ├── conta.py          # criar conta, entrar, sair, apagar conta
+│   ├── materias.py
+│   ├── metas.py
+│   ├── tempo_livre.py
+│   ├── registros.py
+│   └── plano.py          # plano de hoje, sequência e progresso
+├── frontend/src/
+│   ├── App.jsx           # escolhe a página pelo endereço
+│   ├── api.js            # chamadas à API
+│   ├── tempo.js          # formata "45 min", "1 h", "1 h 30 min"
+│   ├── componentes/
+│   └── paginas/
+├── vercel.json
+├── requirements.txt      # pacotes Python (a Vercel lê este)
+└── briefing.md · roadmap.md · plano.md · README.md
 ```
 
-No SQLite, ligue `PRAGMA foreign_keys = ON` em cada conexão. O banco local da versão 1 tinha outro formato e só guardava testes: o README explica que é preciso apagá-lo.
+Cada Dev mexe só nos arquivos da sua tarefa. Arquivo novo fora desta lista é combinado com o CTO.
 
-A etapa B usa só `email` e `criado_em`. As rotas e respostas continuam iguais às da seção 5.
+## 5. Banco de dados
 
-### 6.2 Vercel
+O mesmo SQL roda no SQLite e no Postgres (o `banco.py` troca `?` por `%s`). Onde a sintaxe muda (chave automática), o `banco.py` escolhe a versão certa. No SQLite, ligar `PRAGMA foreign_keys = ON` em cada conexão.
 
-- `api/index.py` só importa o `app` do `backend/main.py`.
-- `vercel.json`: `framework` nulo; instala e constrói `frontend/`; saída em `frontend/dist`; `/api/(.*)` vai para `/api/index`; `/painel`, `/convites` e `/privacidade` vão para `/index.html`; `node_modules`, `frontend` e testes ficam fora da função Python.
-- Python fixado em 3.14 no arquivo `.python-version`.
-- A região é a padrão, Washington, a mesma do banco.
-- O CORS sai da API: site e API passam a ter o mesmo endereço.
-- Trocar `on_event` por `lifespan`. Se o banco falhar, a API responde `503` no formato acima, sem mostrar detalhes do erro nem o endereço do banco.
-- Nenhum e-mail ou chave em `print`, log ou mensagem de erro.
+Cada tarefa cria só as suas tabelas, com `CREATE TABLE IF NOT EXISTS`, ao iniciar a API.
 
-**Variáveis de ambiente**
+| Tabela | Colunas | Tarefa |
+| --- | --- | --- |
+| `inscritos` | Igual ao teste. Só a exclusão usa | já existe |
+| `usuarios` | `id` (chave automática), `nome` (até 60), `email` (único, minúsculo), `senha_hash`, `criado_em` (UTC) | 4 |
+| `sessoes_usuario` | `hash` (chave, SHA-256 do cookie), `usuario_id` → usuarios ON DELETE CASCADE, `vence_em` (UTC) | 4 |
+| `tentativas_login` | `chave` (SHA-256 do e-mail digitado, já limpo), `feito_em` (UTC) | 6 |
+| `materias` | `id`, `usuario_id` → usuarios CASCADE, `nome` (até 60), `tipo`, `cor`, `criado_em` | 10 |
+| `metas` | `id`, `usuario_id` → usuarios CASCADE, `materia_id` → materias CASCADE, `semana` (data da segunda, `AAAA-MM-DD`), `tipo` (`tempo` ou `tarefa`), `alvo_min` (só tempo), `descricao` (só tarefa), `concluida` (0/1, só tarefa), `criado_em` | 12 |
+| `tempo_livre` | `usuario_id` (chave) → usuarios CASCADE, `seg`, `ter`, `qua`, `qui`, `sex`, `sab`, `dom` (minutos) | 16 |
+| `registros` | `id`, `usuario_id` → usuarios CASCADE, `materia_id` → materias CASCADE, `minutos`, `dia` (`AAAA-MM-DD`), `criado_em` | 18 |
 
-| Nome | Quem cria | Ambiente | Uso |
+- Os nomes `sessoes_usuario` e `tentativas_login` não repetem as tabelas `sessoes` e `tentativas` do painel antigo.
+- Registro não aponta para meta. Por isso, apagar uma meta não apaga registros.
+- O tempo feito numa meta de tempo nunca é guardado. É sempre a soma dos registros da matéria na semana da meta.
+
+**Data de hoje:** uma função só, `banco.hoje()`, devolve a data em `America/Sao_Paulo`. Para testar dias da semana, o QA pode fixar a data com a variável `STUDYFLOW_HOJE=AAAA-MM-DD`. Ela só vale no computador: com `VERCEL` definida, é ignorada.
+
+## 6. Contrato da API
+
+### 6.1 Regras comuns
+
+- Todo corpo é JSON. `POST`, `PUT` e `PATCH` sem `Content-Type: application/json` ou com JSON quebrado: `422 dados_invalidos`.
+- Erro sempre neste formato: `{"erro": "<codigo>", "mensagem": "<texto>"}`. O front mostra o texto da tela (briefing), escolhido pelo código.
+- Toda resposta de `/api/*` leva `Cache-Control: no-store`.
+- Banco fora do ar: `503 indisponivel`, sem detalhes do erro.
+- Rota que não existe em `/api/*`: `404`.
+
+| Código | Status | Quando |
+| --- | --- | --- |
+| `sem_sessao` | 401 | Sem cookie, cookie vencido ou desconhecido. Mensagem: "Sua sessão terminou. Entre de novo." |
+| `nao_encontrado` | 404 | Item que não existe, que é de outra pessoa, ou id que não é número. Mensagem: "Não encontramos este item." |
+| `dados_invalidos` | 422 | Campo faltando, tipo errado, valor fora da lista |
+| `indisponivel` | 503 | Banco fora do ar |
+
+**Dono dos dados.** Toda rota com sessão filtra por `usuario_id` da sessão em toda consulta, inclusive nos ids que vêm no corpo (`materia_id`, `concluir_meta_id`). Item de outra pessoa responde igual a item que não existe: `404 nao_encontrado`. Nunca `403`, para não confirmar que o item existe.
+
+### 6.2 Sessão e cookie
+
+- Valor: `secrets.token_urlsafe(32)`. O banco guarda só o SHA-256.
+- Cookie `sessao`: `HttpOnly`, `SameSite=Lax`, `Path=/`, `Max-Age` de 30 dias. `Secure` sempre que `VERCEL` estiver definida (produção e prévia).
+- Sessão vencida é apagada quando aparece.
+- Criar conta e entrar criam uma sessão nova. Sair apaga a sessão. Apagar a conta apaga todas as sessões dela.
+
+### 6.3 Limite de tentativas
+
+- Cada senha errada (em entrar ou em apagar a conta) grava uma linha em `tentativas_login` com o SHA-256 do e-mail.
+- Com 5 erros nos últimos 15 minutos para o mesmo e-mail, a rota responde `429 muitas_tentativas` sem conferir a senha.
+- Entrar com sucesso apaga as tentativas daquele e-mail. Linhas com mais de 15 minutos são apagadas a cada tentativa.
+- Não guarda IP nem nada do navegador.
+- E-mail que não existe também conta, e o tempo de resposta é parecido (confere a senha contra um hash falso). Assim o erro não revela se o e-mail existe.
+
+### 6.4 Conta
+
+| Rota | Corpo | Sucesso | Erros |
 | --- | --- | --- | --- |
-| `DATABASE_URL` | A própria Vercel, ao ligar o banco | Production | Banco |
-| `PAINEL_SENHA` | Gabriel | Production | Senha do painel (etapa C) |
+| `POST /api/conta` | `{nome, email, senha}` | `201 {nome, email}` e cookie | `422 nome_vazio`, `422 email_invalido`, `422 senha_curta`, `409 email_repetido` |
+| `GET /api/conta` | — | `200 {nome, email}` | `401 sem_sessao` |
+| `POST /api/sessao` | `{email, senha}` | `200 {nome, email}` e cookie | `401 dados_incorretos`, `429 muitas_tentativas` |
+| `DELETE /api/sessao` | — | `204`, apaga o cookie e a sessão | — (sem sessão também dá 204) |
+| `POST /api/conta/apagar` | `{senha}` | `204`, apaga tudo e o cookie | `401 sem_sessao`, `403 senha_incorreta`, `429 muitas_tentativas` |
 
-Nenhum agente pede, lê ou escreve esses valores.
+- `nome`: espaços nas pontas saem. Vazio: `nome_vazio`. Mais de 60 caracteres: `dados_invalidos` (o campo da tela já limita a 60).
+- `email`: espaços nas pontas saem e vira minúsculo. Mesma regra de formato do teste.
+- `senha`: de 10 a 128 caracteres. Menos de 10: `senha_curta`. Mais de 128: `dados_invalidos`. A senha nunca vai para o registro (log), nem em erro.
+- Em `POST /api/sessao`, qualquer corpo errado responde `401 dados_incorretos`.
+- `POST /api/conta/apagar` apaga a linha de `usuarios`. O banco apaga o resto em cascata. Não mexe em `inscritos`.
 
-### 6.3 Teste no endereço público (QA, depois da tarefa 10)
+### 6.5 Matérias
 
-1. Landing page, formulário e painel funcionam no endereço público, no celular e no computador.
-2. Inscrever `qa-b1@exemplo.com`, fazer uma nova publicação e confirmar que ele continua na lista: um novo envio responde "já está na lista".
-3. Anotar os e-mails de teste. Eles são apagados na etapa C, pelo formulário de exclusão.
+Objeto: `{id, nome, tipo, cor}`. `tipo`: `faculdade`, `curso` ou `projeto`. `cor`: `indigo`, `verde`, `ambar`, `rosa`, `azul` ou `laranja`.
 
-## 7. Etapa C: contrato da API
+| Rota | Corpo | Sucesso | Erros |
+| --- | --- | --- | --- |
+| `GET /api/materias` | — | `200 [matéria]`, da mais antiga para a mais nova | — |
+| `POST /api/materias` | `{nome, tipo, cor}` | `201 matéria` | `422 nome_vazio`, `422 nome_longo`, `422 dados_invalidos` |
+| `PUT /api/materias/{id}` | `{nome, tipo, cor}` | `200 matéria` | os mesmos e `404` |
+| `DELETE /api/materias/{id}` | — | `204`, apaga as metas e os registros dela | `404` |
 
-Todo erro previsto tem o formato `{"erro": "<código>", "mensagem": "<texto do briefing>"}`.
+### 6.6 Metas
 
-### 7.1 Convite: um código público e uma chave particular
-
-- Na inscrição, a API sorteia uma **chave** com `secrets.token_urlsafe(24)` e a devolve uma única vez.
-- O **código** público são os 16 primeiros caracteres do SHA-256 da chave, em hexadecimal. Só ele fica no banco.
-- O código vai no link que a pessoa envia. A chave abre a página "Seus convites". Quem recebe o convite não consegue descobrir a chave nem ver os números.
-
-### 7.2 Rotas de crescimento
-
-| Rota | Entrada | Respostas |
-| --- | --- | --- |
-| `POST /api/inscritos` | `{"email", "origem"?, "convite"?}` | `201` `{"email", "mensagem", "codigo", "chave"}`; `409` e `422` como hoje, sem código nem chave |
-| `POST /api/convites` | `{"chave"}` | `200` `{"codigo", "total"}` ou `404` `convite_nao_encontrado` |
-| `POST /api/resposta` | `{"chave", "resposta"}` | `200` `{"mensagem"}`, `404` `convite_nao_encontrado` ou `422` `resposta_invalida` |
-| `POST /api/convite-existe` | `{"codigo"}` | `200` `{"existe": true}` ou `{"existe": false}`; formato errado ou JSON quebrado também respondem `200` com `false` |
-| `POST /api/exclusao` | `{"email"}` | `200` `{"mensagem"}`, igual para e-mail que está ou não na lista, ou `422` `email_invalido` |
-
-- `resposta`: `faculdade`, `curso_tecnico`, `bootcamp` ou `conta_propria`.
-- `origem` gravada, nesta ordem: `convite` existente → `indicacao`; `origem` igual a `linkedin` ou `instagram` → esse valor; qualquer outro caso → `direto`. Valor estranho nunca impede a inscrição.
-- A chave e o e-mail vão sempre no corpo do pedido, nunca no endereço, para não aparecerem em registros de acesso.
-- Excluir uma pessoa mantém os amigos que ela convidou, com a origem `indicacao`.
-- `convite-existe` responde só sim ou não. Nunca mostra e-mail, total ou qualquer dado de quem convida.
-
-### 7.3 Painel com senha
-
-| Rota | Entrada | Respostas |
-| --- | --- | --- |
-| `POST /api/painel/entrar` | `{"senha"}` | `204` e cookie; `401` `senha_incorreta`; `429` `muitas_tentativas` |
-| `GET /api/painel` | cookie | `200` com os números; `401` `sem_acesso` (sem cookie) ou `acesso_terminou` (cookie vencido) |
-| `POST /api/painel/sair` | cookie | `204` e apaga o cookie |
+Objeto meta:
 
 ```json
-{
-  "total": 3,
-  "por_dia": [{ "dia": "2026-12-14", "total": 3 }],
-  "origens": { "linkedin": 1, "instagram": 0, "indicacao": 1, "direto": 1 },
-  "indicacoes": { "inscritos": 1, "pessoas": 1 },
-  "estudos": { "faculdade": 1, "curso_tecnico": 0, "bootcamp": 0, "conta_propria": 0, "sem_resposta": 2 }
-}
+{"id": 7, "materia_id": 3, "materia_nome": "Banco de Dados", "materia_cor": "verde",
+ "tipo": "tempo", "alvo_min": 300, "descricao": null, "feito_min": 90, "concluida": false}
 ```
 
-- `GET /api/inscritos/total` deixa de existir na tarefa 33, depois que a tela nova já não a usa.
-- A senha vem de `PAINEL_SENHA` e é comparada com `hmac.compare_digest`. Sem a variável, as rotas do painel respondem `503`: nunca há senha padrão.
-- A sessão é um valor sorteado. O banco guarda só o SHA-256 dele e o vencimento, de 8 horas. Sair apaga a sessão no banco.
-- Cookie com `HttpOnly`, `SameSite=Strict`, `Path=/api/painel` e `Secure` na Vercel. Ele dura mais que a sessão, para a API saber dizer "acesso terminou".
-- Depois de 10 senhas erradas em 15 minutos, novas entradas respondem `429`. A contagem é geral e não guarda endereço IP. Quem já entrou continua dentro.
-- `por_dia` usa o dia no horário de Brasília (UTC-3), do mais novo para o mais antigo.
-- As respostas do painel levam `Cache-Control: no-store`.
+- Meta de tempo: `descricao` é `null`, `feito_min` é a soma dos registros da matéria na semana, `concluida` é `feito_min >= alvo_min`.
+- Meta de tarefa: `alvo_min` e `feito_min` são `null`, `concluida` é a marcação da pessoa.
+- Todas as rotas de metas só enxergam a semana atual. Meta de outra semana dá `404`.
 
-## 8. Etapa C: regras das telas
+| Rota | Corpo | Sucesso | Erros |
+| --- | --- | --- | --- |
+| `GET /api/metas` | — | `200 {semana_inicio, semana_fim, metas: [meta]}`, da mais antiga para a mais nova | — |
+| `POST /api/metas` | `{materia_id, tipo, alvo_min}` ou `{materia_id, tipo, descricao}` | `201 meta` | `422 tempo_fora` (fora de 15 a 2400), `422 tarefa_vazia`, `422 tarefa_longa` (mais de 80), `422 dados_invalidos`, `404` (matéria) |
+| `PUT /api/metas/{id}` | igual ao `POST` | `200 meta` (a marcação de concluída se mantém se continuar tarefa) | os mesmos |
+| `PATCH /api/metas/{id}/concluida` | `{concluida: true/false}` | `200 meta` | `422 dados_invalidos` (meta de tempo), `404` |
+| `DELETE /api/metas/{id}` | — | `204`. Os registros ficam | `404` |
+| `POST /api/metas/repetir` | — | `200 {copiadas: n}` | `409 nada_para_repetir` |
 
-| Página | Endereço |
+Repetir: copia as metas da semana anterior para a atual, com tarefas desmarcadas. Pula a meta que já existe igual na semana atual (mesma matéria, tipo, alvo ou descrição). Apertar duas vezes não duplica. Se a semana anterior não tem metas: `409`.
+
+### 6.7 Tempo livre
+
+| Rota | Corpo | Sucesso | Erros |
+| --- | --- | --- | --- |
+| `GET /api/tempo-livre` | — | `200 {dias: [seg, ter, qua, qui, sex, sab, dom]}` ou `{dias: null}` se nunca salvou | — |
+| `PUT /api/tempo-livre` | `{dias: [7 inteiros]}` | `200 {dias}` | `422 fora_do_limite` (fora de 0 a 720), `422 dados_invalidos` (não são 7 inteiros) |
+
+### 6.8 Registros
+
+Objeto: `{id, materia_id, materia_nome, materia_cor, minutos, dia}`.
+
+| Rota | Corpo | Sucesso | Erros |
+| --- | --- | --- | --- |
+| `GET /api/registros` | — | `200 [registro]` de hoje e dos 6 dias anteriores, do mais novo para o mais antigo | — |
+| `POST /api/registros` | `{materia_id, minutos, dia, concluir_meta_id?}` | `201 registro` | `422 tempo_fora` (fora de 5 a 720), `422 dia_invalido` (futuro ou antes de 6 dias atrás), `422 dados_invalidos`, `404` |
+| `DELETE /api/registros/{id}` | — | `204` | `404` |
+
+- `concluir_meta_id` (opcional): meta de tarefa da semana atual, da mesma matéria. Fica concluída no mesmo pedido. Meta de outra matéria ou de tempo: `422 dados_invalidos`. Meta de outra pessoa: `404`.
+- Apagar um registro volta atrás as metas de tempo sozinho (a soma muda). A tarefa marcada continua marcada. A pessoa pode desmarcar na tela de metas.
+
+### 6.9 Progresso
+
+`GET /api/progresso` → `200 {metas: [meta], sequencia: n, registros: [registro]}`. As listas são as mesmas de `GET /api/metas` e `GET /api/registros`.
+
+**Sequência:**
+
+1. Começa hoje, se hoje tem registro. Senão, começa ontem.
+2. Anda um dia para trás de cada vez. Dia com registro soma 1.
+3. Dia sem registro e com 0 minutos de tempo livre (dia de folga) não soma e não quebra.
+4. Para no primeiro dia sem registro que não é de folga, ou antes do registro mais antigo.
+
+- O dia de folga usa o tempo livre atual. Se a pessoa nunca salvou o tempo livre, nenhum dia é de folga.
+
+### 6.10 Plano de hoje
+
+`GET /api/hoje` →
+
+```json
+{"nome": "Ana", "hoje": "2026-12-16", "estado": "plano",
+ "livre_dia": 60, "livre_hoje": 40,
+ "blocos": [{"meta_id": 7, "materia_id": 3, "materia_nome": "Banco de Dados", "materia_cor": "verde", "minutos": 40}],
+ "tarefas": [{"meta_id": 9, "materia_id": 5, "descricao": "Terminar o módulo 3", "materia_nome": "Algoritmos", "materia_cor": "rosa"}],
+ "sequencia": 2}
+```
+
+- `livre_dia`: tempo livre de hoje. `livre_hoje`: o que sobra depois do estudo já registrado hoje. Ambos `null` se o tempo livre nunca foi salvo.
+- `tarefas`: metas de tarefa abertas da semana. Vêm em todos os estados.
+- `estado`, conferido nesta ordem (o primeiro que valer):
+
+| Estado | Quando | Texto (briefing 6.5) |
+| --- | --- | --- |
+| `sem_materias` | Nenhuma matéria | Comece cadastrando o que você estuda. |
+| `sem_metas` | Nenhuma meta na semana | Defina suas metas da semana para montar o plano. |
+| `sem_tempo_livre` | Tempo livre nunca salvo | Diga quanto tempo você tem para estudar em cada dia. |
+| `todas_cumpridas` | Todas as metas de tempo cumpridas e todas as tarefas concluídas | Todas as metas da semana estão cumpridas. Mandou bem! |
+| `folga` | Tempo livre de hoje é 0 | Hoje é dia de folga. Descanse, ou registre um estudo extra. |
+| `tempo_usado` | Já tem estudo hoje e `livre_hoje` é menor que 15 | Você já usou o tempo de hoje. Bom trabalho! |
+| `plano` | Os outros casos | Blocos (pode vir sem blocos, por exemplo se só há tarefas abertas) |
+
+**Fórmula (seção 5.6 do briefing).** Tudo em minutos inteiros.
+
+```text
+i      = dia da semana de hoje (seg = 0 … dom = 6)
+L[k]   = tempo livre do dia k
+LT     = L[0] + … + L[6]          (total da semana)
+LA     = L[0] + … + L[i]          (até o fim de hoje)
+S      = minutos registrados com dia = hoje, em todas as matérias
+R      = max(0, L[i] − S)         → livre_hoje             (regra 5)
+
+Para cada meta de tempo da semana com feito F < alvo T:  (regra 1)
+  falta    = T − F
+  esperado = T × LA / LT, arredondado para cima → (T*LA + LT - 1) // LT
+  atraso   = esperado − F                           (pode ser 0 ou negativo)
+
+Ordem: maior atraso primeiro; empate: maior falta; empate: meta mais antiga.  (regra 2)
+
+Passo 1, em ordem, só metas com atraso > 0:
+  b = min(atraso, falta, R), arredondado para baixo a múltiplo de 5
+  se b ≥ 15: bloco = b; R = R − b                   (regras 3 e 4)
+Passo 2, se R ≥ 15, em ordem, todas as metas:
+  extra = min(falta − bloco, R), arredondado para baixo a múltiplo de 5
+  se extra > 0 e bloco + extra ≥ 15: bloco = bloco + extra; R = R − extra
+Blocos com 0 não aparecem. A ordem dos blocos é a ordem acima.
+```
+
+- O `F` inclui o estudo de hoje. O `S` sai do tempo livre de hoje. Assim, cada minuto registrado conta uma vez só.
+- "Esperado" é quanto da meta deveria estar feito até o fim de hoje, na proporção do tempo livre da semana. Assim, dia de folga não deixa a meta "atrasada".
+- O plano não é guardado. É calculado a cada pedido, então muda sozinho quando há registro (regra 7).
+- Meta com menos de 15 minutos faltando não aparece em bloco (regra 4).
+
+### 6.11 Exemplos (o QA testa com `STUDYFLOW_HOJE=2026-12-16`, uma quarta-feira)
+
+Plano de hoje (`i = 2`):
+
+| # | Tempo livre | Metas e feito | Registrado hoje | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| 1 | seg–sex 60, sáb 120, dom 0 (LT 420, LA 180) | BD tempo 300, feito 60 antes de hoje. Redes tempo 120, feito 60. Algoritmos tarefa aberta | 0 | `livre_hoje` 60. Blocos: BD 60 (atraso 69). Redes fora (atraso −8, sem tempo sobrando). Tarefas: Algoritmos |
+| 2 | igual ao 1 | igual ao 1 | 20 min de BD | `livre_hoje` 40. Blocos: BD 40 |
+| 3 | todos os dias 120 (LT 840, LA 360) | A tempo 180, feito 0. B tempo 120, feito 0. C tempo 60, feito 50 | 0 | Blocos: A 75 (atraso 78), B 45 (atraso 52, limitado ao que sobrou). C fora (falta 10) |
+| 4 | todos os dias 180 (LT 1260, LA 540) | igual ao 3 | 0 | Passo 1: A 75, B 50. Passo 2: A + 55. Blocos: A 130 ("2 h 10 min"), B 50 |
+| 5 | quarta 0 | alguma meta aberta | 0 | `estado` `folga` |
+| 6 | quarta 60 | alguma meta aberta depois do registro | 60 min | `estado` `tempo_usado` |
+| 7 | quarta > 0 | todas as metas de tempo cumpridas e tarefas concluídas | — | `estado` `todas_cumpridas` |
+
+Sequência (tempo livre de todos os dias maior que 0, exceto onde dito):
+
+| # | Dias com registro | Resultado |
+| --- | --- | --- |
+| 1 | 16, 15 e 14/12. Nada em 13/12 | 3 |
+| 2 | 15 e 14/12. Nada hoje | 2 (conta até ontem) |
+| 3 | 16 e 14/12. 15/12 é terça, e terça tem 0 min | 2 (folga não quebra) |
+| 4 | Nada em 16 e 15/12 | 0 |
+
+## 7. Rotas antigas e páginas
+
+| Endereço | Comportamento |
 | --- | --- |
-| Início | `/` |
-| Link de convite | `/?convite=<codigo>` |
-| Link para o LinkedIn | `/?origem=linkedin` |
-| Link para o Instagram | `/?origem=instagram` |
-| Seus convites | `/convites#<chave>` |
-| Painel | `/painel` |
-| Privacidade | `/privacidade` |
+| `/`, `/?origem=…`, `/?convite=…` | Página inicial. Os parâmetros são ignorados e nada é guardado. Quem já entrou vai para `/hoje` |
+| `/painel`, `/convites` | Redirecionamento 308 para `/` no `vercel.json` (a lista e os convites continuam no site do teste) |
+| `/criar-conta`, `/entrar` | Telas 6.2 e 6.3. Quem já entrou vai para `/hoje` |
+| `/hoje`, `/metas`, `/materias`, `/progresso`, `/configuracoes` | Telas do app. Sem sessão, vão para `/entrar` |
+| `/privacidade` | Tela 6.13, com ou sem sessão |
+| Qualquer outro | "Página não encontrada." com o link "Voltar ao início" (6.14) |
 
-**Crescimento**
+- API antiga: `/api/inscritos`, `/api/convites`, `/api/convite-existe`, `/api/resposta` e `/api/painel*` saem (passam a dar 404). Só `/api/exclusao` fica, igual ao teste.
+- "Registrar estudo" (6.9) abre como janela sobre a tela atual, sem endereço próprio.
+- Quando uma chamada dá `401` numa tela do app, o front vai para `/entrar` e mostra "Sua sessão terminou. Entre de novo."
+- O `vercel.json` manda `/api/(.*)` para a função e todo o resto para `/index.html`. Arquivos que existem (`/icone.svg`, `/assets/…`) continuam servidos antes.
 
-- A chave fica depois do `#`, parte do endereço que o navegador não envia ao servidor.
-- O aviso para quem chega por um convite aparece só quando `POST /api/convite-existe` responde `true`. Enquanto confere, ou se a API falhar, não há aviso.
-- Depois da inscrição: mensagem de sucesso, pergunta opcional e bloco do convite, com o link "Ver meus convites".
-- Nada é guardado no navegador: sem cookies e sem `localStorage`. Os links entre a página inicial e a de privacidade levam junto `origem` e `convite`, para a origem não se perder.
-- A página de privacidade pede confirmação antes de apagar.
+## 8. Regras das telas
 
-**Compartilhamento**
-
-- Marcas Open Graph e Twitter no `index.html`, com o endereço público completo da imagem.
-- Imagem PNG de 1200 x 630 e ícone do site em SVG e PNG.
-
-**Painel**
-
-- `sem_acesso` mostra só o formulário da senha. `acesso_terminou` mostra o formulário e o aviso.
-- `/painel` e `/convites` levam `noindex`, para não aparecerem em buscas.
+- Textos exatamente como no briefing, seção 6. Formato de tempo: `frontend/src/tempo.js` (`45 min`, `1 h`, `1 h 30 min`).
+- Celular primeiro. Em `/hoje`, o plano e o botão "Registrar estudo" aparecem sem rolar numa tela de 360 × 640.
+- Menu (6.4) fácil de alcançar com o polegar no celular. "Sair" chama `DELETE /api/sessao` e vai para `/`.
+- Cor da matéria: bolinha ou faixa ao lado do nome, nunca no texto. O nome da cor ("Índigo", "Verde", "Âmbar", "Rosa", "Azul", "Laranja") fica para leitor de tela.
+- Barras de progresso em verde `#10B981`, com o número em texto ao lado.
+- `prefers-reduced-motion: reduce`: sem animação.
+- Toda ação de apagar pede confirmação com o texto do briefing. Na confirmação, o foco vai para "Cancelar".
+- Campos com rótulo visível, erros ligados ao campo (`aria-describedby`) e anunciados (`role="alert"` ou `aria-live`).
+- Título da aba de cada tela como no briefing.
 
 ## 9. Testes no computador
 
-| Quem | API | Páginas |
-| --- | --- | --- |
-| Dev Back | `8001` | — |
-| QA, PR de back-end | `8002` | — |
-| Dev Front | `8000` | `5173` |
-| QA, PR de front-end | `8010` | `5183` |
+- Back: `cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/uvicorn main:app --port <porta>`.
+- Front: `cd frontend && npm ci && API_PORTA=<porta do back> npm run dev -- --port <porta>`.
+- Portas: Dev Back 8001, Dev Front 8000 e 5173, QA 8010 e 5183, CTO 8020 e 5193.
+- Contas de teste só com e-mails `@exemplo.com`. Senha de teste gerada na hora e nunca escrita em PR, comentário ou mensagem.
+- Teste de duas contas em toda tarefa de back com dados: a conta B tenta ler, mudar e apagar itens da conta A trocando os ids. Tudo responde `404` e nada muda.
 
-O `vite.config.js` lê a porta da API da variável `API_PORTA` (padrão `8000`), para dois testes rodarem ao mesmo tempo. Use um banco só seu e pare no fim só o que você iniciou.
+## 10. Publicação
 
-E-mails de teste são sempre `@exemplo.com`. No endereço público, cada um apaga só os registros que criou.
+O Gabriel cria o projeto da Vercel e o banco Neon do app. Lista do que ele configura:
 
-## 10. Tarefas
+1. Vercel: projeto novo ligado a `GabeAugust/studyflow-app`, com as opções padrão (o `vercel.json` faz o resto).
+2. Neon: projeto novo, plano grátis, com um ramo extra chamado `preview`.
+3. Variáveis do projeto novo na Vercel:
+   - `DATABASE_URL` em Production: ramo `main` do Neon novo.
+   - `DATABASE_URL` em Preview: ramo `preview` do Neon novo.
+   - `LISTA_DATABASE_URL` só em Production: o mesmo valor do `DATABASE_URL` do projeto do teste. Só copiar, sem mudar nada no projeto do teste.
+4. Se as prévias pedirem login da Vercel, desligar "Vercel Authentication" em Deployment Protection, para o QA abrir.
 
-Estados: **a fazer**, **fazendo**, **em teste** e **pronta**.
+Sem chave nova: a sessão não usa segredo. Nenhum valor passa por mensagem, código ou GitHub.
 
-### Estado
+Até a Vercel existir, o QA testa no computador. Depois, testa também na prévia de cada PR (banco `preview`). No endereço público, só o teste final da tarefa 27.
+
+## 11. Tarefas
 
 | # | Tarefa | Quem | Depende de | Estado | PR |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Projeto React com a landing page igual à atual | Dev Front | — | pronta | [#4](https://github.com/GabeAugust/studyflow/pull/4) |
-| 2 | Formulário em React | Dev Front | 1 | pronta | [#6](https://github.com/GabeAugust/studyflow/pull/6) |
-| 3 | Painel em React | Dev Front | 2 | pronta | [#7](https://github.com/GabeAugust/studyflow/pull/7) |
-| 4 | Primeira tela com visual novo | Dev Front | 3 | pronta | [#9](https://github.com/GabeAugust/studyflow/pull/9) |
-| 5 | Benefícios em cartões com ícones | Dev Front | 4 | pronta | [#11](https://github.com/GabeAugust/studyflow/pull/11) |
-| 6 | Animações leves | Dev Front | 5 | pronta | [#13](https://github.com/GabeAugust/studyflow/pull/13) |
-| 7 | Banco em arquivo próprio | Dev Back | — | pronta | [#3](https://github.com/GabeAugust/studyflow/pull/3) |
-| 8 | API ligada ao Neon | Dev Back | 7 | pronta | [#5](https://github.com/GabeAugust/studyflow/pull/5) |
-| 9 | Resposta clara quando o banco falha | Dev Back | 8 | pronta | [#8](https://github.com/GabeAugust/studyflow/pull/8) |
-| 10 | Publicação na Vercel | Dev Back | 3, 9 | pronta | [#10](https://github.com/GabeAugust/studyflow/pull/10) |
-| 11 | API sem CORS | Dev Back | 10 | pronta | [#12](https://github.com/GabeAugust/studyflow/pull/12) |
-| 12 | API: código e chave do convite | Dev Back | 10 | pronta | [#14](https://github.com/GabeAugust/studyflow/pull/14) |
-| 13 | API: origem da inscrição | Dev Back | 12 | pronta | [#15](https://github.com/GabeAugust/studyflow/pull/15) |
-| 16 | API: exclusão de dados | Dev Back | 13 | pronta | [#17](https://github.com/GabeAugust/studyflow/pull/17) |
-| 14 | API: consulta de convites | Dev Back | 16 | em teste | [#19](https://github.com/GabeAugust/studyflow/pull/19) |
-| 34 | API: conferir se o convite existe | Dev Back | 14 | a fazer | — |
-| 15 | API: resposta da pergunta | Dev Back | 34 | a fazer | — |
-| 17 | Bloco do convite depois da inscrição | Dev Front | 6, 12 | pronta | [#16](https://github.com/GabeAugust/studyflow/pull/16) |
-| 18 | Entrada por link de convite ou de rede | Dev Front | 13, 17 | pronta | [#18](https://github.com/GabeAugust/studyflow/pull/18) |
-| 21 | Página de privacidade | Dev Front | 18 | fazendo | — |
-| 22 | Formulário de exclusão | Dev Front | 16, 21 | a fazer | — |
-| 19 | Página "Seus convites" | Dev Front | 14, 22 | a fazer | — |
-| 35 | Aviso só para convite que existe | Dev Front | 34, 19 | a fazer | — |
-| 20 | Pergunta opcional | Dev Front | 15, 35 | a fazer | — |
-| 23 | Ícone do site | Dev Front | 20 | a fazer | — |
-| 24 | Prévia do link nas redes | Dev Front | 10, 23 | a fazer | — |
-| 25 | API: entrada no painel com senha | Dev Back | 15 | a fazer | — |
-| 26 | API: limite de tentativas | Dev Back | 25 | a fazer | — |
-| 27 | API: números do painel | Dev Back | 26 | a fazer | — |
-| 28 | Tela de senha do painel | Dev Front | 24, 27 | a fazer | — |
-| 29 | Painel: inscritos por dia | Dev Front | 28 | a fazer | — |
-| 30 | Painel: de onde vieram | Dev Front | 29 | a fazer | — |
-| 31 | Painel: indicações | Dev Front | 30 | a fazer | — |
-| 32 | Painel: o que estudam | Dev Front | 31 | a fazer | — |
-| 33 | Fechar a rota aberta do total | Dev Back | 28 | a fazer | — |
+| 0 | Ponto de partida: código final do teste e briefing v3 | CTO | — | pronta | — |
+| 1 | API: só a exclusão da lista de espera | Dev Back | — | a fazer | — |
+| 2 | Página inicial do app | Dev Front | — | a fazer | — |
+| 3 | Rotas, página não encontrada e links antigos | Dev Front | 2 | a fazer | — |
+| 4 | API: criar conta, sessão e sair | Dev Back | 1 | a fazer | — |
+| 5 | Privacidade: texto novo | Dev Front | 3 | a fazer | — |
+| 6 | API: entrar e limite de tentativas | Dev Back | 4 | a fazer | — |
+| 7 | Tela: criar conta | Dev Front | 3, 4 | a fazer | — |
+| 8 | Tela: entrar | Dev Front | 6, 7 | a fazer | — |
+| 9 | Menu do app e acesso com sessão | Dev Front | 8 | a fazer | — |
+| 10 | API: matérias | Dev Back | 4 | a fazer | — |
+| 11 | Tela: matérias | Dev Front | 9, 10 | a fazer | — |
+| 12 | API: metas | Dev Back | 10 | a fazer | — |
+| 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
+| 14 | API: repetir metas | Dev Back | 12 | a fazer | — |
+| 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
+| 16 | API: tempo livre | Dev Back | 4 | a fazer | — |
+| 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | a fazer | — |
+| 18 | API: registros | Dev Back | 12 | a fazer | — |
+| 19 | Janela: registrar estudo | Dev Front | 13, 18 | a fazer | — |
+| 20 | API: progresso e sequência | Dev Back | 16, 18 | a fazer | — |
+| 21 | API: plano de hoje | Dev Back | 20 | a fazer | — |
+| 22 | Tela: hoje | Dev Front | 17, 19, 21 | a fazer | — |
+| 23 | Tela: progresso | Dev Front | 19, 20 | a fazer | — |
+| 24 | API: apagar a conta | Dev Back | 6 | a fazer | — |
+| 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | a fazer | — |
+| 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | a fazer | — |
+| 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 
-### Etapa A: React
+### Detalhes
 
-#### 1. Projeto React com a landing page igual à atual
+#### 1. API: só a exclusão da lista de espera
 
-- **Quem:** Dev Front
-- **O que fazer:** Criar o projeto com Vite em `frontend/` e montar a landing page em componentes simples, com os mesmos textos e o mesmo visual. O formulário continua com a lógica atual, ligada por um `useEffect`. O painel antigo vai sem mudanças para `frontend/public/`, com `API_URL` vazia no `config.js`. O `vite.config.js` repassa `/api` para a API local.
-- **Arquivos:** `frontend/` e a seção "Como rodar" do `README.md`
-- **Branch:** `feat/react-landing`
-- **Depende de:** nenhuma
+- **Quem:** Dev Back
+- **O que fazer:** Tirar as rotas da inscrição, do convite, da pergunta e do painel (`backend/painel.py` sai). Manter `POST /api/exclusao` igual. Com `LISTA_DATABASE_URL`, a exclusão apaga no banco da lista e não cria tabela lá. Sem ela, usa a tabela `inscritos` do banco do app. Adicionar `Cache-Control: no-store` em `/api/*` e o formato de erro da seção 6.1.
+- **Arquivos:** `backend/main.py`, `backend/banco.py`, `backend/painel.py`, `backend/README.md`
+- **Branch:** `feat/api-so-exclusao`
+- **Depende de:** nada
 
 Pronto quando:
 
-- [x] `npm ci` e `npm run build` passam numa cópia limpa.
-- [x] A landing page tem os mesmos textos e a mesma aparência da versão 1.
-- [x] O formulário mostra sucesso, inválido, repetido e falha.
-- [x] `/painel.html` mostra o total da API.
-- [x] `node_modules` e `dist` não estão no PR.
+- [ ] `/api/inscritos`, `/api/convites`, `/api/convite-existe`, `/api/resposta` e `/api/painel` dão 404.
+- [ ] `POST /api/exclusao` responde igual ao teste (200 com a mesma mensagem, exista o e-mail ou não; 422 para e-mail inválido) e apaga a linha.
+- [ ] Com `LISTA_DATABASE_URL` apontando para outro banco de teste, a linha some de lá, e o banco do app não muda.
+- [ ] Toda resposta de `/api/*` tem `Cache-Control: no-store`.
 
-#### 2. Formulário em React
+#### 2. Página inicial do app
 
 - **Quem:** Dev Front
-- **O que fazer:** Trocar a lógica antiga do formulário por um componente com estado. As chamadas `fetch` ficam em `src/api.js`.
-- **Arquivos:** `frontend/src/componentes/Formulario.jsx`, `frontend/src/api.js`; sai o `index.js` antigo
-- **Branch:** `feat/react-formulario`
-- **Depende de:** tarefa 1
+- **O que fazer:** Página inicial da seção 6.1: título, subtítulo, botões "Criar conta" (`/criar-conta`) e "Entrar" (`/entrar`), benefícios (seção 3), "Como funciona" e chamada final. Sai o formulário de e-mail, a pergunta e o aviso de convite (`Formulario.jsx`, `Pergunta.jsx`, `Convite.jsx`, `entrada.js`). Descrição do `index.html` (Google, `og:` e `twitter:`) com o texto da seção 6.15.
+- **Arquivos:** `frontend/src/paginas/Inicio.jsx`, `frontend/src/componentes/*`, `frontend/src/entrada.js`, `frontend/src/api.js`, `frontend/index.html`, `frontend/src/estilo.css`
+- **Branch:** `feat/inicio-app`
+- **Depende de:** nada
 
 Pronto quando:
 
-- [x] Campo vazio mostra o erro sem chamar a API.
-- [x] `201`, `422`, `409` e API parada mostram cada um o seu texto, sem recarregar a página.
-- [x] O botão mostra "Enviando...", fica desativado e volta ao normal em todos os casos.
-- [x] O campo é limpo só no sucesso.
+- [ ] Todos os textos da 6.1 e da seção 3 estão iguais ao briefing. Visual, cores, cartões e animações continuam.
+- [ ] Não há campo de e-mail na página inicial.
+- [ ] `/?origem=linkedin` e `/?convite=abc` abrem a página sem erro e sem nada no `localStorage`, `sessionStorage` ou cookie.
+- [ ] As três descrições do `index.html` têm o texto exato da 6.15.
 
-#### 3. Painel em React
+#### 3. Rotas, página não encontrada e links antigos
 
 - **Quem:** Dev Front
-- **O que fazer:** Criar a página `/painel` em React e remover o painel antigo de `public/`.
-- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/`, `frontend/public/` e o endereço do painel no `README.md`
-- **Branch:** `feat/react-painel`
+- **O que fazer:** Rotas da seção 7 no `App.jsx`, com navegação por `history.pushState` e o botão voltar funcionando. Página "Página não encontrada." (6.14). As páginas do painel e dos convites saem. No `vercel.json`: redirecionar `/painel` e `/convites` para `/` e mandar o resto para `/index.html`. As telas do app ainda não existem: por enquanto, `/criar-conta` e `/entrar` mostram só o título.
+- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/*`, `vercel.json`
+- **Branch:** `feat/rotas-app`
 - **Depende de:** tarefa 2
 
 Pronto quando:
 
-- [x] `/painel` mostra rótulo e número iguais aos da API.
-- [x] Com total 0, aparece também "Ainda não há inscritos.".
-- [x] Com a API parada, aparece só o texto de erro, sem número.
-- [x] O título da aba é o certo em cada página.
+- [ ] `/qualquer-coisa` mostra "Página não encontrada." e "Voltar ao início" leva a `/`.
+- [ ] `/painel` e `/convites` não mostram mais o painel nem os convites (no computador, mostram "Página não encontrada."; no `vercel.json`, redirecionam para `/`).
+- [ ] Os botões da página inicial levam a `/criar-conta` e `/entrar` sem recarregar a página, e o voltar do navegador funciona.
+- [ ] `/privacidade` continua abrindo, com o formulário de exclusão funcionando.
 
-#### 4. Primeira tela com visual novo
+#### 4. API: criar conta, sessão e sair
+
+- **Quem:** Dev Back
+- **O que fazer:** Tabelas `usuarios` e `sessoes_usuario`. Rotas `POST /api/conta`, `GET /api/conta` e `DELETE /api/sessao` (seções 6.2 e 6.4). Senha com Argon2id (`argon2-cffi` no `requirements.txt` da raiz). Função de sessão reutilizável pelas próximas rotas (devolve o usuário ou `401 sem_sessao`).
+- **Arquivos:** `backend/conta.py`, `backend/main.py`, `backend/banco.py`, `requirements.txt`
+- **Branch:** `feat/api-conta`
+- **Depende de:** tarefa 1
+
+Pronto quando:
+
+- [ ] Criar conta dá 201 com cookie `sessao` `HttpOnly`, `SameSite=Lax`, `Path=/` (e `Secure` com `VERCEL` definida), e `GET /api/conta` devolve nome e e-mail.
+- [ ] `Ana@Exemplo.com ` e `ana@exemplo.com` são a mesma conta: a segunda dá `409 email_repetido`.
+- [ ] Nome vazio, e-mail inválido e senha com 9 caracteres dão os erros da tabela 6.4.
+- [ ] No banco, a senha começa com `$argon2id$` e a sessão guarda só o SHA-256 (o valor do cookie não aparece no banco).
+- [ ] `DELETE /api/sessao` apaga a sessão: o mesmo cookie depois dá `401 sem_sessao`.
+
+#### 5. Privacidade: texto novo
 
 - **Quem:** Dev Front
-- **O que fazer:** Modernizar o topo da landing page: título grande, mais espaço e formulário em destaque.
-- **Arquivos:** `frontend/src/estilo.css` e o componente do topo
-- **Branch:** `feat/visual-primeira-tela`
+- **O que fazer:** Texto da seção 6.13 no lugar do atual. O formulário de exclusão da lista de espera continua igual, com os textos da versão 2. O botão "Apagar minha conta" entra na tarefa 25.
+- **Arquivos:** `frontend/src/paginas/Privacidade.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/privacidade-app`
 - **Depende de:** tarefa 3
 
 Pronto quando:
 
-- [x] O formulário aparece inteiro sem rolar em 360 x 740 e em 1280 x 800.
-- [x] Não há rolagem horizontal nesses tamanhos.
-- [x] Só há cores do briefing, também no exemplo dentro do campo.
-- [x] Os textos não mudaram, e o contraste é de pelo menos 4,5:1.
+- [ ] O título da aba e todo o texto estão iguais à 6.13.
+- [ ] O formulário de exclusão funciona como antes (mensagens da versão 2).
+- [ ] O link "Privacidade" do rodapé leva a esta página.
 
-#### 5. Benefícios em cartões com ícones
+#### 6. API: entrar e limite de tentativas
 
-- **Quem:** Dev Front
-- **O que fazer:** Mostrar os 3 benefícios em cartões, cada um com um ícone SVG do mesmo estilo. No computador, benefícios e rodapé ficam alinhados com o topo.
-- **Arquivos:** `frontend/src/componentes/` e `frontend/src/estilo.css`
-- **Branch:** `feat/visual-beneficios`
+- **Quem:** Dev Back
+- **O que fazer:** Tabela `tentativas_login`. Rota `POST /api/sessao` (6.4) e limite da seção 6.3, numa função que a tarefa 24 também usa.
+- **Arquivos:** `backend/conta.py`, `backend/banco.py`
+- **Branch:** `feat/api-entrar`
 - **Depende de:** tarefa 4
 
 Pronto quando:
 
-- [x] Os 3 cartões têm ícone, título e frase do briefing.
-- [x] Os ícones estão no projeto, sem arquivo de outro site.
-- [x] Os cartões ficam em coluna no celular e lado a lado no computador.
+- [ ] Senha certa dá 200 com cookie novo. Senha errada e e-mail que não existe dão a mesma resposta: `401 dados_incorretos`.
+- [ ] Depois de 5 senhas erradas para um e-mail, a 6ª tentativa dá `429`, mesmo com a senha certa. Outro e-mail continua entrando.
+- [ ] Com as tentativas mais velhas que 15 minutos (o QA pode mudar `feito_em` no SQLite), a senha certa volta a entrar.
+- [ ] `tentativas_login` não guarda e-mail em texto, IP nem nada do navegador.
 
-#### 6. Animações leves
+#### 7. Tela: criar conta
 
 - **Quem:** Dev Front
-- **O que fazer:** Adicionar animações curtas de entrada e de toque, só com CSS.
-- **Arquivos:** `frontend/src/estilo.css`
-- **Branch:** `feat/animacoes`
-- **Depende de:** tarefa 5
+- **O que fazer:** Tela 6.2 em `/criar-conta`. Campo de nome com limite de 60 caracteres e de senha com limite de 128. Ao criar, vai para `/hoje` (por enquanto, uma página só com "Oi, {nome}!"). Quem já tem sessão e abre `/criar-conta` vai para `/hoje`.
+- **Arquivos:** `frontend/src/paginas/CriarConta.jsx`, `frontend/src/paginas/Hoje.jsx`, `frontend/src/api.js`, `frontend/src/App.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-criar-conta`
+- **Depende de:** tarefas 3 e 4
 
 Pronto quando:
 
-- [x] As animações duram no máximo meio segundo e não atrasam o uso do formulário.
-- [x] Com `prefers-reduced-motion`, não há animação.
-- [x] Todo o conteúdo aparece depois da animação, no celular e no computador.
+- [ ] Todos os textos e erros da 6.2 aparecem iguais ao briefing, cada erro no seu campo.
+- [ ] Criar conta leva a `/hoje` com "Oi, {nome}!".
+- [ ] O botão mostra "Criando conta..." e não envia duas vezes.
+- [ ] Banco fora do ar mostra "Não foi possível criar sua conta. Tente de novo em instantes."
 
-### Etapa B: Publicação
+#### 8. Tela: entrar
 
-#### 7. Banco em arquivo próprio
-
-- **Quem:** Dev Back
-- **O que fazer:** Levar o código do banco para `banco.py` e criar a tabela completa da seção 6.1, ainda em SQLite. Trocar `on_event` por `lifespan`. As rotas não mudam.
-- **Arquivos:** `backend/banco.py`, `backend/main.py`, `backend/README.md`
-- **Branch:** `feat/banco-arquivo`
-- **Depende de:** nenhuma
-
-Pronto quando:
-
-- [x] As duas rotas respondem como na seção 5.
-- [x] Dois envios ao mesmo tempo do mesmo e-mail dão um `201` e um `409`.
-- [x] O total continua igual depois de reiniciar a API.
-- [x] O README avisa que é preciso apagar o banco local da versão 1.
-
-#### 8. API ligada ao Neon
-
-- **Quem:** Dev Back
-- **O que fazer:** Com `DATABASE_URL`, usar Postgres no lugar do SQLite.
-- **Arquivos:** `backend/banco.py`, `backend/requirements.txt`, `backend/README.md`
-- **Branch:** `feat/banco-neon`
-- **Depende de:** tarefa 7
+- **Quem:** Dev Front
+- **O que fazer:** Tela 6.3 em `/entrar`, com o aviso sobre a senha. Mostra "Sua sessão terminou. Entre de novo." quando chega de uma tela do app por `401`.
+- **Arquivos:** `frontend/src/paginas/Entrar.jsx`, `frontend/src/api.js`, `frontend/src/App.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-entrar`
+- **Depende de:** tarefas 6 e 7
 
 Pronto quando:
 
-- [x] Com `DATABASE_URL` de um Postgres local de teste, as rotas respondem como na seção 5.
-- [x] Sem `DATABASE_URL`, a API continua em SQLite.
-- [x] Nenhum endereço de banco aparece no código, no PR ou nos registros da API.
+- [ ] Todos os textos da 6.3 aparecem iguais ao briefing.
+- [ ] Senha certa leva a `/hoje`. Senha errada mostra "E-mail ou senha incorretos.".
+- [ ] Depois de 5 erros, aparece "Muitas tentativas. Espere alguns minutos e tente de novo."
+- [ ] O botão mostra "Entrando..." e não envia duas vezes.
 
-#### 9. Resposta clara quando o banco falha
+#### 9. Menu do app e acesso com sessão
 
-- **Quem:** Dev Back
-- **O que fazer:** Responder `503` no formato da seção 6.1 quando o banco não existir ou não responder.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/banco-falha`
+- **Quem:** Dev Front
+- **O que fazer:** Menu 6.4 em todas as telas do app, com "Sair". Telas do app sem sessão vão para `/entrar`. Página inicial com sessão vai para `/hoje`. Quando uma chamada dá `401`, vai para `/entrar` com o aviso de sessão terminada. As telas ainda não feitas mostram só o título.
+- **Arquivos:** `frontend/src/componentes/Menu.jsx`, `frontend/src/App.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/menu-app`
 - **Depende de:** tarefa 8
 
 Pronto quando:
 
-- [x] Com `VERCEL=1` e sem `DATABASE_URL`, as duas rotas respondem `503` e nenhum arquivo de banco é criado.
-- [x] Com `DATABASE_URL` de um banco desligado, a resposta é `503`, sem detalhe do erro.
-- [x] Quando o banco volta, a API funciona sem reiniciar.
+- [ ] Os 5 itens e "Sair" têm os textos da 6.4 e levam às telas certas. No celular (360 px), ficam no alcance do polegar.
+- [ ] Sem sessão, `/hoje`, `/metas`, `/materias`, `/progresso` e `/configuracoes` levam a `/entrar`.
+- [ ] Com sessão, `/` leva a `/hoje`.
+- [ ] "Sair" apaga a sessão e volta à página inicial. Voltar no navegador não mostra dados.
 
-#### 10. Publicação na Vercel
+#### 10. API: matérias
 
 - **Quem:** Dev Back
-- **O que fazer:** Adicionar a configuração da seção 6.2, para site e API saírem no mesmo endereço. O código pode ser feito já. O merge espera a prévia da Vercel, que depende do projeto e do banco criados pelo Gabriel.
-- **Arquivos:** `api/index.py`, `vercel.json`, `.python-version`, `requirements.txt` da raiz (lista completa) e `backend/requirements.txt` (aponta para a raiz)
-- **Branch:** `feat/publicacao-vercel`
-- **Depende de:** tarefas 3 e 9
+- **O que fazer:** Tabela `materias` e as rotas da seção 6.5, com o filtro de dono em todas.
+- **Arquivos:** `backend/materias.py`, `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-materias`
+- **Depende de:** tarefa 4
 
 Pronto quando:
 
-- [x] A prévia da Vercel no PR termina sem erro.
-- [x] Depois do merge, `/`, `/painel` e `/api/inscritos/total` abrem no endereço público.
-- [x] Uma inscrição de teste continua salva depois de uma nova publicação.
-- [x] Nenhum segredo está no código ou no histórico do GitHub.
+- [ ] Criar, listar, editar e apagar funcionam, com os erros da tabela 6.5 (nome vazio, 61 caracteres, tipo ou cor fora da lista).
+- [ ] Teste de duas contas: B não vê, não edita e não apaga matéria de A, trocando o id. Tudo dá `404` e nada muda.
+- [ ] Sem sessão, todas as rotas dão `401`.
 
-Situação: aprovada pelo QA em https://studyflow-one-coral.vercel.app. Os dois e-mails de teste foram apagados na tarefa 16.
+#### 11. Tela: matérias
 
-#### 11. API sem CORS
+- **Quem:** Dev Front
+- **O que fazer:** Tela 6.6 em `/materias`: lista, formulário de nova e de editar, cores com nome para leitor de tela, confirmação de apagar.
+- **Arquivos:** `frontend/src/paginas/Materias.jsx`, `frontend/src/componentes/CorMateria.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-materias`
+- **Depende de:** tarefas 9 e 10
+
+Pronto quando:
+
+- [ ] Todos os textos da 6.6 aparecem iguais ao briefing, inclusive lista vazia e mensagens de salvar e apagar.
+- [ ] As 6 cores aparecem como bolinha ou faixa, nunca no texto, e o leitor de tela diz o nome da cor.
+- [ ] Apagar pede a confirmação "Apagar {nome}? …" com foco em "Cancelar".
+
+#### 12. API: metas
 
 - **Quem:** Dev Back
-- **O que fazer:** Remover a permissão para outros sites chamarem a API.
-- **Arquivos:** `backend/main.py`
-- **Branch:** `feat/sem-cors`
+- **O que fazer:** Tabela `metas` e as rotas da seção 6.6, menos repetir. `banco.hoje()` e a semana (seção 5), com `tzdata` no `requirements.txt`. `feito_min` volta 0 até a tarefa 18.
+- **Arquivos:** `backend/metas.py`, `backend/main.py`, `backend/banco.py`, `requirements.txt`
+- **Branch:** `feat/api-metas`
 - **Depende de:** tarefa 10
 
 Pronto quando:
 
-- [x] O site público e o projeto local continuam funcionando.
-- [x] A API não responde mais com o cabeçalho `Access-Control-Allow-Origin`.
+- [ ] Metas de tempo (15 a 2400) e de tarefa (até 80) são criadas, editadas, marcadas e apagadas, com os erros da tabela 6.6.
+- [ ] `semana_inicio` é a segunda-feira e `semana_fim` o domingo, pelo horário de Brasília (o QA testa com `STUDYFLOW_HOJE` num domingo e numa segunda).
+- [ ] Meta de uma semana passada não aparece e dá `404` em editar ou apagar.
+- [ ] Teste de duas contas: B não vê, não muda e não apaga meta de A, nem cria meta numa matéria de A. Tudo `404`.
+- [ ] Apagar a matéria apaga as metas dela.
 
-### Etapa C: Crescimento
+#### 13. Tela: metas
 
-#### 12. API: código e chave do convite
-
-- **Quem:** Dev Back
-- **O que fazer:** Criar código e chave na inscrição, como na seção 7.1.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-convite-codigo`
-- **Depende de:** tarefa 10
+- **Quem:** Dev Front
+- **O que fazer:** Tela 6.7 em `/metas`, menos o botão de repetir. Tempo em horas e minutos. Criar `frontend/src/tempo.js`.
+- **Arquivos:** `frontend/src/paginas/Metas.jsx`, `frontend/src/tempo.js`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-metas`
+- **Depende de:** tarefas 11 e 12
 
 Pronto quando:
 
-- [x] O `201` traz `codigo` e `chave`, e cada pessoa recebe valores diferentes.
-- [x] O `409` não traz nenhum dos dois.
-- [x] A chave não está no banco.
+- [ ] Todos os textos da 6.7 aparecem iguais ao briefing, menos os de repetir. "Semana de {dd/mm} a {dd/mm}" usa as datas da API.
+- [ ] Tempo aparece como "45 min", "1 h" e "1 h 30 min".
+- [ ] Sem matérias, aparece "Cadastre uma matéria antes de criar metas." e não dá para criar meta.
+- [ ] Marcar e desmarcar uma tarefa muda a etiqueta "Concluída" na hora.
 
-#### 13. API: origem da inscrição
+#### 14. API: repetir metas
 
 - **Quem:** Dev Back
-- **O que fazer:** Aceitar `origem` e `convite` em `POST /api/inscritos` e gravar a origem, na ordem da seção 7.2.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-origem`
+- **O que fazer:** `POST /api/metas/repetir` (seção 6.6).
+- **Arquivos:** `backend/metas.py`
+- **Branch:** `feat/api-repetir-metas`
 - **Depende de:** tarefa 12
 
 Pronto quando:
 
-- [x] `linkedin` e `instagram` são gravados como enviados.
-- [x] Convite existente grava `indicacao`, mesmo junto com `linkedin`.
-- [x] Valor desconhecido ou convite inexistente grava `direto`, e a inscrição é feita.
+- [ ] As metas da semana passada viram metas desta semana, com tarefas desmarcadas e tempo feito da semana nova.
+- [ ] Apertar duas vezes não duplica.
+- [ ] Semana passada sem metas dá `409 nada_para_repetir`.
+- [ ] Só copia metas da própria pessoa (teste de duas contas).
 
-#### 14. API: consulta de convites
+#### 15. Tela: repetir metas
+
+- **Quem:** Dev Front
+- **O que fazer:** Botão "Repetir metas da semana passada" em `/metas`, com as mensagens da 6.7.
+- **Arquivos:** `frontend/src/paginas/Metas.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/tela-repetir-metas`
+- **Depende de:** tarefas 13 e 14
+
+Pronto quando:
+
+- [ ] Com metas na semana passada, aparece "Metas da semana passada copiadas." e a lista atualiza.
+- [ ] Sem metas na semana passada, aparece "A semana passada não tem metas para copiar."
+
+#### 16. API: tempo livre
 
 - **Quem:** Dev Back
-- **O que fazer:** Criar `POST /api/convites`.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-convites`
-- **Depende de:** tarefa 16
+- **O que fazer:** Tabela `tempo_livre` e as rotas da seção 6.7.
+- **Arquivos:** `backend/tempo_livre.py`, `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-tempo-livre`
+- **Depende de:** tarefa 4
 
 Pronto quando:
 
-- [ ] Com a chave certa, responde o código e o total de inscritos por ele.
-- [ ] O total sobe 1 a cada inscrição concluída pelo convite.
-- [ ] Chave errada, ou o código público no lugar dela, responde `404`.
+- [ ] Antes de salvar, `GET` devolve `{dias: null}`. Depois, os 7 valores salvos.
+- [ ] 0 e 720 são aceitos. −1, 721, 6 valores ou texto dão os erros da tabela 6.7.
+- [ ] Cada conta vê e muda só o seu tempo livre (teste de duas contas).
 
-#### 34. API: conferir se o convite existe
+#### 17. Tela: configurações e tempo livre
+
+- **Quem:** Dev Front
+- **O que fazer:** Tela 6.11 em `/configuracoes` com a seção "Seu tempo livre" (6.8) e "Sua conta" (nome, e-mail e link "Privacidade"). O botão "Apagar minha conta" entra na tarefa 25.
+- **Arquivos:** `frontend/src/paginas/Configuracoes.jsx`, `frontend/src/componentes/TempoLivre.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-configuracoes`
+- **Depende de:** tarefas 9 e 16
+
+Pronto quando:
+
+- [ ] Todos os textos da 6.8 e da 6.11 aparecem iguais ao briefing.
+- [ ] "Total na semana: {tempo}" muda enquanto a pessoa digita.
+- [ ] Valor fora de 0 a 720 mostra "Use de 0 a 720 minutos por dia." e não salva.
+- [ ] O componente de tempo livre funciona sozinho (a tela Hoje usa na tarefa 22).
+
+#### 18. API: registros
 
 - **Quem:** Dev Back
-- **O que fazer:** Criar `POST /api/convite-existe`.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-convite-existe`
-- **Depende de:** tarefa 14
+- **O que fazer:** Tabela `registros` e as rotas da seção 6.8, com `concluir_meta_id`. `feito_min` das metas de tempo passa a somar os registros.
+- **Arquivos:** `backend/registros.py`, `backend/metas.py`, `backend/main.py`, `backend/banco.py`
+- **Branch:** `feat/api-registros`
+- **Depende de:** tarefa 12
 
 Pronto quando:
 
-- [ ] Código de alguém na lista responde `{"existe": true}`.
-- [ ] Código que não existe, de quem apagou os dados, com formato errado ou JSON quebrado responde `{"existe": false}`.
-- [ ] A resposta não traz nenhum outro dado.
+- [ ] Registrar 5 e 720 minutos funciona. 4 e 721 dão `tempo_fora`. Amanhã e 7 dias atrás dão `dia_invalido`.
+- [ ] Registrar soma no `feito_min` da meta de tempo da matéria. Apagar o registro tira.
+- [ ] `concluir_meta_id` marca a tarefa da mesma matéria. Tarefa de outra matéria dá `422`.
+- [ ] Teste de duas contas: B não registra em matéria de A, não conclui tarefa de A, não lista nem apaga registro de A. Tudo `404`.
+- [ ] Apagar a matéria apaga os registros dela. Apagar a meta não apaga.
 
-#### 15. API: resposta da pergunta
+#### 19. Janela: registrar estudo
+
+- **Quem:** Dev Front
+- **O que fazer:** Janela 6.9, que abre com matéria e tempo já preenchidos (quando vier de um bloco) ou vazia. Atalhos de tempo, opções de dia e a lista de tarefas abertas da matéria. Por enquanto, o botão "Registrar estudo" fica na página `/hoje` provisória.
+- **Arquivos:** `frontend/src/componentes/RegistrarEstudo.jsx`, `frontend/src/paginas/Hoje.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/janela-registrar`
+- **Depende de:** tarefas 13 e 18
+
+Pronto quando:
+
+- [ ] Todos os textos da 6.9 aparecem iguais ao briefing.
+- [ ] "Outro dia" só deixa escolher entre hoje e os 6 dias anteriores.
+- [ ] A lista "Concluiu alguma tarefa desta matéria?" mostra só tarefas abertas da matéria escolhida, mais "Nenhuma".
+- [ ] A janela prende o foco, fecha com Esc e devolve o foco ao botão que a abriu.
+
+#### 20. API: progresso e sequência
 
 - **Quem:** Dev Back
-- **O que fazer:** Criar `POST /api/resposta`.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-resposta`
-- **Depende de:** tarefa 34
+- **O que fazer:** `GET /api/progresso` e a sequência da seção 6.9, numa função que a tarefa 21 também usa.
+- **Arquivos:** `backend/plano.py`, `backend/main.py`
+- **Branch:** `feat/api-progresso`
+- **Depende de:** tarefas 16 e 18
 
 Pronto quando:
 
-- [ ] As 4 opções são salvas.
-- [ ] Um segundo envio troca a resposta, sem criar outra.
-- [ ] Opção desconhecida responde `422`, e chave errada responde `404`.
+- [ ] Os 4 exemplos de sequência da seção 6.11 dão o resultado da tabela (com `STUDYFLOW_HOJE`).
+- [ ] As metas e os registros são os mesmos de `GET /api/metas` e `GET /api/registros`.
+- [ ] Teste de duas contas: os registros de A não entram na sequência nem nas metas de B.
 
-#### 16. API: exclusão de dados
+#### 21. API: plano de hoje
 
 - **Quem:** Dev Back
-- **O que fazer:** Criar `POST /api/exclusao`.
-- **Arquivos:** `backend/main.py`, `backend/banco.py`
-- **Branch:** `feat/api-exclusao`
-- **Depende de:** tarefa 13
-
-Vem antes das tarefas 14 e 15, para os e-mails de teste saírem logo do banco público.
-
-Pronto quando:
-
-- [x] O e-mail some da lista e pode se inscrever de novo.
-- [x] A resposta é igual para e-mail que não está na lista.
-- [x] Os amigos convidados continuam na lista, com a origem `indicacao`.
-- [x] E-mail inválido responde `422`.
-- [x] No endereço público, os e-mails de teste `qa-…@exemplo.com` foram apagados por essa rota.
-
-Situação: PR na `main` e publicado. O QA apagou os dois e-mails de teste do endereço público, e o total voltou a 0.
-
-#### 17. Bloco do convite depois da inscrição
-
-- **Quem:** Dev Front
-- **O que fazer:** Mostrar o link próprio, com o botão de copiar, depois da mensagem de sucesso.
-- **Arquivos:** `frontend/src/componentes/`, `frontend/src/api.js`
-- **Branch:** `feat/convite-bloco`
-- **Depende de:** tarefas 6 e 12
-
-Pronto quando:
-
-- [x] O link tem o código público, e não a chave nem o e-mail.
-- [x] "Copiar link" copia e mostra "Link copiado!".
-- [x] Se a cópia falhar, aparece o texto de erro, e o link pode ser selecionado.
-- [x] E-mail repetido não mostra o bloco.
-
-#### 18. Entrada por link de convite ou de rede
-
-- **Quem:** Dev Front
-- **O que fazer:** Ler `convite` e `origem` do endereço, enviar na inscrição e mostrar o aviso a quem chega por um convite.
-- **Arquivos:** `frontend/src/paginas/Inicio.jsx`, `frontend/src/api.js`
-- **Branch:** `feat/entrada-por-link`
-- **Depende de:** tarefas 13 e 17
-
-Pronto quando:
-
-- [x] A inscrição por `/?origem=linkedin` e por `/?origem=instagram` grava a origem certa.
-- [x] A inscrição por `/?convite=<codigo>` grava `indicacao` e mostra o aviso do briefing.
-- [x] Sem esses dados no endereço, a origem é `direto` e não há aviso.
-
-#### 19. Página "Seus convites"
-
-- **Quem:** Dev Front
-- **O que fazer:** Criar `/convites`, com o link e a contagem, e o link "Ver meus convites" no bloco do convite.
-- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Convites.jsx`
-- **Branch:** `feat/pagina-convites`
-- **Depende de:** tarefas 14 e 22
-
-Pronto quando:
-
-- [ ] Os textos para 0, 1 e 2 convites estão iguais ao briefing.
-- [ ] Chave errada ou ausente mostra "Não encontramos este convite. Confira o link.".
-- [ ] Com a API parada, aparece o texto de erro ao carregar.
-- [ ] A chave fica só depois do `#`, e a página tem `noindex`.
-
-#### 35. Aviso só para convite que existe
-
-- **Quem:** Dev Front
-- **O que fazer:** Mostrar o aviso do convite só quando `POST /api/convite-existe` responder `true`.
-- **Arquivos:** `frontend/src/componentes/Formulario.jsx`, `frontend/src/api.js`
-- **Branch:** `feat/aviso-convite`
-- **Depende de:** tarefas 34 e 19
-
-Pronto quando:
-
-- [ ] Convite de alguém na lista mostra o aviso.
-- [ ] Código que não existe não mostra o aviso, e a inscrição grava `direto`.
-- [ ] Com a API parada, não há aviso, e o formulário funciona como antes.
-
-#### 20. Pergunta opcional
-
-- **Quem:** Dev Front
-- **O que fazer:** Mostrar "O que você estuda?" depois da inscrição salva.
-- **Arquivos:** `frontend/src/componentes/Pergunta.jsx`, `frontend/src/api.js`
-- **Branch:** `feat/pergunta`
-- **Depende de:** tarefas 15 e 35
-
-Pronto quando:
-
-- [ ] Responder salva uma opção e mostra o agradecimento.
-- [ ] "Pular" esconde a pergunta, e a inscrição continua salva.
-- [ ] Com a API parada, aparece o texto de erro, e dá para tentar de novo.
-
-#### 21. Página de privacidade
-
-- **Quem:** Dev Front
-- **O que fazer:** Criar `/privacidade` e os links "Privacidade" no rodapé e perto do formulário. A parte "Como pedir a exclusão" entra na tarefa 22, junto com o formulário.
-- **Arquivos:** `frontend/src/App.jsx`, `frontend/src/paginas/Privacidade.jsx`, rodapé e formulário
-- **Branch:** `feat/privacidade`
-- **Depende de:** tarefa 18
-
-Pronto quando:
-
-- [ ] O texto está igual ao briefing, menos a parte da exclusão.
-- [ ] Os dois links abrem a página, e "Voltar ao início" volta.
-- [ ] Ir e voltar mantém `origem` e `convite` no endereço.
-
-#### 22. Formulário de exclusão
-
-- **Quem:** Dev Front
-- **O que fazer:** Adicionar "Como pedir a exclusão" à página de privacidade, com o formulário e a confirmação.
-- **Arquivos:** `frontend/src/paginas/Privacidade.jsx`, `frontend/src/api.js`
-- **Branch:** `feat/exclusao`
-- **Depende de:** tarefas 16 e 21
-
-Pronto quando:
-
-- [ ] "Sim, apagar" remove o e-mail da lista, e o resultado aparece.
-- [ ] "Cancelar" não apaga nada.
-- [ ] O resultado é igual para e-mail que não está na lista.
-- [ ] E-mail inválido e API parada mostram cada um o seu erro.
-
-#### 23. Ícone do site
-
-- **Quem:** Dev Front
-- **O que fazer:** Criar o ícone em índigo e branco.
-- **Arquivos:** `frontend/public/`, `frontend/index.html`
-- **Branch:** `feat/icone`
+- **O que fazer:** `GET /api/hoje` com os estados e a fórmula da seção 6.10.
+- **Arquivos:** `backend/plano.py`, `backend/main.py`
+- **Branch:** `feat/api-plano-hoje`
 - **Depende de:** tarefa 20
 
 Pronto quando:
 
-- [ ] O ícone aparece na aba de todas as páginas.
-- [ ] O símbolo é legível em 16 x 16.
+- [ ] Os 7 exemplos do plano da seção 6.11 dão o resultado da tabela.
+- [ ] Os 7 estados aparecem cada um na sua situação, na ordem da tabela.
+- [ ] Registrar estudo muda `livre_hoje` e os blocos no pedido seguinte.
+- [ ] Teste de duas contas: metas, registros e tempo livre de A não mudam o plano de B.
 
-#### 24. Prévia do link nas redes
+#### 22. Tela: hoje
 
 - **Quem:** Dev Front
-- **O que fazer:** Adicionar título, descrição e imagem para quando o link for postado.
-- **Arquivos:** `frontend/public/`, `frontend/index.html`
-- **Branch:** `feat/compartilhamento`
-- **Depende de:** tarefas 10 e 23
+- **O que fazer:** Tela 6.5 em `/hoje`, no lugar da provisória: saudação, resumo, blocos com "Registrar", tarefas, sequência, estados vazios com seus botões e erro ao carregar. O botão "Informar tempo livre" abre o componente da tarefa 17. Depois de registrar, a tela recarrega o plano.
+- **Arquivos:** `frontend/src/paginas/Hoje.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-hoje`
+- **Depende de:** tarefas 17, 19 e 21
 
 Pronto quando:
 
-- [ ] Título, descrição e texto da imagem estão iguais ao briefing.
-- [ ] A imagem tem 1200 x 630 e continua legível em tamanho pequeno.
-- [ ] Depois do merge, o endereço completo da imagem abre no site público.
+- [ ] Todos os textos da 6.5 aparecem iguais ao briefing, inclusive os 7 estados e a sequência de 0, 1 e vários dias.
+- [ ] "Registrar" num bloco abre a janela com a matéria e o tempo do bloco.
+- [ ] Depois de salvar um registro, plano e sequência mudam sem recarregar a página.
+- [ ] Num celular de 360 × 640, o plano e "Registrar estudo" aparecem sem rolar.
 
-#### 25. API: entrada no painel com senha
+#### 23. Tela: progresso
+
+- **Quem:** Dev Front
+- **O que fazer:** Tela 6.10 em `/progresso`: metas com barra verde e número, sequência e registros dos últimos 7 dias com apagar.
+- **Arquivos:** `frontend/src/paginas/Progresso.jsx`, `frontend/src/api.js`, `frontend/src/estilo.css`
+- **Branch:** `feat/tela-progresso`
+- **Depende de:** tarefas 19 e 20
+
+Pronto quando:
+
+- [ ] Todos os textos da 6.10 aparecem iguais ao briefing.
+- [ ] A barra e "{feito} de {meta}" batem com a API. A barra não passa de 100%.
+- [ ] Apagar um registro pede confirmação e atualiza metas e sequência na hora.
+
+#### 24. API: apagar a conta
 
 - **Quem:** Dev Back
-- **O que fazer:** Criar `POST /api/painel/entrar` e `POST /api/painel/sair`, com a sessão da seção 7.3.
-- **Arquivos:** `backend/main.py`, `backend/painel.py`, `backend/banco.py`
-- **Branch:** `feat/api-painel-entrada`
-- **Depende de:** tarefa 15
+- **O que fazer:** `POST /api/conta/apagar` (seção 6.4), com o limite de tentativas da tarefa 6.
+- **Arquivos:** `backend/conta.py`
+- **Branch:** `feat/api-apagar-conta`
+- **Depende de:** tarefa 6
 
 Pronto quando:
 
-- [ ] Senha certa responde `204` com o cookie da seção 7.3.
-- [ ] Senha errada ou vazia responde `401`.
-- [ ] Sem `PAINEL_SENHA`, a resposta é `503`.
-- [ ] Sair apaga a sessão no banco.
+- [ ] Senha certa apaga a conta, as sessões, as matérias, as metas, o tempo livre e os registros. Nenhuma linha da conta sobra no banco.
+- [ ] Senha errada dá `403 senha_incorreta` e conta para o limite (5 erros dão `429`).
+- [ ] A linha da pessoa em `inscritos`, se existir, continua lá.
+- [ ] A conta B continua inteira depois que A se apaga.
 
-**Antes do merge:** avisar o Gabriel e esperar a resposta, porque ele vai trocar a senha do painel na Vercel.
-
-#### 26. API: limite de tentativas
-
-- **Quem:** Dev Back
-- **O que fazer:** Bloquear novas entradas depois de 10 senhas erradas em 15 minutos.
-- **Arquivos:** `backend/painel.py`, `backend/banco.py`
-- **Branch:** `feat/api-painel-limite`
-- **Depende de:** tarefa 25
-
-Pronto quando:
-
-- [ ] Depois de 10 erros, a próxima tentativa responde `429`, mesmo com a senha certa.
-- [ ] Depois de 15 minutos, a entrada volta a funcionar.
-- [ ] Nenhum endereço IP é guardado.
-
-#### 27. API: números do painel
-
-- **Quem:** Dev Back
-- **O que fazer:** Criar `GET /api/painel`.
-- **Arquivos:** `backend/painel.py`, `backend/banco.py`
-- **Branch:** `feat/api-painel-numeros`
-- **Depende de:** tarefa 26
-
-Pronto quando:
-
-- [ ] Com a sessão, responde o JSON da seção 7.3, e os números batem com os inscritos de teste.
-- [ ] Sem cookie responde `sem_acesso`, e com sessão vencida responde `acesso_terminou`.
-- [ ] Nenhum e-mail aparece na resposta.
-
-#### 28. Tela de senha do painel
+#### 25. Tela: apagar a conta
 
 - **Quem:** Dev Front
-- **O que fazer:** Pedir a senha em `/painel` e mostrar o total só depois da entrada.
-- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/api.js`
-- **Branch:** `feat/painel-senha`
-- **Depende de:** tarefas 24 e 27
+- **O que fazer:** Tela 6.12, aberta pelo botão "Apagar minha conta" em `/configuracoes` e em `/privacidade` (só com sessão). Depois de apagar, a página inicial mostra "Sua conta e seus dados foram apagados." (sem guardar nada no navegador).
+- **Arquivos:** `frontend/src/componentes/ApagarConta.jsx`, `frontend/src/paginas/Configuracoes.jsx`, `frontend/src/paginas/Privacidade.jsx`, `frontend/src/paginas/Inicio.jsx`, `frontend/src/api.js`
+- **Branch:** `feat/tela-apagar-conta`
+- **Depende de:** tarefas 5, 17 e 24
 
 Pronto quando:
 
-- [ ] Sem entrar, nenhum número aparece.
-- [ ] Senha errada, muitas tentativas e acesso terminado mostram cada um o seu texto.
-- [ ] Depois de entrar, o total é igual ao da API, e recarregar mantém o acesso.
-- [ ] "Sair" volta para a tela de senha.
-- [ ] A página tem `noindex`.
+- [ ] Todos os textos da 6.12 aparecem iguais ao briefing.
+- [ ] Sem sessão, `/privacidade` não mostra o botão. Com sessão, mostra.
+- [ ] Senha errada mostra "Senha incorreta.". Senha certa leva à página inicial com o aviso.
 
-#### 29. Painel: inscritos por dia
+#### 26. Endereço do app no compartilhamento
 
 - **Quem:** Dev Front
-- **O que fazer:** Adicionar o bloco "Inscritos por dia".
-- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
-- **Branch:** `feat/painel-dias`
-- **Depende de:** tarefa 28
+- **O que fazer:** Trocar `og:url` e `og:image` do `index.html` para o endereço público do app (o CTO informa quando o projeto da Vercel existir).
+- **Arquivos:** `frontend/index.html`
+- **Branch:** `feat/endereco-compartilhar`
+- **Depende de:** tarefa 2 e o projeto da Vercel
 
 Pronto quando:
 
-- [ ] Os dias e os totais são iguais aos da API, do mais novo para o mais antigo.
-- [ ] O bloco é legível em 360 px, sem rolagem horizontal.
+- [ ] `og:url` e `og:image` usam o endereço do app, e a imagem abre nesse endereço.
+- [ ] Nenhum endereço do site do teste sobra no `index.html`.
 
-#### 30. Painel: de onde vieram
+#### 27. Teste final e conta de teste do Gabriel
 
-- **Quem:** Dev Front
-- **O que fazer:** Adicionar o bloco "De onde vieram".
-- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
-- **Branch:** `feat/painel-origem`
-- **Depende de:** tarefa 29
+- **Quem:** QA (sem PR)
+- **Depende de:** todas as outras e a publicação
 
 Pronto quando:
 
-- [ ] As 4 origens aparecem, também quando o número é 0.
-- [ ] A soma é igual ao total de inscritos.
-
-#### 31. Painel: indicações
-
-- **Quem:** Dev Front
-- **O que fazer:** Adicionar o bloco "Indicações".
-- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
-- **Branch:** `feat/painel-indicacoes`
-- **Depende de:** tarefa 30
-
-Pronto quando:
-
-- [ ] Os dois números são iguais aos da API.
-- [ ] Nenhum nome, e-mail ou código aparece.
-
-#### 32. Painel: o que estudam
-
-- **Quem:** Dev Front
-- **O que fazer:** Adicionar o bloco "O que estudam".
-- **Arquivos:** `frontend/src/paginas/Painel.jsx`, `frontend/src/estilo.css`
-- **Branch:** `feat/painel-estudos`
-- **Depende de:** tarefa 31
-
-Pronto quando:
-
-- [ ] As 4 opções e "Sem resposta" aparecem, também quando o número é 0.
-- [ ] A soma é igual ao total de inscritos.
-
-#### 33. Fechar a rota aberta do total
-
-- **Quem:** Dev Back
-- **O que fazer:** Remover `GET /api/inscritos/total`.
-- **Arquivos:** `backend/main.py`, `backend/README.md`
-- **Branch:** `feat/fechar-total`
-- **Depende de:** tarefa 28
-
-Pronto quando:
-
-- [ ] A rota responde `404`.
-- [ ] O painel com senha continua mostrando o total.
-- [ ] Sem a senha, nenhuma rota da API mostra números.
+- [ ] No endereço público: os critérios de sucesso do briefing (seção 8), com duas contas `@exemplo.com` trocando ids em todas as rotas.
+- [ ] Exclusão da lista de espera funcionando no endereço público, e os e-mails da lista continuam no banco do teste.
+- [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
+- [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
+- [ ] As outras contas criadas pela equipe no endereço público foram apagadas.

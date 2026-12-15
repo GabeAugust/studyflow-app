@@ -3,7 +3,7 @@ import hashlib
 import logging
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # O banco fica ao lado deste arquivo, não importa de onde o comando roda.
@@ -17,6 +17,23 @@ CREATE TABLE IF NOT EXISTS inscritos (
     codigo TEXT UNIQUE,
     convidado_por TEXT REFERENCES inscritos (codigo) ON DELETE SET NULL,
     resposta TEXT
+)
+"""
+
+
+# Sessões do painel: só o SHA-256 do valor do cookie e o vencimento (UTC).
+TABELA_SESSOES = """
+CREATE TABLE IF NOT EXISTS sessoes (
+    hash TEXT PRIMARY KEY,
+    vence_em TEXT NOT NULL
+)
+"""
+
+
+# Senhas erradas do painel: só a hora (UTC). Sem IP, sem cookie, sem dado de quem tentou.
+TABELA_TENTATIVAS = """
+CREATE TABLE IF NOT EXISTS tentativas (
+    feito_em TEXT NOT NULL
 )
 """
 
@@ -102,6 +119,8 @@ def criar_tabela():
     conn = conectar()
     try:
         conn.execute(TABELA)
+        conn.execute(TABELA_SESSOES)
+        conn.execute(TABELA_TENTATIVAS)
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -146,17 +165,6 @@ def inserir_inscrito(email, codigo, origem="direto", convite=None):
         conn.close()
 
 
-def contar_inscritos():
-    criar_tabela()
-    conn = conectar()
-    try:
-        return conn.execute("SELECT COUNT(*) FROM inscritos").fetchone()[0]
-    except Exception as e:
-        falhou(e)
-    finally:
-        conn.close()
-
-
 def apagar_inscrito(email):
     """Apaga só a linha desse e-mail (se existir). Quem foi convidado fica na lista:
     o banco zera `convidado_por` deles (ON DELETE SET NULL) e a origem continua "indicacao"."""
@@ -165,6 +173,135 @@ def apagar_inscrito(email):
     try:
         conn.execute("DELETE FROM inscritos WHERE email = ?", (email,))
         conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def total_de_convites(codigo):
+    """Quantos inscritos entraram pelo convite desse código.
+    Devolve None se o código não está na lista (por exemplo, a pessoa apagou os dados)."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute(
+            """SELECT i.codigo,
+                      (SELECT COUNT(*) FROM inscritos f WHERE f.convidado_por = i.codigo)
+               FROM inscritos i WHERE i.codigo = ?""",
+            (codigo,),
+        ).fetchone()
+        return None if linha is None else linha[1]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def codigo_existe(codigo):
+    """True se o código é de alguém que está na lista."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute("SELECT 1 FROM inscritos WHERE codigo = ?", (codigo,)).fetchone()
+        return linha is not None
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def guardar_resposta(codigo, resposta):
+    """Grava (ou troca) a resposta de quem tem esse código.
+    Devolve False se o código não está na lista."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        cur = conn.execute("UPDATE inscritos SET resposta = ? WHERE codigo = ?", (resposta, codigo))
+        conn.commit()
+        return cur.rowcount > 0
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_sessao(hash_sessao, vence_em):
+    """Guarda a sessão (só o hash). Apaga só as vencidas há mais de 7 dias (a vida do cookie),
+    para a API ainda saber dizer "acesso terminou" depois que a sessão vence."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        limite = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        conn.execute("DELETE FROM sessoes WHERE vence_em < ?", (limite,))
+        conn.execute("INSERT INTO sessoes (hash, vence_em) VALUES (?, ?)", (hash_sessao, vence_em))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_sessao(hash_sessao):
+    """Apaga a sessão. Sem erro se ela não existir."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        conn.execute("DELETE FROM sessoes WHERE hash = ?", (hash_sessao,))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def erros_recentes(minutos=15):
+    """Apaga as tentativas com mais de 15 minutos e conta as que sobraram."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        limite = (datetime.now(timezone.utc) - timedelta(minutes=minutos)).isoformat()
+        conn.execute("DELETE FROM tentativas WHERE feito_em < ?", (limite,))
+        conn.commit()
+        return conn.execute("SELECT COUNT(*) FROM tentativas").fetchone()[0]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def registrar_erro():
+    """Anota uma senha errada (só a hora)."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        conn.execute("INSERT INTO tentativas (feito_em) VALUES (?)", (datetime.now(timezone.utc).isoformat(),))
+        conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def vencimento_da_sessao(hash_sessao):
+    """Quando a sessão vence (texto UTC), ou None se ela não existe."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        linha = conn.execute("SELECT vence_em FROM sessoes WHERE hash = ?", (hash_sessao,)).fetchone()
+        return None if linha is None else linha[0]
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def dados_do_painel():
+    """Linhas para o painel: (criado_em, origem, convidado_por, resposta). Sem e-mail nem código."""
+    criar_tabela()
+    conn = conectar()
+    try:
+        return conn.execute("SELECT criado_em, origem, convidado_por, resposta FROM inscritos").fetchall()
     except Exception as e:
         falhou(e)
     finally:

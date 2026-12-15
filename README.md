@@ -6,7 +6,7 @@ O teste de lançamento (landing page, lista de espera e painel) fica no reposit�
 
 Este repositório é um **lab com o [OpenBot](https://openbot.run)**. Todo o código é escrito por uma equipe de 5 agentes de IA, que trocam tarefas entre si como um time de produto.
 
-> Status: fase 3 em planejamento. O código começa com uma cópia do teste (commit `c435c2a` de GabeAugust/studyflow). O plano do app vem do briefing da fase 3 e vai substituir o `plano.md` atual, que ainda é o do teste.
+> Status: fase 3 em construção. O código começa com o estado final do teste (commit `be8a065` de GabeAugust/studyflow). O que entra está no [briefing.md](briefing.md), e as tarefas, no [plano.md](plano.md).
 
 ## Stack
 
