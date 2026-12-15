@@ -1,6 +1,6 @@
 # StudyFlow: API (back-end)
 
-API da lista de espera, em Python 3, FastAPI e SQLite.
+API do StudyFlow, em Python 3, FastAPI e SQLite.
 
 ## Instalar (dentro de `backend/`)
 
@@ -20,7 +20,7 @@ O banco `studyflow.db` (SQLite) é criado ao lado do `main.py` na primeira vez. 
 ## Banco: SQLite ou Postgres (Neon)
 
 - Sem a variável `DATABASE_URL`, a API usa o SQLite local (`studyflow.db`).
-- Com `DATABASE_URL`, a API usa o Postgres desse endereço. Exemplo falso, só para mostrar o formato:
+- Com `DATABASE_URL`, a API usa o Postgres desse endereço (o banco do app). Exemplo falso, só para mostrar o formato:
 
 ```bash
 DATABASE_URL="postgresql://usuario:senha@servidor.exemplo.com/banco" .venv/bin/uvicorn main:app --port 8000
@@ -28,32 +28,23 @@ DATABASE_URL="postgresql://usuario:senha@servidor.exemplo.com/banco" .venv/bin/u
 
 Nunca coloque o endereço real do banco no código nem no GitHub.
 
-## Exemplos com curl
+## Rotas
 
-Criar inscrição (201, 422 ou 409):
+Por enquanto a API só tem `POST /api/exclusao` (apagar um e-mail da lista de espera do teste). Qualquer outra rota de `/api/*` responde `404`. Toda resposta de `/api/*` leva `Cache-Control: no-store`, e todo erro tem o formato `{"erro": "...", "mensagem": "..."}`.
+
+## Lista de espera (LISTA_DATABASE_URL)
+
+- Com a variável `LISTA_DATABASE_URL`, a exclusão apaga no banco da lista (Postgres, ou o caminho de um arquivo SQLite, só para testes). A API não cria tabela nesse banco e não mexe no banco do app.
+- Sem ela, a exclusão usa a tabela `inscritos` do banco do app.
+
+## Exemplo com curl
+
+Apagar um e-mail (200 com a mesma mensagem, exista ou não; 422 para e-mail inválido):
 
 ```bash
-curl -i -X POST http://127.0.0.1:8000/api/inscritos \
+curl -i -X POST http://127.0.0.1:8000/api/exclusao \
   -H "Content-Type: application/json" \
   -d '{"email": "ana@exemplo.com"}'
-```
-
-Ver os números do painel (200 com o cookie da sessão, 401 sem ele). Primeiro entre, guardando o cookie num arquivo temporário. A senha vem da variável `PAINEL_SENHA`, que você define no seu terminal (nunca escreva a senha em arquivos):
-
-```bash
-curl -c cookies.txt -X POST http://127.0.0.1:8000/api/painel/entrar \
-  -H "Content-Type: application/json" \
-  -d "{\"senha\": \"$PAINEL_SENHA\"}"
-curl -b cookies.txt http://127.0.0.1:8000/api/painel
-rm cookies.txt
-```
-
-## Atenção: banco local da versão 1
-
-A tabela `inscritos` mudou na versão 2. Se você já rodou a API da versão 1, o arquivo `backend/studyflow.db` tem o formato antigo e a API não vai conseguir salvar. Ele só tinha dados de teste: pare a API e apague só esse arquivo, dentro da sua pasta `backend/`.
-
-```bash
-rm studyflow.db
 ```
 
 ## Zerar o banco local
