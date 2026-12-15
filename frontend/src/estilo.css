@@ -210,3 +210,6 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 .conta .form .mensagem.erro { border-left-color: #0F172A; background: rgba(15, 23, 42, 0.06); font-weight: 600; }
 .texto-conta { margin: 16px 0 0; }
 .texto-conta a { color: #0F172A; }
+
+/* Aviso "Sua sessão terminou" acima do formulário de entrar */
+.conta > .mensagem { margin: 0 0 16px; }
