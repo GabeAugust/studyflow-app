@@ -372,9 +372,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 6 | API: entrar e limite de tentativas | Dev Back | 4 | pronta | [#7](https://github.com/GabeAugust/studyflow-app/pull/7) |
 | 7 | Tela: criar conta | Dev Front | 3, 4 | pronta | [#6](https://github.com/GabeAugust/studyflow-app/pull/6) |
 | 8 | Tela: entrar | Dev Front | 6, 7 | pronta | [#8](https://github.com/GabeAugust/studyflow-app/pull/8) |
-| 9 | Menu do app e acesso com sessão | Dev Front | 8 | em teste | [#10](https://github.com/GabeAugust/studyflow-app/pull/10) |
+| 9 | Menu do app e acesso com sessão | Dev Front | 8 | pronta | [#10](https://github.com/GabeAugust/studyflow-app/pull/10) |
 | 10 | API: matérias | Dev Back | 4 | pronta | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
-| 11 | Tela: matérias | Dev Front | 9, 10 | a fazer | — |
+| 11 | Tela: matérias | Dev Front | 9, 10 | fazendo | — |
 | 12 | API: metas | Dev Back | 10 | fazendo | — |
 | 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
 | 14 | API: repetir metas | Dev Back | 12 | a fazer | — |
@@ -525,10 +525,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os 5 itens e "Sair" têm os textos da 6.4 e levam às telas certas. No celular (360 px), ficam no alcance do polegar.
-- [ ] Sem sessão, `/hoje`, `/metas`, `/materias`, `/progresso` e `/configuracoes` levam a `/entrar`.
-- [ ] Com sessão, `/` leva a `/hoje`.
-- [ ] "Sair" apaga a sessão e volta à página inicial. Voltar no navegador não mostra dados.
+- [x] Os 5 itens e "Sair" têm os textos da 6.4 e levam às telas certas. No celular (360 px), ficam no alcance do polegar.
+- [x] Sem sessão, `/hoje`, `/metas`, `/materias`, `/progresso` e `/configuracoes` levam a `/entrar`.
+- [x] Com sessão, `/` leva a `/hoje`.
+- [x] "Sair" apaga a sessão e volta à página inicial. Voltar no navegador não mostra dados.
 
 #### 10. API: matérias
 
