@@ -320,3 +320,17 @@ export async function apagarConta(senha) {
     return "falha";
   }
 }
+
+// Progresso: metas da semana, sequência e registros dos últimos 7 dias.
+// Devolve { estado: "ok", dados: { metas, sequencia, registros } } ou { estado: "falha" }.
+export async function lerProgresso() {
+  try {
+    const resposta = await chamarApi("/api/progresso");
+    if (resposta.status !== 200) return { estado: "falha" };
+    const dados = await resposta.json();
+    const certo = Array.isArray(dados.metas) && Array.isArray(dados.registros) && typeof dados.sequencia === "number";
+    return certo ? { estado: "ok", dados } : { estado: "falha" };
+  } catch {
+    return { estado: "falha" };
+  }
+}

@@ -6,6 +6,7 @@ import Hoje from "./paginas/Hoje.jsx";
 import AreaApp from "./componentes/AreaApp.jsx";
 import Materias from "./paginas/Materias.jsx";
 import Metas from "./paginas/Metas.jsx";
+import Progresso from "./paginas/Progresso.jsx";
 import Configuracoes from "./paginas/Configuracoes.jsx";
 import Entrar from "./paginas/Entrar.jsx";
 import NaoEncontrada from "./paginas/NaoEncontrada.jsx";
@@ -18,7 +19,7 @@ const TELAS_DO_APP = {
   "/hoje": { titulo: "Hoje no StudyFlow", render: (nome) => <Hoje nome={nome} /> },
   "/metas": { titulo: "Metas da semana", render: () => <Metas /> },
   "/materias": { titulo: "Suas matérias e cursos", render: () => <Materias /> },
-  "/progresso": { titulo: "Seu progresso", render: () => <h1>Seu progresso</h1> },
+  "/progresso": { titulo: "Seu progresso", render: () => <Progresso /> },
   "/configuracoes": { titulo: "Configurações", render: () => <Configuracoes /> },
 };
 

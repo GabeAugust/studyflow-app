@@ -291,3 +291,10 @@ button.secundario { color: #0F172A; background: #fff; border: 2px solid #4F46E5;
 
 /* Apagar a conta */
 .apagar-conta { margin-top: 16px; padding: 16px; border: 2px solid #0F172A; border-radius: 12px; }
+
+/* Progresso */
+.progresso-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.barra { flex: 1; min-width: 0; height: 12px; border-radius: 6px; background: rgba(15, 23, 42, 0.12); overflow: hidden; }
+.barra-cheia { height: 100%; background: #10B981; }
+.progresso-meta span { flex: none; font-size: 0.95rem; }
+section[aria-labelledby="titulo-metas"], section[aria-labelledby="titulo-sequencia"], section[aria-labelledby="titulo-registros"] { margin-top: 20px; }
