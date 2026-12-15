@@ -1,33 +1,21 @@
-# StudyFlow
+# StudyFlow App
 
-Landing page de lançamento do **StudyFlow**, um app fictício que organiza os estudos de estudantes de TI.
+Repositório do **app StudyFlow**: um app de estudos para estudantes de TI, com conta, matérias, metas, plano do dia e progresso.
+
+O teste de lançamento (landing page, lista de espera e painel) fica no repositório [GabeAugust/studyflow](https://github.com/GabeAugust/studyflow), que agora é só o registro desse teste.
 
 Este repositório é um **lab com o [OpenBot](https://openbot.run)**. Todo o código é escrito por uma equipe de 5 agentes de IA, que trocam tarefas entre si como um time de produto.
 
-> Status: a versão 1 está pronta, com landing page, API e painel. A versão 2 está em construção: front-end em React, publicação na Vercel e recursos para a lista crescer.
-
-## O que o projeto tem
-
-1. **Landing page** com nome, slogan, benefícios do app e um formulário de inscrição.
-2. **API** que salva os e-mails da lista de espera, valida o formato e recusa e-mail repetido.
-3. **Painel simples** que mostra o total de inscritos.
-
-## O que entra na versão 2
-
-1. **React:** as mesmas telas, com visual novo.
-2. **Publicação:** site e API na Vercel, com banco externo.
-3. **Crescimento:** convite com link próprio, pergunta opcional, origem das inscrições, painel com senha, imagem de compartilhamento e página de privacidade.
-
-Os detalhes e a ordem estão no [plano.md](plano.md). As ideias para depois estão no [roadmap.md](roadmap.md).
+> Status: fase 3 em planejamento. O código começa com uma cópia do teste (commit `c435c2a` de GabeAugust/studyflow). O plano do app vem do briefing da fase 3 e vai substituir o `plano.md` atual, que ainda é o do teste.
 
 ## Stack
 
-| Parte | Versão 1 | Versão 2 |
-| --- | --- | --- |
-| Front-end | HTML, CSS e JavaScript puro | React com Vite, em JavaScript |
-| Back-end | Python 3 com FastAPI | Python 3 com FastAPI |
-| Banco de dados | SQLite | Neon (Postgres) no site público e SQLite no computador |
-| Publicação | Só no computador | Vercel |
+| Parte | Tecnologia |
+| --- | --- |
+| Front-end | React com Vite, em JavaScript |
+| Back-end | Python 3 com FastAPI |
+| Banco de dados | SQLite no computador; Neon (Postgres) próprio do app na publicação |
+| Publicação | Projeto próprio na Vercel, separado do site do teste |
 
 ## A equipe de agentes
 
@@ -54,7 +42,7 @@ Os detalhes e a ordem estão no [plano.md](plano.md). As ideias para depois est�
 ## Estrutura
 
 ```
-studyflow/
+studyflow-app/
 ├── briefing.md      # briefing do Marketing
 ├── plano.md         # plano técnico e contrato da API (CTO)
 ├── roadmap.md       # ideias para depois, ainda sem código (Marketing)
