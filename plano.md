@@ -374,10 +374,10 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 8 | Tela: entrar | Dev Front | 6, 7 | pronta | [#8](https://github.com/GabeAugust/studyflow-app/pull/8) |
 | 9 | Menu do app e acesso com sessão | Dev Front | 8 | pronta | [#10](https://github.com/GabeAugust/studyflow-app/pull/10) |
 | 10 | API: matérias | Dev Back | 4 | pronta | [#9](https://github.com/GabeAugust/studyflow-app/pull/9) |
-| 11 | Tela: matérias | Dev Front | 9, 10 | em teste | [#12](https://github.com/GabeAugust/studyflow-app/pull/12) |
+| 11 | Tela: matérias | Dev Front | 9, 10 | pronta | [#12](https://github.com/GabeAugust/studyflow-app/pull/12) |
 | 12 | API: metas | Dev Back | 10 | pronta | [#11](https://github.com/GabeAugust/studyflow-app/pull/11) |
-| 13 | Tela: metas | Dev Front | 11, 12 | a fazer | — |
-| 14 | API: repetir metas | Dev Back | 12 | fazendo | — |
+| 13 | Tela: metas | Dev Front | 11, 12 | fazendo | — |
+| 14 | API: repetir metas | Dev Back | 12 | em teste | [#13](https://github.com/GabeAugust/studyflow-app/pull/13) |
 | 15 | Tela: repetir metas | Dev Front | 13, 14 | a fazer | — |
 | 16 | API: tempo livre | Dev Back | 4 | a fazer | — |
 | 17 | Tela: configurações e tempo livre | Dev Front | 9, 16 | a fazer | — |
@@ -554,9 +554,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Todos os textos da 6.6 aparecem iguais ao briefing, inclusive lista vazia e mensagens de salvar e apagar.
-- [ ] As 6 cores aparecem como bolinha ou faixa, nunca no texto, e o leitor de tela diz o nome da cor.
-- [ ] Apagar pede a confirmação "Apagar {nome}? …" com foco em "Cancelar".
+- [x] Todos os textos da 6.6 aparecem iguais ao briefing, inclusive lista vazia e mensagens de salvar e apagar.
+- [x] As 6 cores aparecem como bolinha ou faixa, nunca no texto, e o leitor de tela diz o nome da cor.
+- [x] Apagar pede a confirmação "Apagar {nome}? …" com foco em "Cancelar".
 
 #### 12. API: metas
 
