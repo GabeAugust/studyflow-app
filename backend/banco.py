@@ -193,6 +193,12 @@ def semana_atual():
     return segunda.isoformat(), (segunda + timedelta(days=6)).isoformat()
 
 
+def semana_anterior():
+    """Segunda-feira da semana passada (AAAA-MM-DD)."""
+    segunda = date.fromisoformat(semana_atual()[0]) - timedelta(days=7)
+    return segunda.isoformat()
+
+
 def agora():
     """Data e hora de agora, em UTC, como texto."""
     return datetime.now(timezone.utc).isoformat()
@@ -511,6 +517,49 @@ def apagar_meta(usuario_id, meta_id):
         achou = cur.fetchone() is not None
         conn.commit()
         return achou
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def repetir_metas(usuario_id):
+    """Copia as metas da semana passada para a atual, tudo numa transação só.
+    Devolve None se a semana passada não tem metas; senão, quantas foram copiadas."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        # Trava por pessoa (só no Postgres): se dois pedidos da mesma pessoa chegam juntos,
+        # o segundo espera o primeiro terminar. Aí o NOT EXISTS já enxerga as cópias e não duplica.
+        # Outras pessoas não esperam. No SQLite, a gravação já é uma de cada vez.
+        if conn.postgres:
+            conn.execute("SELECT id FROM usuarios WHERE id = ? FOR UPDATE", (usuario_id,))
+        atual = semana_atual()[0]
+        passadas = conn.execute(
+            "SELECT materia_id, tipo, alvo_min, descricao FROM metas WHERE usuario_id = ? AND semana = ? ORDER BY id",
+            (usuario_id, semana_anterior()),
+        ).fetchall()
+        if not passadas:
+            conn.commit()
+            return None
+        copiadas = 0
+        for materia_id, tipo, alvo_min, descricao in passadas:
+            # Tarefa entra desmarcada (concluida = 0). Só insere se ainda não existe meta igual nesta semana.
+            cur = conn.execute(
+                """INSERT INTO metas (usuario_id, materia_id, semana, tipo, alvo_min, descricao, concluida, criado_em)
+                   SELECT ?, ?, ?, ?, ?, ?, 0, ?
+                   WHERE NOT EXISTS (
+                       SELECT 1 FROM metas WHERE usuario_id = ? AND semana = ? AND materia_id = ? AND tipo = ?
+                         AND COALESCE(alvo_min, -1) = COALESCE(?, -1)
+                         AND COALESCE(descricao, '') = COALESCE(?, ''))
+                   RETURNING id""",
+                (usuario_id, materia_id, atual, tipo, alvo_min, descricao, agora(),
+                 usuario_id, atual, materia_id, tipo, alvo_min, descricao),
+            )
+            if cur.fetchone() is not None:
+                copiadas += 1
+        conn.commit()
+        return copiadas
     except Exception as e:
         falhou(e)
     finally:

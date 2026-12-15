@@ -12,6 +12,7 @@ router = APIRouter()
 MSG_TEMPO_FORA = "Escolha entre 15 minutos e 40 horas."
 MSG_TAREFA_VAZIA = "Descreva a tarefa."
 MSG_TAREFA_LONGA = "Use até 80 caracteres."
+MSG_NADA_PARA_REPETIR = "A semana passada não tem metas para copiar."
 ID_MAXIMO = 2**63 - 1  # maior id que o banco guarda
 
 
@@ -90,6 +91,16 @@ async def criar(request: Request):
         return materias.nao_encontrado()
     linha = await run_in_threadpool(banco.buscar_meta, usuario["id"], novo_id)
     return JSONResponse(status_code=201, content=como_json(linha))
+
+
+@router.post("/api/metas/repetir")
+async def repetir(request: Request):
+    # Sem corpo: se vier algum, é ignorado (e o Content-Type não importa).
+    usuario = await conta.sessao_atual(request)
+    copiadas = await run_in_threadpool(banco.repetir_metas, usuario["id"])
+    if copiadas is None:
+        return conta.erro(409, "nada_para_repetir", MSG_NADA_PARA_REPETIR)
+    return JSONResponse(content={"copiadas": copiadas})
 
 
 @router.put("/api/metas/{meta_id}")
