@@ -34,6 +34,10 @@ Nunca coloque o endereço real do banco no código nem no GitHub.
 - `GET /api/conta`: nome e e-mail de quem está logado (`401 sem_sessao` sem sessão).
 - `DELETE /api/sessao`: sai (`204`, também sem sessão).
 - `GET` e `PUT /api/tempo-livre`: minutos livres de segunda a domingo (`{dias: [7 inteiros de 0 a 720]}`; `{dias: null}` se nunca salvou).
+- `GET /api/registros`: estudos de hoje e dos 6 dias anteriores, do mais novo ao mais antigo (`{id, materia_id, materia_nome, materia_cor, minutos, dia}`).
+- `POST /api/registros` (`{materia_id, minutos, dia, concluir_meta_id?}`): registra um estudo (5 a 720 min, de hoje até 6 dias atrás). Com `concluir_meta_id`, marca na mesma gravação uma meta de tarefa da mesma matéria nesta semana. Responde 201.
+- `DELETE /api/registros/{id}`: apaga o registro (204). Não desmarca tarefa concluída.
+- Nas metas de tempo, `feito_min` é a soma dos registros da matéria na semana (segunda a domingo) e `concluida` vale quando `feito_min >= alvo_min`.
 - `POST /api/exclusao`: apaga um e-mail da lista de espera do teste.
 
 Qualquer outra rota de `/api/*` responde `404`. `POST`, `PUT` e `PATCH` sem `Content-Type: application/json`, ou com JSON quebrado, respondem `422 dados_invalidos`. Toda resposta de `/api/*` leva `Cache-Control: no-store`, e todo erro tem o formato `{"erro": "...", "mensagem": "..."}`.

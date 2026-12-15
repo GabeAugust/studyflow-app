@@ -168,6 +168,16 @@ def criar_tabelas():
                 seg INTEGER NOT NULL, ter INTEGER NOT NULL, qua INTEGER NOT NULL, qui INTEGER NOT NULL,
                 sex INTEGER NOT NULL, sab INTEGER NOT NULL, dom INTEGER NOT NULL
             )""")
+        # Registros de estudo. dia = AAAA-MM-DD. Não apontam para meta (apagar meta não apaga registro).
+        conn.execute(f"""
+            CREATE TABLE IF NOT EXISTS registros (
+                id {chave},
+                usuario_id BIGINT NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
+                materia_id BIGINT NOT NULL REFERENCES materias (id) ON DELETE CASCADE,
+                minutos INTEGER NOT NULL,
+                dia TEXT NOT NULL,
+                criado_em TEXT NOT NULL
+            )""")
         conn.commit()
     except Exception as e:
         falhou(e)
@@ -412,11 +422,18 @@ def apagar_materia(usuario_id, materia_id):
 
 # --- Metas. Toda consulta filtra por usuario_id e só enxerga a semana atual. ---
 
-# Colunas lidas: id, materia_id, nome e cor da matéria, tipo, alvo_min, descricao, concluida.
-SELECT_META = """
-    SELECT m.id, m.materia_id, ma.nome, ma.cor, m.tipo, m.alvo_min, m.descricao, m.concluida
+def select_meta():
+    """SELECT das metas. Colunas: id, materia_id, nome e cor da matéria, tipo, alvo_min, descricao,
+    concluida e feito (soma dos minutos registrados nessa matéria de segunda a domingo da semana atual).
+    As datas vêm de banco.semana_atual(), nunca do usuário."""
+    inicio, fim = semana_atual()
+    return f"""
+    SELECT m.id, m.materia_id, ma.nome, ma.cor, m.tipo, m.alvo_min, m.descricao, m.concluida,
+           (SELECT COALESCE(SUM(r.minutos), 0) FROM registros r
+             WHERE r.usuario_id = m.usuario_id AND r.materia_id = m.materia_id
+               AND r.dia >= '{inicio}' AND r.dia <= '{fim}') AS feito
     FROM metas m JOIN materias ma ON ma.id = m.materia_id AND ma.usuario_id = m.usuario_id
-"""
+    """
 
 
 def listar_metas(usuario_id):
@@ -425,7 +442,7 @@ def listar_metas(usuario_id):
     conn = abrir(os.environ.get("DATABASE_URL"))
     try:
         return conn.execute(
-            SELECT_META + " WHERE m.usuario_id = ? AND m.semana = ? ORDER BY m.id",
+            select_meta() + " WHERE m.usuario_id = ? AND m.semana = ? ORDER BY m.id",
             (usuario_id, semana_atual()[0]),
         ).fetchall()
     except Exception as e:
@@ -440,7 +457,7 @@ def buscar_meta(usuario_id, meta_id):
     conn = abrir(os.environ.get("DATABASE_URL"))
     try:
         return conn.execute(
-            SELECT_META + " WHERE m.usuario_id = ? AND m.semana = ? AND m.id = ?",
+            select_meta() + " WHERE m.usuario_id = ? AND m.semana = ? AND m.id = ?",
             (usuario_id, semana_atual()[0], meta_id),
         ).fetchone()
     except Exception as e:
@@ -604,6 +621,110 @@ def salvar_tempo_livre(usuario_id, dias):
             (usuario_id, *dias),
         )
         conn.commit()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+# --- Registros de estudo. Toda consulta filtra por usuario_id. ---
+
+SELECT_REGISTRO = """
+    SELECT r.id, r.materia_id, ma.nome, ma.cor, r.minutos, r.dia
+    FROM registros r JOIN materias ma ON ma.id = r.materia_id AND ma.usuario_id = r.usuario_id
+"""
+
+
+def listar_registros(usuario_id):
+    """Registros de hoje e dos 6 dias anteriores, do mais novo para o mais antigo."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        hoje_ = hoje()
+        primeiro = (hoje_ - timedelta(days=6)).isoformat()
+        return conn.execute(
+            SELECT_REGISTRO + " WHERE r.usuario_id = ? AND r.dia >= ? AND r.dia <= ? ORDER BY r.dia DESC, r.id DESC",
+            (usuario_id, primeiro, hoje_.isoformat()),
+        ).fetchall()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def buscar_registro(usuario_id, registro_id):
+    """Um registro dessa pessoa, ou None."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        return conn.execute(
+            SELECT_REGISTRO + " WHERE r.usuario_id = ? AND r.id = ?", (usuario_id, registro_id)
+        ).fetchone()
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def criar_registro(usuario_id, materia_id, minutos, dia, concluir_meta_id):
+    """Grava o registro e, se pedido, marca a meta de tarefa como concluída, tudo numa transação só.
+    Devolve (resultado, id): resultado é "ok", "nao_encontrado" (404) ou "meta_invalida" (422).
+    Se algo der errado, nada é gravado."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        # A matéria precisa ser dessa pessoa.
+        materia = conn.execute(
+            "SELECT id FROM materias WHERE id = ? AND usuario_id = ?", (materia_id, usuario_id)
+        ).fetchone()
+        if materia is None:
+            conn.commit()
+            return "nao_encontrado", None
+        if concluir_meta_id is not None:
+            # A meta precisa ser dessa pessoa e da semana atual (senão 404)...
+            meta = conn.execute(
+                "SELECT materia_id, tipo FROM metas WHERE id = ? AND usuario_id = ? AND semana = ?",
+                (concluir_meta_id, usuario_id, semana_atual()[0]),
+            ).fetchone()
+            if meta is None:
+                conn.commit()
+                return "nao_encontrado", None
+            # ...e ser tarefa da mesma matéria (senão 422).
+            if meta[1] != "tarefa" or meta[0] != materia_id:
+                conn.commit()
+                return "meta_invalida", None
+        cur = conn.execute(
+            "INSERT INTO registros (usuario_id, materia_id, minutos, dia, criado_em) VALUES (?, ?, ?, ?, ?) RETURNING id",
+            (usuario_id, materia_id, minutos, dia, agora()),
+        )
+        novo_id = cur.fetchone()[0]
+        if concluir_meta_id is not None:
+            cur = conn.execute(
+                "UPDATE metas SET concluida = 1 WHERE id = ? AND usuario_id = ? AND semana = ? AND tipo = 'tarefa' RETURNING id",
+                (concluir_meta_id, usuario_id, semana_atual()[0]),
+            )
+            if cur.fetchone() is None:  # a meta sumiu no meio do caminho: desfaz tudo
+                conn.rollback()
+                return "nao_encontrado", None
+        conn.commit()
+        return "ok", novo_id
+    except Exception as e:
+        falhou(e)
+    finally:
+        conn.close()
+
+
+def apagar_registro(usuario_id, registro_id):
+    """True se o registro era dessa pessoa e foi apagado. Não desmarca tarefa."""
+    criar_tabelas()
+    conn = abrir(os.environ.get("DATABASE_URL"))
+    try:
+        cur = conn.execute(
+            "DELETE FROM registros WHERE id = ? AND usuario_id = ? RETURNING id", (registro_id, usuario_id)
+        )
+        achou = cur.fetchone() is not None
+        conn.commit()
+        return achou
     except Exception as e:
         falhou(e)
     finally:

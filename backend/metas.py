@@ -18,12 +18,12 @@ ID_MAXIMO = 2**63 - 1  # maior id que o banco guarda
 
 def como_json(linha):
     """Linha do banco vira o objeto meta da API."""
-    id_, materia_id, materia_nome, materia_cor, tipo, alvo_min, descricao, concluida = linha
+    id_, materia_id, materia_nome, materia_cor, tipo, alvo_min, descricao, concluida, feito = linha
     meta = {"id": id_, "materia_id": materia_id, "materia_nome": materia_nome, "materia_cor": materia_cor,
             "tipo": tipo, "alvo_min": alvo_min, "descricao": descricao}
     if tipo == "tempo":
-        feito = 0  # a soma dos registros entra na tarefa 18
-        meta.update(feito_min=feito, concluida=feito >= alvo_min)
+        # feito = soma dos registros da matéria na semana (nunca é guardado)
+        meta.update(feito_min=int(feito), concluida=feito >= alvo_min)
     else:
         meta.update(feito_min=None, concluida=bool(concluida))
     return meta

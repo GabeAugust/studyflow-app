@@ -10,6 +10,7 @@ import banco
 import conta
 import materias
 import metas
+import registros
 import tempo_livre
 
 MSG_INVALIDO = "Confira o e-mail. O formato certo é voce@exemplo.com."
@@ -35,6 +36,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(conta.router)
 app.include_router(materias.router)
 app.include_router(metas.router)
+app.include_router(registros.router)
 app.include_router(tempo_livre.router)
 
 
