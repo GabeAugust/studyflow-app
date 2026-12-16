@@ -797,7 +797,7 @@ Pronto quando:
 #### 27. Teste final e conta de teste do Gabriel
 
 - **Quem:** QA (sem PR)
-- **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação
+- **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação. Com 31 a 37 publicadas, o CTO manda ao Marketing, numa só mensagem, a lista dos PRs e o link público. O Marketing confere os textos e os itens 14 a 16 do Gabriel no site publicado. Só depois disso seguem a 27 e a 28
 - **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), A conta do Gabriel foi criada, mas saiu na limpeza da pausa. Depois da fase 4 falta: o visual e os textos (critério 8), o plano com a data real, repetir metas e criar de novo a conta do Gabriel com o arquivo.
 
 Pronto quando:
