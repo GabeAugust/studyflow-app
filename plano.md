@@ -396,8 +396,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | pronta | [#26](https://github.com/GabeAugust/studyflow-app/pull/26) |
-| 27 | Teste final e conta de teste do Gabriel | QA | todas | fazendo | — |
-| 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
+| 27 | Teste final e conta de teste do Gabriel | QA | todas | pronta | — |
+| 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | fazendo | — |
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | pronta | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | pronta | [#29](https://github.com/GabeAugust/studyflow-app/pull/29) |
@@ -798,14 +798,15 @@ Pronto quando:
 
 - **Quem:** QA (sem PR)
 - **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação. Com 31 a 37 publicadas, o CTO manda ao Marketing, numa só mensagem, a lista dos PRs e o link público. O Marketing confere os textos e os itens 14 a 16 do Gabriel no site publicado. Só depois disso seguem a 27 e a 28
-- **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), A conta do Gabriel foi criada, mas saiu na limpeza da pausa. Depois da fase 4 falta: o visual e os textos (critério 8), o plano com a data real, repetir metas e criar de novo a conta do Gabriel com o arquivo.
+- **Resultado (16/12, depois da fase 4):** no endereço público, visual e alertas 423/423, duas contas trocando ids 24/24, títulos 11/11, plano com a data real e correção #38 ok. Repetir metas deu 409 no público por não haver metas da semana passada (esperado); na API local com a data da semana anterior, 200 sem duplicar (5/5). Conta do Gabriel recriada; só ela ficou.
+- **Andamento anterior:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), A conta do Gabriel foi criada, mas saiu na limpeza da pausa. Depois da fase 4 falta: o visual e os textos (critério 8), o plano com a data real, repetir metas e criar de novo a conta do Gabriel com o arquivo.
 
 Pronto quando:
 
-- [ ] No endereço público: os critérios de sucesso do briefing (seção 8, incluindo o 8: visual em 360 px e no computador, modos claro e escuro), com duas contas `@exemplo.com` trocando ids em todas as rotas.
+- [x] No endereço público: os critérios de sucesso do briefing (seção 8, incluindo o 8: visual em 360 px e no computador, modos claro e escuro), com duas contas `@exemplo.com` trocando ids em todas as rotas.
 - [x] Exclusão da lista de espera funcionando no endereço público, e os e-mails da lista continuam no banco do teste.
-- [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
-- [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
+- [x] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
+- [x] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
 - [x] As outras contas criadas pela equipe no endereço público foram apagadas.
 
 #### 28. Site do teste manda as visitas para o app
