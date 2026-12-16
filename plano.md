@@ -404,9 +404,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 32 | Visual: tela Matérias | Dev Front | 30 | pronta | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
 | 33 | Visual: tela Progresso | Dev Front | 30 | pronta | [#31](https://github.com/GabeAugust/studyflow-app/pull/31) |
 | 34 | Visual: tela Configurações | Dev Front | 30 | pronta | [#32](https://github.com/GabeAugust/studyflow-app/pull/32) |
-| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | em teste | [#36](https://github.com/GabeAugust/studyflow-app/pull/36) |
+| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | pronta | [#36](https://github.com/GabeAugust/studyflow-app/pull/36) |
 | 36 | Visual: página inicial com prévia do app | Dev Front | 30 | pronta | [#35](https://github.com/GabeAugust/studyflow-app/pull/35) |
-| 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
+| 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | fazendo | — |
 
 Ordem (pedido do Gabriel): a fase 4 (29 a 37) vem antes do teste final (27) e da troca do site antigo (28). O Gabriel aprova só a prévia da tarefa 30. As outras seguem o fluxo normal: QA na prévia e merge do CTO.
 
@@ -931,8 +931,8 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Criar conta, entrar, erros dos campos e o aviso de sessão terminada funcionam como antes.
-- [ ] Itens comuns do QA para tarefas visuais.
+- [x] Criar conta, entrar, erros dos campos e o aviso de sessão terminada funcionam como antes.
+- [x] Itens comuns do QA para tarefas visuais.
 
 #### 36. Visual: página inicial com prévia do app
 
