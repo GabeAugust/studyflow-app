@@ -798,14 +798,14 @@ Pronto quando:
 
 - **Quem:** QA (sem PR)
 - **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação
-- **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), e a conta do Gabriel foi criada. Falta repetir o visual e os textos (critério 8) depois da fase 4.
+- **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), A conta do Gabriel foi criada, mas saiu na limpeza da pausa. Depois da fase 4 falta: o visual e os textos (critério 8), o plano com a data real, repetir metas e criar de novo a conta do Gabriel com o arquivo.
 
 Pronto quando:
 
 - [ ] No endereço público: os critérios de sucesso do briefing (seção 8, incluindo o 8: visual em 360 px e no computador, modos claro e escuro), com duas contas `@exemplo.com` trocando ids em todas as rotas.
 - [x] Exclusão da lista de espera funcionando no endereço público, e os e-mails da lista continuam no banco do teste.
-- [x] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
-- [x] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
+- [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
+- [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
 - [x] As outras contas criadas pela equipe no endereço público foram apagadas.
 
 #### 28. Site do teste manda as visitas para o app
