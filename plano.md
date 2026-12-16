@@ -405,7 +405,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 33 | Visual: tela Progresso | Dev Front | 30 | pronta | [#31](https://github.com/GabeAugust/studyflow-app/pull/31) |
 | 34 | Visual: tela Configurações | Dev Front | 30 | pronta | [#32](https://github.com/GabeAugust/studyflow-app/pull/32) |
 | 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
-| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | fazendo | — |
+| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | em teste | [#35](https://github.com/GabeAugust/studyflow-app/pull/35) |
 | 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
 
 Ordem (pedido do Gabriel): a fase 4 (29 a 37) vem antes do teste final (27) e da troca do site antigo (28). O Gabriel aprova só a prévia da tarefa 30. As outras seguem o fluxo normal: QA na prévia e merge do CTO.
