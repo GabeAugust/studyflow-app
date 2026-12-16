@@ -331,8 +331,7 @@ O visual desta tela segue a seção 7.7.
 | Exemplo na tarefa | Terminar o módulo 3 |
 | Meta de tempo na lista | {tempo} de {matéria} |
 | Meta de tarefa na lista | {tarefa} ({matéria}) |
-| Botão: concluir tarefa | Marcar como concluída |
-| Botão: reabrir tarefa | Desmarcar |
+| Concluir ou reabrir tarefa | Caixa de marcar, igual à do cartão "Tarefas da semana" (seção 7.7). O leitor de tela lê o texto da tarefa. |
 | Etiqueta de tarefa feita | Concluída |
 | Etiqueta de meta de tempo cumprida | Cumprida |
 | Botão de repetir | Repetir metas da semana passada |
