@@ -243,7 +243,9 @@ export default function Hoje() {
             )}
 
             {informandoTempo && (
-              <TempoLivre aoSalvar={() => { setInformandoTempo(false); setAviso(TEMPO_SALVO); carregar(); }} />
+              <div className="mt-4">
+                <TempoLivre aoSalvar={() => { setInformandoTempo(false); setAviso(TEMPO_SALVO); carregar(); }} />
+              </div>
             )}
           </Card>
 

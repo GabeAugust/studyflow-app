@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { Button } from "@/componentes/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/componentes/ui/dialog";
+import { Input } from "@/componentes/ui/input";
 import { apagarConta } from "../api.js";
 import { irParaInicioContaApagada } from "../navegacao.jsx";
 
@@ -6,6 +9,8 @@ import { irParaInicioContaApagada } from "../navegacao.jsx";
 const ERRO_SENHA = "Senha incorreta.";
 const ERRO_MUITAS = "Muitas tentativas. Espere alguns minutos e tente de novo.";
 const ERRO_FALHA = "Não foi possível apagar sua conta. Tente de novo em instantes.";
+
+const VERMELHO = "bg-[#DC2626] hover:bg-[#B91C1C]";
 
 // Botão "Apagar minha conta" que abre a confirmação com senha.
 export default function ApagarConta() {
@@ -18,16 +23,10 @@ export default function ApagarConta() {
   const botaoCancelar = useRef(null);
   const campoSenha = useRef(null);
 
-  // Ao abrir, o foco vai para "Cancelar" (o lado seguro)
-  useEffect(() => {
-    if (aberto && botaoCancelar.current) botaoCancelar.current.focus();
-  }, [aberto]);
-
   function fechar() {
     setAberto(false);
     setSenha("");
     setErro("");
-    setTimeout(() => botaoAbrir.current && botaoAbrir.current.focus(), 0);
   }
 
   async function apagar(evento) {
@@ -54,31 +53,41 @@ export default function ApagarConta() {
     campoSenha.current.focus();
   }
 
-  if (!aberto) {
-    return (
-      <button type="button" className="secundario" ref={botaoAbrir} onClick={() => setAberto(true)}>
-        Apagar minha conta
-      </button>
-    );
-  }
-
   return (
-    <section className="apagar-conta" aria-labelledby="titulo-apagar-conta"
-      onKeyDown={(e) => { if (e.key === "Escape" && !enviando) fechar(); }}>
-      <h2 id="titulo-apagar-conta">Apagar minha conta</h2>
-      <p>Isto apaga sua conta, suas matérias, metas, tempo livre e registros de estudo. Não dá para desfazer.</p>
-      <form className="form" onSubmit={apagar} noValidate>
-        <label htmlFor="apagar-senha">Digite sua senha para confirmar</label>
-        <input
-          id="apagar-senha" type="password" autoComplete="current-password" ref={campoSenha}
-          value={senha} onChange={(e) => setSenha(e.target.value)}
-          aria-invalid={erro ? true : undefined}
-          aria-describedby={erro ? "erro-apagar-conta" : undefined}
-        />
-        {erro && <p id="erro-apagar-conta" className="mensagem erro" role="alert">{erro}</p>}
-        <button type="submit" disabled={enviando}>Apagar minha conta</button>
-        <button type="button" className="secundario" ref={botaoCancelar} onClick={fechar} disabled={enviando}>Cancelar</button>
-      </form>
-    </section>
+    <>
+      <Button className={VERMELHO} ref={botaoAbrir} onClick={() => setAberto(true)}>
+        Apagar minha conta
+      </Button>
+
+      <Dialog open={aberto} onOpenChange={(abrir) => { if (!abrir && !enviando) fechar(); }}>
+        <DialogContent
+          role="alertdialog"
+          aria-describedby="explica-apagar-conta"
+          onInteractOutside={(e) => e.preventDefault()}
+          // Ao abrir, o foco vai para "Cancelar" (o lado seguro); ao fechar, volta ao botão
+          onOpenAutoFocus={(e) => { e.preventDefault(); botaoCancelar.current.focus(); }}
+          onCloseAutoFocus={(e) => { e.preventDefault(); botaoAbrir.current?.focus(); }}
+        >
+          <DialogTitle>Apagar minha conta</DialogTitle>
+          <p id="explica-apagar-conta" className="m-0 mb-4">
+            Isto apaga sua conta, suas matérias, metas, tempo livre e registros de estudo. Não dá para desfazer.
+          </p>
+          <form className="m-0 flex flex-col gap-2" onSubmit={apagar} noValidate>
+            <label className="m-0 font-semibold" htmlFor="apagar-senha">Digite sua senha para confirmar</label>
+            <Input
+              id="apagar-senha" type="password" autoComplete="current-password" ref={campoSenha}
+              value={senha} onChange={(e) => setSenha(e.target.value)}
+              aria-invalid={erro ? true : undefined}
+              aria-describedby={erro ? "erro-apagar-conta" : undefined}
+            />
+            {erro && <p id="erro-apagar-conta" className="mensagem erro m-0" role="alert">{erro}</p>}
+            <div className="mt-2 flex flex-wrap justify-end gap-2">
+              <Button variante="contorno" ref={botaoCancelar} onClick={fechar} disabled={enviando}>Cancelar</Button>
+              <Button type="submit" className={VERMELHO} disabled={enviando}>Apagar minha conta</Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

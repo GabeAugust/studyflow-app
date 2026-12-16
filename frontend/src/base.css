@@ -70,10 +70,9 @@
   button, input, select, textarea { font-family: inherit; }
   /* Telas já refeitas */
   body:has(.app-novo) { background: var(--fundo); }
+  /* No celular, o foco não pode ficar escondido atrás das abas */
+  @media (max-width: 1023px) { html:has(.app-novo) { scroll-padding-bottom: 5rem; } }
   .app-novo, .janela { color-scheme: light dark; }
   .app-novo :focus-visible, .janela :focus-visible, .menu :focus-visible { outline-color: var(--link); }
   .app-novo .mensagem.erro, .janela .mensagem.erro { border-left-color: var(--erro); }
-  /* O formulário de tempo livre ainda usa o CSS antigo: aqui só trocamos as cores */
-  .app-novo .tempo-livre .form { background: var(--cartao-cor); color: var(--texto-cor); border: 1px solid var(--borda); box-shadow: none; }
-  .app-novo .tempo-livre .form input { background: var(--cartao-cor); color: var(--texto-cor); border: 1px solid var(--secundario); }
 }
