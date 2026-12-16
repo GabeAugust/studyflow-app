@@ -406,6 +406,7 @@ O visual desta janela segue a seção 7.13.
 | Botão de apagar registro | Apagar |
 | Confirmação | Apagar este registro? O progresso das metas volta atrás. |
 | Botões da confirmação | Sim, apagar / Cancelar |
+| Apagou | Registro apagado. |
 | Sem metas | Você ainda não tem metas nesta semana. |
 | Sem registros | Nenhum estudo registrado nos últimos 7 dias. |
 | Erro ao carregar | Não foi possível carregar seu progresso. Tente de novo. |
