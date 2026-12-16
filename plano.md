@@ -397,7 +397,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | pronta | [#26](https://github.com/GabeAugust/studyflow-app/pull/26) |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | pronta | — |
-| 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | fazendo | — |
+| 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | em teste | [studyflow#38](https://github.com/GabeAugust/studyflow/pull/38) |
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | pronta | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | pronta | [#29](https://github.com/GabeAugust/studyflow-app/pull/29) |
