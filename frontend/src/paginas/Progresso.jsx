@@ -14,7 +14,7 @@ import { formatarMinutos } from "../tempo.js";
 const FALHA_ABRIR = "Não foi possível carregar seu progresso. Tente de novo.";
 const FALHA_SALVAR = "Não foi possível salvar. Tente de novo.";
 const NAO_ENCONTRADO = "Não encontramos este item.";
-const APAGOU = "Registro apagado."; // provisório: o 6.10 ainda não tem este texto
+const APAGOU = "Registro apagado."; // briefing 6.10
 
 // "2026-12-14" -> "14/12" (mesmo formato do período na tela de metas)
 function diaMes(data) {
