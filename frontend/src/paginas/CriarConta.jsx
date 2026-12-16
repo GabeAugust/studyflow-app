@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import Rodape from "../componentes/Rodape.jsx";
+import TelaAcesso from "../componentes/TelaAcesso.jsx";
+import { Button } from "@/componentes/ui/button";
+import { Input } from "@/componentes/ui/input";
 import { Link, ir } from "../navegacao.jsx";
 import { criarConta, lerConta } from "../api.js";
 
@@ -70,49 +72,45 @@ export default function CriarConta() {
     [extra, invalido(campo) ? "erro-" + campo : ""].filter(Boolean).join(" ") || undefined;
 
   return (
-    <>
-      <main className="container conta">
-        <h1>Criar conta</h1>
-        <form className="form" onSubmit={aoEnviar} noValidate>
-          <label htmlFor="nome">Como podemos te chamar?</label>
-          <input
-            id="nome" type="text" autoComplete="given-name" maxLength={60}
-            ref={campos.nome} value={nome} onChange={(e) => setNome(e.target.value)}
-            aria-invalid={invalido("nome")} aria-describedby={ligado("nome")}
-          />
-          {erroDe("nome")}
+    <TelaAcesso titulo="Criar conta">
+      <form className="flex flex-col" onSubmit={aoEnviar} noValidate>
+        <label htmlFor="nome" className="mb-1.5 font-semibold">Como podemos te chamar?</label>
+        <Input
+          id="nome" type="text" autoComplete="given-name" maxLength={60}
+          ref={campos.nome} value={nome} onChange={(e) => setNome(e.target.value)}
+          aria-invalid={invalido("nome")} aria-describedby={ligado("nome")}
+        />
+        {erroDe("nome")}
 
-          <label htmlFor="email">Seu e-mail</label>
-          <input
-            id="email" type="email" autoComplete="email" placeholder="voce@exemplo.com"
-            ref={campos.email} value={email} onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={invalido("email")} aria-describedby={ligado("email")}
-          />
-          {erroDe("email")}
+        <label htmlFor="email" className="mb-1.5 mt-4 font-semibold">Seu e-mail</label>
+        <Input
+          id="email" type="email" autoComplete="email" placeholder="voce@exemplo.com"
+          ref={campos.email} value={email} onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={invalido("email")} aria-describedby={ligado("email")}
+        />
+        {erroDe("email")}
 
-          <label htmlFor="senha">Crie uma senha</label>
-          <input
-            id="senha" type="password" autoComplete="new-password" maxLength={128}
-            ref={campos.senha} value={senha} onChange={(e) => setSenha(e.target.value)}
-            aria-invalid={invalido("senha")} aria-describedby={ligado("senha", "dica-senha")}
-          />
-          <p id="dica-senha" className="dica">Use pelo menos 10 caracteres.</p>
-          {erroDe("senha")}
+        <label htmlFor="senha" className="mb-1.5 mt-4 font-semibold">Crie uma senha</label>
+        <Input
+          id="senha" type="password" autoComplete="new-password" maxLength={128}
+          ref={campos.senha} value={senha} onChange={(e) => setSenha(e.target.value)}
+          aria-invalid={invalido("senha")} aria-describedby={ligado("senha", "dica-senha")}
+        />
+        <p id="dica-senha" className="mb-0 mt-1.5 text-sm text-secundario">Use pelo menos 10 caracteres.</p>
+        {erroDe("senha")}
 
-          <button type="submit" disabled={enviando}>
-            {enviando ? "Criando conta..." : "Criar conta"}
-          </button>
-          {erroDe("geral")}
-        </form>
+        <Button type="submit" className="mt-5 w-full" disabled={enviando}>
+          {enviando ? "Criando conta..." : "Criar conta"}
+        </Button>
+        {erroDe("geral")}
+      </form>
 
-        <p className="texto-conta">
-          <Link href="/entrar">Já tem conta? Entrar</Link>
-        </p>
-        <p className="texto-conta">
-          Ao criar a conta, você concorda com a nossa página de <Link href="/privacidade">Privacidade</Link>.
-        </p>
-      </main>
-      <Rodape />
-    </>
+      <p className="mb-0 mt-4 text-center text-sm text-secundario">
+        <Link className="text-link" href="/entrar">Já tem conta? Entrar</Link>
+      </p>
+      <p className="mb-0 mt-4 text-center text-sm text-secundario">
+        Ao criar a conta, você concorda com a nossa página de <Link className="text-link" href="/privacidade">Privacidade</Link>.
+      </p>
+    </TelaAcesso>
   );
 }
