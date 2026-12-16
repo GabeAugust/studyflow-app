@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Input({ className, ...resto }) {
   return (
     <input
-      className={cn("m-0 min-h-11 rounded-[10px] border border-solid border-secundario bg-cartao px-3 text-base text-texto", className)}
+      className={cn("m-0 min-h-11 rounded-[10px] border border-solid border-secundario bg-cartao px-3 text-base text-texto aria-invalid:border-erro", className)}
       {...resto}
     />
   );

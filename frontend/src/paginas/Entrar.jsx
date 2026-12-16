@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import Rodape from "../componentes/Rodape.jsx";
+import TelaAcesso from "../componentes/TelaAcesso.jsx";
+import { Button } from "@/componentes/ui/button";
+import { Input } from "@/componentes/ui/input";
 import { Link, ir, lerAvisoSessao, limparAvisoSessao } from "../navegacao.jsx";
 import { entrar, lerConta } from "../api.js";
 
@@ -46,37 +48,33 @@ export default function Entrar() {
   }
 
   return (
-    <>
-      <main className="container conta">
-        <h1>Entrar</h1>
-        {sessaoTerminou && <p className="mensagem" role="status">Sua sessão terminou. Entre de novo.</p>}
-        <form className="form" onSubmit={aoEnviar} noValidate aria-describedby={erro ? "erro-entrar" : undefined}>
-          <label htmlFor="email">Seu e-mail</label>
-          <input
-            id="email" type="email" autoComplete="email"
-            value={email} onChange={(e) => setEmail(e.target.value)}
-          />
+    <TelaAcesso titulo="Entrar">
+      {sessaoTerminou && <p className="mensagem mb-4" role="status">Sua sessão terminou. Entre de novo.</p>}
+      <form className="flex flex-col" onSubmit={aoEnviar} noValidate aria-describedby={erro ? "erro-entrar" : undefined}>
+        <label htmlFor="email" className="mb-1.5 font-semibold">Seu e-mail</label>
+        <Input
+          id="email" type="email" autoComplete="email"
+          value={email} onChange={(e) => setEmail(e.target.value)}
+        />
 
-          <label htmlFor="senha">Sua senha</label>
-          <input
-            id="senha" type="password" autoComplete="current-password" maxLength={128}
-            value={senha} onChange={(e) => setSenha(e.target.value)}
-          />
+        <label htmlFor="senha" className="mb-1.5 mt-4 font-semibold">Sua senha</label>
+        <Input
+          id="senha" type="password" autoComplete="current-password" maxLength={128}
+          value={senha} onChange={(e) => setSenha(e.target.value)}
+        />
 
-          <button type="submit" disabled={enviando}>
-            {enviando ? "Entrando..." : "Entrar"}
-          </button>
-          {erro && <p id="erro-entrar" className="mensagem erro" role="alert">{ERROS[erro]}</p>}
-        </form>
+        <Button type="submit" className="mt-5 w-full" disabled={enviando}>
+          {enviando ? "Entrando..." : "Entrar"}
+        </Button>
+        {erro && <p id="erro-entrar" className="mensagem erro" role="alert">{ERROS[erro]}</p>}
+      </form>
 
-        <p className="texto-conta">
-          <Link href="/criar-conta">Ainda não tem conta? Criar conta</Link>
-        </p>
-        <p className="texto-conta">
-          Esqueceu a senha? Por enquanto, não é possível recuperar. Crie uma conta nova com outro e-mail.
-        </p>
-      </main>
-      <Rodape />
-    </>
+      <p className="mb-0 mt-4 text-center text-sm text-secundario">
+        <Link className="text-link" href="/criar-conta">Ainda não tem conta? Criar conta</Link>
+      </p>
+      <p className="mb-0 mt-4 text-center text-sm text-secundario">
+        Esqueceu a senha? Por enquanto, não é possível recuperar. Crie uma conta nova com outro e-mail.
+      </p>
+    </TelaAcesso>
   );
 }
