@@ -40,8 +40,10 @@ function numero(texto) {
   return Number.isNaN(n) ? 0 : n;
 }
 
-// Etiqueta do estado da meta: "Cumprida"/"Concluída" (6.7) ou "A fazer"
+// Etiqueta do estado da meta: "Cumprida"/"Concluída" (6.7) ou "A fazer".
+// Meta de tempo ainda não cumprida fica sem etiqueta: só "{feito} de {meta}" e a barra (6.7).
 function Estado({ meta }) {
+  if (!meta.concluida && meta.tipo === "tempo") return null;
   if (!meta.concluida) return <span className="shrink-0 rounded-full border border-solid border-borda px-2.5 py-0.5 text-[13px] font-semibold text-secundario">A fazer</span>;
   return (
     <span className="flex shrink-0 items-center gap-1 rounded-full border border-solid border-verde px-2.5 py-0.5 text-[13px] font-semibold text-verde-texto">
