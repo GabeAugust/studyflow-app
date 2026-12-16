@@ -599,7 +599,7 @@ Textos da seção 6.5. A ordem abaixo vale para o celular. No computador, os car
 3. Cartão "Sequência": ícone de fogo em laranja e o texto da sequência.
 4. Cartão "Nesta semana": horas estudadas na semana, com ícone de relógio.
 5. Cartão "Metas desta semana": cada meta com barra ou anel de progresso em verde.
-6. Cartão "Tarefas da semana".
+6. Cartão "Tarefas da semana". Só aparece quando há tarefas na semana. Sem tarefas, o cartão some, sem texto de vazio.
 
 No celular, o Plano de hoje e o botão "Registrar estudo" continuam visíveis sem rolar.
 
