@@ -403,9 +403,9 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 31 | Visual: tela Metas | Dev Front | 30 | pronta | [#29](https://github.com/GabeAugust/studyflow-app/pull/29) |
 | 32 | Visual: tela Matérias | Dev Front | 30 | pronta | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
 | 33 | Visual: tela Progresso | Dev Front | 30 | pronta | [#31](https://github.com/GabeAugust/studyflow-app/pull/31) |
-| 34 | Visual: tela Configurações | Dev Front | 30 | em teste | [#32](https://github.com/GabeAugust/studyflow-app/pull/32) |
+| 34 | Visual: tela Configurações | Dev Front | 30 | pronta | [#32](https://github.com/GabeAugust/studyflow-app/pull/32) |
 | 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
-| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | a fazer | — |
+| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | fazendo | — |
 | 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
 
 Ordem (pedido do Gabriel): a fase 4 (29 a 37) vem antes do teste final (27) e da troca do site antigo (28). O Gabriel aprova só a prévia da tarefa 30. As outras seguem o fluxo normal: QA na prévia e merge do CTO.
@@ -917,9 +917,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Salvar tempo livre mostra o aviso de salvo; apagar a conta funciona como antes.
-- [ ] No celular, "Sair" e "Privacidade" continuam em Configurações e funcionam.
-- [ ] Itens comuns do QA para tarefas visuais.
+- [x] Salvar tempo livre mostra o aviso de salvo; apagar a conta funciona como antes.
+- [x] No celular, "Sair" e "Privacidade" continuam em Configurações e funcionam.
+- [x] Itens comuns do QA para tarefas visuais.
 
 #### 35. Visual: telas Criar conta e Entrar
 
