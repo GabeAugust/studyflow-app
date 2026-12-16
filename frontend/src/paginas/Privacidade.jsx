@@ -39,9 +39,9 @@ export default function Privacidade() {
 
           <h2 className="mb-2 mt-7 text-lg font-bold">Quais dados guardamos</h2>
           <ul className="pl-5">
-            <li>Da sua conta: nome, e-mail e senha. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.</li>
-            <li>Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo.</li>
-            <li>Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas.</li>
+            <li>Da sua conta: nome, e-mail, senha e a data de criação. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.</li>
+            <li>Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo. Matérias, metas e registros guardam também a data em que foram criados.</li>
+            <li>Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas. No servidor, guardamos uma versão embaralhada desse cookie e a data em que ele vence. A sessão dura até 30 dias, ou até você sair.</li>
             <li>Quando alguém erra a senha, guardamos por 15 minutos uma versão embaralhada do e-mail digitado. Isso serve só para bloquear quem tenta adivinhar senhas.</li>
           </ul>
 
@@ -56,7 +56,7 @@ export default function Privacidade() {
           <p>A hospedagem também pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando.</p>
 
           <h2 className="mb-2 mt-7 text-lg font-bold">Como apagar sua conta</h2>
-          <p>Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora.</p>
+          <p>Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora, inclusive as sessões.</p>
           {comSessao && <ApagarConta />}
 
           <h2 className="mb-2 mt-7 text-lg font-bold">Lista de espera</h2>
