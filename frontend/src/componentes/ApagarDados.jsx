@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { apagarDados } from "../api.js";
+import { Button } from "@/componentes/ui/button";
+import { Input } from "@/componentes/ui/input";
 
 // Texto de cada resultado (do briefing)
 const MENSAGENS = {
@@ -59,9 +61,9 @@ export default function ApagarDados() {
   }
 
   return (
-    <form className="form form-exclusao" onSubmit={aoEnviar} noValidate>
-      <label htmlFor="email-exclusao">Seu e-mail</label>
-      <input
+    <form className="mb-2 mt-4 flex flex-col" onSubmit={aoEnviar} noValidate>
+      <label htmlFor="email-exclusao" className="mb-1.5 font-semibold">Seu e-mail</label>
+      <Input
         id="email-exclusao"
         name="email"
         type="email"
@@ -71,21 +73,21 @@ export default function ApagarDados() {
         disabled={confirmando}
         onChange={(e) => setEmail(e.target.value)}
       />
-      <button type="submit" ref={botaoApagar} disabled={confirmando}>
+      <Button type="submit" className="mt-3 w-full" ref={botaoApagar} disabled={confirmando}>
         Apagar meus dados
-      </button>
+      </Button>
       {confirmando && (
         <div
-          className="confirmacao"
+          className="mt-3 flex flex-col gap-2 rounded border-0 border-l-[6px] border-solid border-roxo bg-ativo p-3"
           role="group"
           aria-labelledby="confirmacao-texto"
           onKeyDown={(e) => { if (e.key === "Escape") cancelar(); }}
         >
-          <p id="confirmacao-texto">Quer mesmo apagar seus dados? Não dá para desfazer.</p>
-          <button type="button" onClick={apagar} disabled={enviando}>Sim, apagar</button>
-          <button type="button" className="secundario" ref={botaoCancelar} onClick={cancelar} disabled={enviando}>
+          <p id="confirmacao-texto" className="m-0 font-semibold">Quer mesmo apagar seus dados? Não dá para desfazer.</p>
+          <Button onClick={apagar} disabled={enviando}>Sim, apagar</Button>
+          <Button variante="contorno" ref={botaoCancelar} onClick={cancelar} disabled={enviando}>
             Cancelar
-          </button>
+          </Button>
         </div>
       )}
       <p className={"mensagem " + (resultado === "ok" ? "sucesso" : "erro")} aria-live="polite">
