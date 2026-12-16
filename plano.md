@@ -399,7 +399,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
-| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | fazendo | — |
+| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | em teste | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
 | 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
 | 33 | Visual: tela Progresso | Dev Front | 30 | a fazer | — |
