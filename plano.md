@@ -404,8 +404,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 32 | Visual: tela Matérias | Dev Front | 30 | pronta | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
 | 33 | Visual: tela Progresso | Dev Front | 30 | pronta | [#31](https://github.com/GabeAugust/studyflow-app/pull/31) |
 | 34 | Visual: tela Configurações | Dev Front | 30 | pronta | [#32](https://github.com/GabeAugust/studyflow-app/pull/32) |
-| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
-| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | em teste | [#35](https://github.com/GabeAugust/studyflow-app/pull/35) |
+| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | fazendo | — |
+| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | pronta | [#35](https://github.com/GabeAugust/studyflow-app/pull/35) |
 | 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
 
 Ordem (pedido do Gabriel): a fase 4 (29 a 37) vem antes do teste final (27) e da troca do site antigo (28). O Gabriel aprova só a prévia da tarefa 30. As outras seguem o fluxo normal: QA na prévia e merge do CTO.
@@ -944,9 +944,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Os dados de exemplo da prévia são exatamente os da 7.10, e o leitor de tela lê "Prévia da tela Hoje do StudyFlow".
-- [ ] Com sessão aberta, a página continua levando ao app como antes.
-- [ ] Itens comuns do QA para tarefas visuais.
+- [x] Os dados de exemplo da prévia são exatamente os da 7.10, e o leitor de tela lê "Prévia da tela Hoje do StudyFlow".
+- [x] Com sessão aberta, a página continua levando ao app como antes.
+- [x] Itens comuns do QA para tarefas visuais.
 
 #### 37. Visual: Privacidade, página não encontrada e saída do CSS antigo
 
