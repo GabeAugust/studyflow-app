@@ -51,9 +51,9 @@ export default function AreaApp({ rota, render }) {
   const nova = TELAS_NOVAS.includes(rota);
   return (
     // No computador sobra o espaço da barra lateral; no celular, o das abas
-    <div className={"min-h-dvh pb-16 lg:pb-0 lg:pl-60 " + (nova ? "app-novo text-texto" : "bg-white text-[#0F172A]")}>
+    <div className={"min-h-dvh pb-16 lg:pb-0 lg:pl-60 " + (nova ? "app-novo flex flex-col text-texto" : "bg-white text-[#0F172A]")}>
       <Menu rota={rota} />
-      <main className={nova ? "mx-auto max-w-[1100px] p-4 lg:p-8" : "container conta"}>{render(nome)}</main>
+      <main className={nova ? "mx-auto w-full max-w-[1100px] flex-1 p-4 lg:p-8" : "container conta"}>{render(nome)}</main>
       <Rodape />
     </div>
   );
