@@ -401,8 +401,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | pronta | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | pronta | [#29](https://github.com/GabeAugust/studyflow-app/pull/29) |
-| 32 | Visual: tela Matérias | Dev Front | 30 | em teste | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
-| 33 | Visual: tela Progresso | Dev Front | 30 | a fazer | — |
+| 32 | Visual: tela Matérias | Dev Front | 30 | pronta | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
+| 33 | Visual: tela Progresso | Dev Front | 30 | fazendo | — |
 | 34 | Visual: tela Configurações | Dev Front | 30 | a fazer | — |
 | 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
 | 36 | Visual: página inicial com prévia do app | Dev Front | 30 | a fazer | — |
@@ -889,9 +889,9 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Criar, mudar e apagar matérias funcionam como antes.
-- [ ] Escolha de cor usável pelo teclado e com o nome da cor para leitor de tela.
-- [ ] Itens comuns do QA para tarefas visuais.
+- [x] Criar, mudar e apagar matérias funcionam como antes.
+- [x] Escolha de cor usável pelo teclado e com o nome da cor para leitor de tela.
+- [x] Itens comuns do QA para tarefas visuais.
 
 #### 33. Visual: tela Progresso
 
