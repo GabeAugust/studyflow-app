@@ -195,7 +195,7 @@ export default function Hoje() {
         </ul>
 
         <div className="contents lg:order-2 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-6">
-          <Card className="order-1 border-2 border-roxo/50 shadow-lg" aria-labelledby="hoje-plano">
+          <Card className="order-1 border-2 border-roxo/50 p-4 shadow-lg lg:p-6" aria-labelledby="hoje-plano">
             <CardTitle id="hoje-plano" className="text-xl font-bold">Seu plano de hoje</CardTitle>
             {dados.livre_hoje !== null && (
               <p className="m-0 mt-1 text-secundario">Você tem {formatarMinutos(dados.livre_hoje)} livres hoje.</p>
@@ -222,12 +222,12 @@ export default function Hoje() {
                     const progresso = `${formatarMinutos(feito)} de ${formatarMinutos(total)} hoje`;
                     return (
                       <li key={b.meta_id} className="rounded-xl border border-solid border-borda p-3 lg:p-4">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 lg:gap-3">
                           <CorMateria cor={b.materia_cor} />
                           <strong className="min-w-0 flex-1 font-semibold">
                             {b.materia_nome}: <span className="whitespace-nowrap">{formatarMinutos(b.minutos)}</span>
                           </strong>
-                          <Button variante="contorno" className="px-3 lg:px-4" onClick={() => setRegistrando({ materiaId: b.materia_id, minutos: b.minutos })}>
+                          <Button variante="contorno" className="px-2 text-sm lg:px-4 lg:text-base" onClick={() => setRegistrando({ materiaId: b.materia_id, minutos: b.minutos })}>
                             Registrar<span className="so-leitor"> {texto}</span>
                           </Button>
                         </div>
