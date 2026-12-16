@@ -179,6 +179,8 @@ Quem já entrou e abre a página inicial vai direto para o Plano de hoje.
 
 ### 6.2 Criar conta
 
+O visual segue a seção 7.11.
+
 | Elemento | Texto |
 | --- | --- |
 | Título da página e da aba | Criar conta |
@@ -199,6 +201,8 @@ Quem já entrou e abre a página inicial vai direto para o Plano de hoje.
 
 ### 6.3 Entrar
 
+O visual segue a seção 7.11.
+
 | Elemento | Texto |
 | --- | --- |
 | Título da página e da aba | Entrar |
@@ -215,7 +219,7 @@ Quem já entrou e abre a página inicial vai direto para o Plano de hoje.
 
 ### 6.4 Menu do app
 
-Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar com o polegar.
+Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar com o polegar. Onde cada item fica está na seção 7.6.
 
 | Item | Texto |
 | --- | --- |
@@ -225,6 +229,8 @@ Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar
 | 4 | Progresso |
 | 5 | Configurações |
 | Botão de sair | Sair |
+| Link discreto | Privacidade |
+| Pessoa logada | {inicial} no círculo, {nome} e {e-mail} |
 
 ### 6.5 Hoje (plano do dia)
 
@@ -234,13 +240,21 @@ Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar
 | --- | --- |
 | Título da aba | Hoje no StudyFlow |
 | Saudação | Oi, {nome}! |
-| Título do cartão da sequência | Sequência |
-| Título do cartão da semana | Nesta semana |
-| Horas da semana | {tempo} estudados |
-| Semana sem estudo | Nenhum estudo nesta semana ainda. |
+| Data embaixo da saudação | {Dia da semana}, {dia} de {mês} (exemplo: Quarta, 16 de dezembro) |
+| Indicador 1: título | Sequência |
+| Indicador 1: número | {n} dias (1 dia; 0 dias) |
+| Indicador 2: título | Nesta semana |
+| Indicador 2: número | {tempo} (exemplo: 2 h 15 min; sem estudo: 0 min) |
+| Indicador 3: título | Metas concluídas |
+| Indicador 3: número | {feitas} de {total} (exemplo: 1 de 4; sem metas: Nenhuma meta) |
+| Indicador 4: título | Livre hoje |
+| Indicador 4: número | {tempo} (dia de folga: 0 min; sem tempo livre informado: Não informado) |
+| Barra de cada bloco do plano | {feito} de {tempo} hoje |
+| Caixa de marcar a tarefa | {tarefa} ({matéria}) |
 | Título do cartão das metas | Metas desta semana |
-| Meta no cartão | Mesmos textos da seção 6.10: {feito} de {meta}, A fazer ou Concluída. |
+| Meta no cartão | {feito} de {meta} e {p}% (exemplo: 1 h de 5 h e 20%) |
 | Sem metas no cartão | Você ainda não tem metas nesta semana. |
+| Só há metas de tarefa | Suas metas desta semana são tarefas. Veja ao lado. |
 | Título | Seu plano de hoje |
 | Resumo do tempo | Você tem {tempo} livres hoje. |
 | Bloco do plano | {matéria}: {tempo} |
@@ -264,6 +278,10 @@ Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar
 | Erro ao carregar | Não foi possível carregar seu plano. Tente de novo. | Tentar de novo |
 
 **Formato do tempo:** "45 min", "1 h" ou "1 h 30 min".
+
+**Data:** dia da semana sem "-feira", com a primeira letra maiúscula, e mês em minúsculas, no horário de Brasília. Exemplos: "Segunda, 14 de dezembro", "Sábado, 19 de dezembro".
+
+**Porcentagem:** número inteiro, arredondado para baixo, com no máximo 100%.
 
 **Nome na saudação:** só a primeira palavra do nome, com a primeira letra maiúscula e o resto minúsculo. Exemplos: "gabriel" vira "Oi, Gabriel!"; "ANA PAULA" vira "Oi, Ana!".
 
@@ -371,6 +389,8 @@ Abre como janela ou tela própria, a partir de "Registrar" ou "Registrar estudo"
 
 Quando a pessoa abre pelo botão "Registrar" de um bloco do plano, a matéria e o tempo do bloco já vêm preenchidos.
 
+O visual desta janela segue a seção 7.13.
+
 ### 6.10 Progresso
 
 | Elemento | Texto |
@@ -401,6 +421,9 @@ Quando a pessoa abre pelo botão "Registrar" de um bloco do plano, a matéria e 
 | Dados da conta | Nome: {nome} / E-mail: {e-mail} |
 | Link | Privacidade |
 | Botão perigoso | Apagar minha conta |
+| Fim da tela | StudyFlow é um projeto criado para fins de estudo. |
+
+No celular, o botão "Sair" também fica nesta tela (seção 7.6).
 
 A troca de nome, e-mail e senha não entra nesta versão.
 
@@ -420,6 +443,10 @@ A troca de nome, e-mail e senha não entra nesta versão.
 ### 6.13 Privacidade
 
 **Título da página e da aba (texto exato):** Privacidade no StudyFlow
+
+**Botão acima do título (texto exato):** Voltar
+
+O visual desta página segue a seção 7.12.
 
 Texto da página (texto exato):
 
@@ -578,30 +605,60 @@ Regras de cor:
 **Computador (a partir de 1024 px):**
 
 - Barra lateral fixa à esquerda, com uns 240 px.
-- No topo da barra, o logo: bolinha verde e o nome StudyFlow.
-- Depois, os itens da seção 6.4 com ícone e texto: Hoje, Metas, Matérias, Progresso e Configurações.
-- O item da tela aberta fica destacado em roxo claro.
-- "Sair" fica no pé da barra.
+- **Logo:** no topo da barra, um quadrado roxo (`#4F46E5`) de cantos arredondados com um ícone de raio branco, e ao lado o nome "StudyFlow" em texto forte. O mesmo logo vale para as páginas públicas.
+- **Menu principal:** Hoje, Metas, Matérias e Progresso, cada um com ícone e texto. O item da tela aberta fica destacado em roxo claro.
+- **Pé da barra**, de cima para baixo:
+  1. Link discreto "Privacidade", em texto secundário.
+  2. A pessoa logada: inicial do nome num círculo roxo, o nome e, embaixo, o e-mail em texto secundário. E-mail longo pode ser cortado com reticências, mas o leitor de tela lê o e-mail inteiro.
+  3. "Configurações" e "Sair", com ícone.
+- **Sem rodapé dentro do app.** O texto "StudyFlow é um projeto criado para fins de estudo." vai para o fim da tela de Configurações (seção 6.11). Nas páginas públicas, o rodapé continua.
 
 **Celular:**
 
-- Barra de abas fixa embaixo, com os 5 itens: ícone em cima, texto curto embaixo.
-- Os textos das abas são os mesmos da seção 6.4. Nenhum texto cortado em 360 px.
-- No celular, "Sair" fica na tela de Configurações.
+- Barra de abas fixa embaixo, com 5 itens: Hoje, Metas, Matérias, Progresso e Configurações. Ícone em cima, texto curto embaixo.
+- Nenhum texto cortado em 360 px.
+- No celular, "Sair" e o link "Privacidade" ficam na tela de Configurações.
 - O conteúdo nunca fica escondido atrás da barra de abas.
 
 ### 7.7 Tela "Hoje" como painel
 
-Textos da seção 6.5. A ordem abaixo vale para o celular. No computador, os cartões se organizam em duas colunas: plano e tarefas à esquerda, sequência, semana e metas à direita.
+Textos da seção 6.5. No computador, a tela tem esta ordem:
 
-1. Saudação grande: "Oi, {nome}!". Ao lado, o botão "Registrar estudo".
-2. Cartão "Seu plano de hoje": resumo do tempo e um bloco por matéria, com a cor da matéria, o tempo e o botão "Registrar".
-3. Cartão "Sequência": ícone de fogo em laranja e o texto da sequência.
-4. Cartão "Nesta semana": horas estudadas na semana, com ícone de relógio.
-5. Cartão "Metas desta semana": cada meta com barra ou anel de progresso em verde.
-6. Cartão "Tarefas da semana".
+1. **Topo:** "Oi, {nome}!" grande e, embaixo, a data de hoje em texto secundário. O botão "Registrar estudo" fica à direita, na mesma linha.
+2. **Faixa de 4 indicadores**, lado a lado e do mesmo tamanho. Cada um é um cartão pequeno com ícone, título pequeno e número grande:
 
-No celular, o Plano de hoje e o botão "Registrar estudo" continuam visíveis sem rolar.
+   | Indicador | Ícone | Cor do ícone |
+   | --- | --- | --- |
+   | Sequência | Fogo | Laranja |
+   | Nesta semana | Relógio | Roxo |
+   | Metas concluídas | Círculo com check | Verde |
+   | Livre hoje | Ampulheta ou sol | Roxo |
+
+3. **Duas colunas** embaixo da faixa:
+   - **Esquerda, mais larga:** o cartão "Seu plano de hoje", o principal da tela, com mais destaque que os outros.
+   - **Direita:** o cartão "Tarefas da semana" e o cartão "Metas desta semana".
+   - As duas colunas terminam na mesma altura. Nenhum buraco vazio embaixo de uma delas.
+
+**Cartão "Seu plano de hoje":**
+
+- Resumo do tempo no topo.
+- Um bloco por matéria: bolinha ou faixa com a cor da matéria, o texto "{matéria}: {tempo}", uma barra com o quanto já foi estudado hoje dessa matéria, e o botão "Registrar".
+- Quando o tempo de hoje já foi usado, ou todas as metas estão cumpridas, o cartão mostra a mensagem da seção 6.5 em destaque, com ícone de comemoração em verde. É o momento de parabéns.
+- Sem matérias, sem metas ou sem tempo livre: tela vazia da seção 7.8, dentro do próprio cartão.
+
+**Cartão "Tarefas da semana":**
+
+- Só as metas de tarefa. Cada uma aparece uma vez, com uma caixa de marcar, a bolinha da cor da matéria e o texto "{tarefa} ({matéria})".
+- Marcar a caixa conclui a tarefa. Desmarcar volta para "A fazer". A tarefa concluída fica com check verde e texto riscado em cinza.
+- Sem tarefas na semana, o cartão some.
+
+**Cartão "Metas desta semana":**
+
+- Só as metas de tempo. As tarefas não aparecem aqui.
+- Cada meta: bolinha da cor da matéria, nome da matéria, "{feito} de {meta}" e a porcentagem à direita.
+- Barra verde um pouco mais grossa (cerca de 10 px), com cantos arredondados.
+
+**Celular**, de cima para baixo: topo, cartão "Seu plano de hoje", indicadores em grade de 2 por 2, "Tarefas da semana" e "Metas desta semana". O plano e o botão "Registrar estudo" continuam visíveis sem rolar.
 
 ### 7.8 Telas vazias
 
@@ -625,17 +682,40 @@ Tudo centralizado dentro de um cartão. Nada de página branca com um botão sol
 
 Textos da seção 6.1. Precisa ter cara de site de produto.
 
-1. **Topo:** logo à esquerda. À direita, "Entrar" (botão discreto) e "Criar conta" (botão roxo).
-2. **Destaque:** título forte e grande, subtítulo e os botões "Criar conta" e "Entrar". Ao lado, no computador, ou abaixo, no celular, uma prévia do app.
-3. **Prévia do app:** um desenho da tela "Hoje" dentro de uma moldura de janela, com dados de exemplo. Não é foto de tela de pessoa real. Para leitores de tela, a descrição é "Prévia da tela Hoje do StudyFlow". Dados de exemplo, texto exato: "Oi, Ana!", "Seu plano de hoje", "Você tem 1 h 30 min livres hoje.", "Banco de Dados: 45 min", "Algoritmos: 30 min", "Projeto de React: 15 min" e "5 dias seguidos estudando".
+1. **Menu no topo:** logo (seção 7.6) à esquerda. À direita, "Entrar" (botão discreto) e "Criar conta" (botão roxo).
+2. **Destaque:** título forte e grande, subtítulo e os botões "Criar conta" e "Entrar" à esquerda. À direita do título, no computador, ou abaixo, no celular, a imagem do app.
+3. **Imagem do app:** o painel Hoje (seção 7.7) dentro de uma moldura de janela, com dados de exemplo. Não é foto de tela de pessoa real. Para leitores de tela, a descrição é "Prévia da tela Hoje do StudyFlow". Dados de exemplo, texto exato: "Oi, Ana!", "Seu plano de hoje", "Você tem 1 h 30 min livres hoje.", "Banco de Dados: 45 min", "Algoritmos: 30 min", "Projeto de React: 15 min" e "5 dias seguidos estudando".
 4. **Benefícios:** título da seção e 3 cartões com os benefícios da seção 3, cada um com ícone num círculo roxo claro.
-5. **Como funciona:** os 3 passos, com números em círculos.
+5. **Como funciona:** os 3 passos, com números em círculos. A seção tem a mesma largura dos cartões de benefícios.
 6. **Chamada final:** faixa roxa com a chamada final e o botão "Criar conta".
 7. **Rodapé:** igual à seção 6.1.
 
-As telas de Criar conta e Entrar ficam num cartão branco centralizado, com o logo em cima.
+### 7.11 Entrar e Criar conta
 
-### 7.11 Tom
+- **Computador:** tela dividida em duas metades.
+  - De um lado, o formulário num cartão branco.
+  - Do outro, sobre fundo roxo: o logo, o slogan "Menos caos. Mais código." e a frase "O app que organiza seus estudos de TI e mostra o que estudar hoje.", com a mesma imagem do app da página inicial embaixo.
+- **Celular:** só o logo em cima e o formulário. A metade roxa some.
+- Nada de formulário solto numa página branca.
+
+### 7.12 Privacidade
+
+- Tem o mesmo menu do topo da página inicial.
+- Acima do título, um botão "Voltar", com seta para a esquerda. Ele volta para a tela Hoje, se a pessoa estiver logada, ou para a página inicial, se não estiver.
+- O texto fica num cartão branco, com largura confortável de leitura.
+- O rodapé das páginas públicas continua.
+
+### 7.13 Janela "Registrar estudo"
+
+Textos da seção 6.9.
+
+- **Matéria:** as matérias aparecem como chips em linha, que quebram para a linha de baixo quando não cabem. Cada chip tem a bolinha da cor da matéria e o nome. O chip escolhido fica marcado com borda e fundo roxo claro.
+- **Tempo:** os atalhos 15 min, 30 min, 45 min e 1 h são botões que ficam marcados quando escolhidos. O campo de tempo continua para outros valores. Mudar o campo desmarca o atalho.
+- **Quando:** Hoje, Ontem e Outro dia formam um botão segmentado de 3 partes. "Outro dia" abre o campo de data.
+- **Tamanho:** a janela cabe inteira num notebook (1366 × 768 e 1280 × 720) sem rolar. No celular, ela ocupa a tela e o botão "Salvar registro" fica sempre visível embaixo.
+- Teclado: setas mudam a escolha nos chips e no botão segmentado, e o leitor de tela diz qual está marcado.
+
+### 7.14 Tom
 
 Direto, leve e próximo, como um colega de turma que já se organizou. Frases curtas, tratamento por "você", sem jargão. Comemora o avanço sem exagero e nunca dá bronca por atraso.
 
