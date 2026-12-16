@@ -19,9 +19,22 @@ const ATALHOS = [
 ];
 
 const GRUPO = "m-0 min-w-0 border-0 p-0";
-const ROTULO = "mb-1 p-0 text-[15px] font-semibold";
-const OPCAO = "m-0 flex min-h-11 cursor-pointer items-center gap-3";
-const RADIO = "m-0 size-5 shrink-0 accent-roxo";
+const ROTULO = "mb-1.5 p-0 text-[15px] font-semibold";
+const FOCO = "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-link";
+const MARCADO = "has-[:checked]:border-link has-[:checked]:bg-ativo has-[:checked]:font-semibold";
+const CHIP = `relative m-0 flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-solid border-borda px-4 ${MARCADO} ${FOCO}`;
+const PARTE = `relative m-0 flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-solid border-transparent text-center ${MARCADO} ${FOCO}`;
+
+// Opção de um grupo (radio de verdade: setas e leitor de tela funcionam sozinhos).
+// O círculo some; quem mostra a escolha é a borda e o fundo do rótulo.
+function Opcao({ className, children, ...resto }) {
+  return (
+    <label className={className}>
+      <input type="radio" className="absolute m-0 size-px opacity-0" {...resto} />
+      {children}
+    </label>
+  );
+}
 
 // Data local do navegador no formato AAAA-MM-DD, voltando "diasAtras" dias
 function dataLocal(diasAtras) {
@@ -40,6 +53,7 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
   const [falhouAbrir, setFalhouAbrir] = useState(false);
   const [materia, setMateria] = useState(materiaId ? String(materiaId) : "");
   const [tempo, setTempo] = useState(minutos ? String(minutos) : "");
+  const [atalho, setAtalho] = useState(null); // atalho marcado; digitar no campo desmarca
   const [dia, setDia] = useState("hoje"); // hoje | ontem | outro
   const [outroDia, setOutroDia] = useState("");
   const [tarefa, setTarefa] = useState(""); // "" = Nenhuma
@@ -145,48 +159,56 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
     );
   } else {
     conteudo = (
-      <form className="flex flex-col gap-3" onSubmit={salvar} noValidate>
+      <form className="flex flex-1 flex-col gap-3" onSubmit={salvar} noValidate>
         <fieldset className={GRUPO}>
           <legend className={ROTULO}>Em que você estudou?</legend>
-          {materias.map((m) => (
-            <label key={m.id} className={OPCAO}>
-              <input className={RADIO} type="radio" name="materia" value={m.id} checked={materia === String(m.id)} onChange={() => trocarMateria(String(m.id))} />
-              <CorMateria cor={m.cor} />
-              <span>{m.nome}</span>
-            </label>
-          ))}
+          <div className="flex flex-wrap gap-2">
+            {materias.map((m) => (
+              <Opcao key={m.id} className={CHIP} name="materia" value={m.id} checked={materia === String(m.id)} onChange={() => trocarMateria(String(m.id))}>
+                <CorMateria cor={m.cor} />
+                <span>{m.nome}</span>
+              </Opcao>
+            ))}
+          </div>
         </fieldset>
 
         <div>
           <label className={"block " + ROTULO} htmlFor="registro-tempo">Quanto tempo?</label>
-          <div className="flex items-center gap-2">
-          <Input
-            className="w-28" id="registro-tempo" type="text" inputMode="numeric" autoComplete="off" ref={campoTempo}
-            value={tempo} onChange={(e) => setTempo(e.target.value)}
-            aria-invalid={erroTempo ? true : undefined}
-            aria-describedby={erroTempo ? "erro-registro-tempo" : undefined}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              className="w-20" id="registro-tempo" type="text" inputMode="numeric" autoComplete="off" ref={campoTempo}
+              value={tempo} onChange={(e) => { setTempo(e.target.value); setAtalho(null); }}
+              aria-invalid={erroTempo ? true : undefined}
+              aria-describedby={erroTempo ? "erro-registro-tempo" : undefined}
+            />
             <span aria-hidden="true">min</span>
+            <div className="flex flex-wrap gap-2">
+              {ATALHOS.map((a) => (
+                <Button
+                  key={a.texto} variante="contorno" className="px-3 aria-pressed:border-link aria-pressed:bg-ativo"
+                  aria-pressed={atalho === a.minutos}
+                  onClick={() => { setTempo(String(a.minutos)); setAtalho(a.minutos); }}
+                >
+                  {a.texto}
+                </Button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {ATALHOS.map((a) => (
-            <Button key={a.texto} variante="contorno" onClick={() => setTempo(String(a.minutos))}>{a.texto}</Button>
-          ))}
         </div>
         {erroTempo && <p id="erro-registro-tempo" className="mensagem erro" role="alert">{erro.texto}</p>}
 
         <fieldset className={GRUPO} aria-describedby={erroDia ? "erro-registro-dia" : undefined}>
           <legend className={ROTULO}>Quando?</legend>
-          {[["hoje", "Hoje"], ["ontem", "Ontem"], ["outro", "Outro dia"]].map(([id, nome]) => (
-            <label key={id} className={OPCAO}>
-              <input className={RADIO} type="radio" name="dia" value={id} checked={dia === id} onChange={() => setDia(id)} />
-              <span>{nome}</span>
-            </label>
-          ))}
+          <div className="grid grid-cols-3 gap-1 rounded-xl border border-solid border-borda p-1">
+            {[["hoje", "Hoje"], ["ontem", "Ontem"], ["outro", "Outro dia"]].map(([id, nome]) => (
+              <Opcao key={id} className={PARTE} name="dia" value={id} checked={dia === id} onChange={() => setDia(id)}>
+                <span>{nome}</span>
+              </Opcao>
+            ))}
+          </div>
           {dia === "outro" && (
             <Input
-              type="date" aria-label="Outro dia" ref={campoDia}
+              className="mt-2 w-full" type="date" aria-label="Outro dia" ref={campoDia}
               min={dataLocal(6)} max={dataLocal(0)} value={outroDia} onChange={(e) => setOutroDia(e.target.value)}
               aria-invalid={erroDia ? true : undefined}
               aria-describedby={erroDia ? "erro-registro-dia" : undefined}
@@ -197,22 +219,23 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
 
         <fieldset className={GRUPO}>
           <legend className={ROTULO}>Concluiu alguma tarefa desta matéria?</legend>
-          <label className={OPCAO}>
-            <input className={RADIO} type="radio" name="tarefa" value="" checked={tarefa === ""} onChange={() => setTarefa("")} />
-            <span>Nenhuma</span>
-          </label>
-          {tarefasAbertas.map((t) => (
-            <label key={t.id} className={OPCAO}>
-              <input className={RADIO} type="radio" name="tarefa" value={t.id} checked={tarefa === String(t.id)} onChange={() => setTarefa(String(t.id))} />
-              <span>{t.descricao}</span>
-            </label>
-          ))}
+          <div className="flex flex-wrap gap-2">
+            <Opcao className={CHIP} name="tarefa" value="" checked={tarefa === ""} onChange={() => setTarefa("")}>
+              <span>Nenhuma</span>
+            </Opcao>
+            {tarefasAbertas.map((t) => (
+              <Opcao key={t.id} className={CHIP} name="tarefa" value={t.id} checked={tarefa === String(t.id)} onChange={() => setTarefa(String(t.id))}>
+                <span>{t.descricao}</span>
+              </Opcao>
+            ))}
+          </div>
         </fieldset>
 
         {erro && erro.campo === "geral" && <p className="mensagem erro" role="alert">{erro.texto}</p>}
 
-        <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={enviando}>{enviando ? "Salvando..." : "Salvar registro"}</Button>
+        {/* Sempre à vista: gruda embaixo quando a janela precisa rolar */}
+        <div className="sticky bottom-0 mt-auto flex flex-wrap gap-2 border-0 border-t border-solid border-borda bg-cartao py-3">
+          <Button type="submit" className="flex-1" disabled={enviando}>{enviando ? "Salvando..." : "Salvar registro"}</Button>
           <Button variante="contorno" onClick={aoFechar} disabled={enviando}>Cancelar</Button>
         </div>
       </form>
@@ -223,6 +246,8 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
     <Dialog open onOpenChange={(aberta) => { if (!aberta && !enviando) aoFechar(); }}>
       <DialogContent
         ref={janela}
+        // No celular ocupa a tela; no computador cabe sem rolar
+        className="flex max-w-[560px] flex-col pb-2 lg:pb-3 max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:border-0"
         onInteractOutside={(e) => e.preventDefault()} // clicar fora não fecha
         onCloseAutoFocus={(e) => { e.preventDefault(); quemAbriu.current?.focus(); }}
       >

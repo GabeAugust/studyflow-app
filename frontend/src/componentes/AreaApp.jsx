@@ -11,7 +11,7 @@ const TELAS_NOVAS = ["/hoje"];
 // Sem sessão (401), vai para /entrar com o aviso. Enquanto confere, não mostra conteúdo.
 // render: função que recebe o nome da pessoa e devolve o conteúdo da tela.
 export default function AreaApp({ rota, render }) {
-  const [nome, setNome] = useState(null); // null = ainda não sabemos
+  const [conta, setConta] = useState(null); // { nome, email }; null = ainda não sabemos
   const [falhou, setFalhou] = useState(false); // não deu para conferir a sessão (rede, 503...)
   const [tentativa, setTentativa] = useState(0); // "Tentar de novo" soma 1 e confere outra vez
 
@@ -20,7 +20,7 @@ export default function AreaApp({ rota, render }) {
     lerConta().then((r) => {
       if (!ativo) return;
       if (r.estado === "ok") {
-        setNome(r.nome);
+        setConta({ nome: r.nome, email: r.email });
         setFalhou(false);
       } else if (r.estado === "sem_sessao") {
         irParaEntrarSemSessao();
@@ -46,15 +46,14 @@ export default function AreaApp({ rota, render }) {
     );
   }
 
-  if (nome === null) return null;
+  if (conta === null) return null;
 
   const nova = TELAS_NOVAS.includes(rota);
   return (
     // No computador sobra o espaço da barra lateral; no celular, o das abas
     <div className={"min-h-dvh pb-16 lg:pb-0 lg:pl-60 " + (nova ? "app-novo flex flex-col text-texto" : "bg-white text-[#0F172A]")}>
-      <Menu rota={rota} />
-      <main className={nova ? "mx-auto w-full max-w-[1100px] flex-1 p-4 lg:p-8" : "container conta"}>{render(nome)}</main>
-      <Rodape />
+      <Menu rota={rota} conta={conta} />
+      <main className={nova ? "mx-auto w-full max-w-[1100px] flex-1 p-4 lg:p-8" : "container conta"}>{render(conta.nome)}</main>
     </div>
   );
 }
