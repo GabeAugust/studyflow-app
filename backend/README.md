@@ -35,7 +35,7 @@ Nunca coloque o endereço real do banco no código nem no GitHub.
 - `DELETE /api/sessao`: sai (`204`, também sem sessão).
 - `POST /api/conta/apagar` (`{senha}`): apaga a conta e tudo dela (204 e cookie apagado). Senha errada: 403 `senha_incorreta`. Com 5 erros em 15 min: 429 `muitas_tentativas`. Não mexe em `inscritos`.
 - `GET /api/progresso`: `{metas, sequencia, registros}`. `metas` e `registros` são as mesmas listas de `GET /api/metas` e `GET /api/registros`. `sequencia` são os dias seguidos com registro (dia de folga sem registro não quebra), olhando todo o histórico. A conta fica em `plano.py` (`calcular_sequencia`).
-- `GET /api/hoje`: plano de hoje `{nome, hoje, estado, livre_dia, livre_hoje, blocos, tarefas, sequencia}`. Estados: `sem_materias`, `sem_metas`, `sem_tempo_livre`, `todas_cumpridas`, `folga`, `tempo_usado`, `plano`. A conta fica em `plano.py` (`montar_blocos`) e é refeita a cada pedido.
+- `GET /api/hoje`: plano de hoje `{nome, hoje, estado, livre_dia, livre_hoje, blocos, tarefas, sequencia, semana_min}`. Estados: `sem_materias`, `sem_metas`, `sem_tempo_livre`, `todas_cumpridas`, `folga`, `tempo_usado`, `plano`. A conta fica em `plano.py` (`montar_blocos`) e é refeita a cada pedido.
 - `GET` e `PUT /api/tempo-livre`: minutos livres de segunda a domingo (`{dias: [7 inteiros de 0 a 720]}`; `{dias: null}` se nunca salvou).
 - `GET /api/registros`: estudos de hoje e dos 6 dias anteriores, do mais novo ao mais antigo (`{id, materia_id, materia_nome, materia_cor, minutos, dia}`).
 - `POST /api/registros` (`{materia_id, minutos, dia, concluir_meta_id?}`): registra um estudo (5 a 720 min, de hoje até 6 dias atrás). Com `concluir_meta_id`, marca na mesma gravação uma meta de tarefa da mesma matéria nesta semana. Responde 201.
