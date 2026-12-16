@@ -1,6 +1,6 @@
 # Briefing: StudyFlow
 
-Versão 3: o app de verdade.
+Versão 3: o app de verdade. Fase 4: visual profissional (seção 7).
 
 O StudyFlow deixa de ser só uma lista de espera. Agora o estudante cria uma conta e organiza os estudos no próprio app.
 
@@ -157,7 +157,7 @@ Todos os textos desta seção são texto exato.
 
 ### 6.1 Página inicial
 
-A página atual vira a porta de entrada do app. Mantém o visual, as cores, os cartões e as animações. O formulário de e-mail sai.
+A página atual vira a porta de entrada do app. O formulário de e-mail sai. O visual segue a seção 7.10.
 
 | Elemento | Texto |
 | --- | --- |
@@ -234,6 +234,13 @@ Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar
 | --- | --- |
 | Título da aba | Hoje no StudyFlow |
 | Saudação | Oi, {nome}! |
+| Título do cartão da sequência | Sequência |
+| Título do cartão da semana | Nesta semana |
+| Horas da semana | {tempo} estudados |
+| Semana sem estudo | Nenhum estudo nesta semana ainda. |
+| Título do cartão das metas | Metas desta semana |
+| Meta no cartão | Mesmos textos da seção 6.10: {feito} de {meta}, A fazer ou Concluída. |
+| Sem metas no cartão | Você ainda não tem metas nesta semana. |
 | Título | Seu plano de hoje |
 | Resumo do tempo | Você tem {tempo} livres hoje. |
 | Bloco do plano | {matéria}: {tempo} |
@@ -257,6 +264,10 @@ Aparece em todas as telas depois de entrar. No celular, fica fácil de alcançar
 | Erro ao carregar | Não foi possível carregar seu plano. Tente de novo. | Tentar de novo |
 
 **Formato do tempo:** "45 min", "1 h" ou "1 h 30 min".
+
+**Nome na saudação:** só a primeira palavra do nome, com a primeira letra maiúscula e o resto minúsculo. Exemplos: "gabriel" vira "Oi, Gabriel!"; "ANA PAULA" vira "Oi, Ana!".
+
+O visual desta tela segue a seção 7.7.
 
 ### 6.6 Matérias
 
@@ -464,15 +475,59 @@ A descrição da página inicial no Google usa o mesmo texto.
 
 ## 7. Identidade visual
 
-| Cor | Hexadecimal | Uso |
+Fase 4: visual profissional. O app deve ter cara de produto moderno. Os textos e as funções continuam os mesmos. Só o visual muda.
+
+### 7.1 Referências
+
+| Referência | O que levar dela |
+| --- | --- |
+| Linear | Barra lateral limpa, ícones finos, visual sóbrio e títulos fortes. |
+| Notion | Muito espaço em branco, calma e telas vazias simpáticas. |
+| Duolingo | Sequência com fogo, comemoração de avanço e progresso em anéis e barras. |
+
+Levar só a sensação. Não copiar telas, ilustrações, mascote nem logo de nenhuma delas.
+
+### 7.2 Cores
+
+**Modo claro:**
+
+| Nome | Hexadecimal | Uso |
 | --- | --- | --- |
-| Índigo | `#4F46E5` | Cor principal: botões, links e destaques. Texto branco sobre ela. |
-| Azul-noite | `#0F172A` | Textos e fundos escuros. |
-| Verde | `#10B981` | Progresso, meta cumprida e sucesso. Não usar em texto pequeno sobre fundo branco. |
+| Roxo (principal) | `#4F46E5` | Botões principais, links, item ativo do menu, foco do teclado. Texto branco sobre ela. |
+| Roxo escuro | `#4338CA` | Botão principal ao passar o mouse ou ao clicar. |
+| Roxo claro | `#EEF2FF` | Fundo do item ativo do menu e de destaques suaves. |
+| Verde (concluído) | `#10B981` | Barras e anéis de progresso, ícone de meta cumprida, aviso de salvo. |
+| Verde para texto | `#047857` | Textos de sucesso, como "Concluída". |
+| Laranja (sequência) | `#F97316` | Ícone de fogo e destaque da sequência. |
+| Laranja para texto | `#C2410C` | Número da sequência. |
+| Fundo | `#F8FAFC` | Fundo cinza bem claro de todas as telas. |
+| Cartão | `#FFFFFF` | Fundo dos cartões. |
+| Borda | `#E2E8F0` | Borda fina dos cartões e campos. |
+| Texto | `#0F172A` | Títulos e textos. |
+| Texto secundário | `#64748B` | Dicas, legendas e datas. |
+| Erro | `#DC2626` | Mensagens de erro e botão perigoso. |
 
-Branco é o fundo neutro. Transparências e degradês dessas cores são permitidos.
+**Modo escuro:** segue a escolha do sistema da pessoa. Não há botão para trocar.
 
-**Cores das matérias.** São 6 cores prontas, só para marcar matérias:
+| Nome | Hexadecimal |
+| --- | --- |
+| Fundo | `#0B1120` |
+| Cartão | `#1E293B` |
+| Borda | `#334155` |
+| Texto | `#F1F5F9` |
+| Texto secundário | `#94A3B8` |
+| Botão principal | `#4F46E5`, com texto branco |
+| Links e item ativo | `#A5B4FC` |
+| Fundo do item ativo | `#312E81` |
+| Verde | `#34D399` |
+| Laranja | `#FB923C` |
+| Erro | `#F87171` |
+
+Regras de cor:
+
+- Verde só para concluído e sucesso. Laranja só para a sequência. Roxo para ação.
+- Todo texto precisa de contraste de pelo menos 4,5:1, nos dois modos.
+- As 6 cores das matérias ficam iguais (tabela abaixo) e aparecem numa bolinha ou faixa ao lado do nome. Nunca como cor de texto. O nome da cor aparece para leitores de tela.
 
 | Nome | Hexadecimal |
 | --- | --- |
@@ -483,17 +538,106 @@ Branco é o fundo neutro. Transparências e degradês dessas cores são permitid
 | Azul | `#0EA5E9` |
 | Laranja | `#F97316` |
 
-- A cor aparece numa bolinha ou faixa ao lado do nome. Nunca como cor de texto.
-- O nome da cor aparece para leitores de tela.
+### 7.3 Fonte
 
-**Visual do app:**
+- Inter, com fonte do sistema como reserva.
+- Títulos de página: 28 px no computador, 24 px no celular, peso forte (700).
+- Títulos de cartão: 16 px, peso 600.
+- Texto: 15 a 16 px, peso 400. Rótulos e botões: peso 500 ou 600.
+- Números de destaque (sequência, horas da semana): 32 px, peso 700.
 
-- Mesmo estilo da página inicial: cartões, bastante espaço e ícones simples.
-- Pensado primeiro para o celular. O Plano de hoje e o botão "Registrar estudo" ficam visíveis sem rolar.
-- Barras de progresso em verde.
-- Animações leves. Quem pede menos movimento no aparelho não vê animação.
+### 7.4 Espaçamento e formas
 
-**Tom:** direto, leve e próximo, como um colega de turma que já se organizou. Frases curtas, tratamento por "você", sem jargão. Comemora o avanço sem exagero e nunca dá bronca por atraso.
+- Cartões brancos sobre o fundo cinza, com cantos de 16 px, borda fina e sombra leve.
+- Espaço interno dos cartões: 24 px no computador, 20 px no celular.
+- Espaço entre cartões: 16 a 24 px.
+- Botões e campos: cantos de 10 px e altura mínima de 44 px, fácil de tocar.
+- Conteúdo do app com largura máxima perto de 1100 px, centralizado.
+
+### 7.5 Ícones
+
+Ícones de linha, finos e simples, todos da mesma família (por exemplo, lucide). Tamanho de 20 px no menu.
+
+| Lugar | Ícone sugerido |
+| --- | --- |
+| Hoje | Sol ou calendário com check |
+| Metas | Alvo |
+| Matérias | Livro aberto |
+| Progresso | Gráfico de barras |
+| Configurações | Engrenagem |
+| Sair | Porta com seta |
+| Sequência | Fogo |
+| Tempo | Relógio |
+| Meta cumprida | Círculo com check |
+| Registrar estudo | Sinal de mais |
+
+Ícones que só enfeitam ficam escondidos dos leitores de tela.
+
+### 7.6 Layout do app
+
+**Computador (a partir de 1024 px):**
+
+- Barra lateral fixa à esquerda, com uns 240 px.
+- No topo da barra, o logo: bolinha verde e o nome StudyFlow.
+- Depois, os itens da seção 6.4 com ícone e texto: Hoje, Metas, Matérias, Progresso e Configurações.
+- O item da tela aberta fica destacado em roxo claro.
+- "Sair" fica no pé da barra.
+
+**Celular:**
+
+- Barra de abas fixa embaixo, com os 5 itens: ícone em cima, texto curto embaixo.
+- Os textos das abas são os mesmos da seção 6.4. Nenhum texto cortado em 360 px.
+- No celular, "Sair" fica na tela de Configurações.
+- O conteúdo nunca fica escondido atrás da barra de abas.
+
+### 7.7 Tela "Hoje" como painel
+
+Textos da seção 6.5. A ordem abaixo vale para o celular. No computador, os cartões se organizam em duas colunas: plano e tarefas à esquerda, sequência, semana e metas à direita.
+
+1. Saudação grande: "Oi, {nome}!". Ao lado, o botão "Registrar estudo".
+2. Cartão "Seu plano de hoje": resumo do tempo e um bloco por matéria, com a cor da matéria, o tempo e o botão "Registrar".
+3. Cartão "Sequência": ícone de fogo em laranja e o texto da sequência.
+4. Cartão "Nesta semana": horas estudadas na semana, com ícone de relógio.
+5. Cartão "Metas desta semana": cada meta com barra ou anel de progresso em verde.
+6. Cartão "Tarefas da semana".
+
+No celular, o Plano de hoje e o botão "Registrar estudo" continuam visíveis sem rolar.
+
+### 7.8 Telas vazias
+
+Toda tela ou cartão vazio tem:
+
+- um ícone grande dentro de um círculo roxo claro;
+- a frase da seção 6 para aquela situação;
+- o botão da seção 6, quando houver.
+
+Tudo centralizado dentro de um cartão. Nada de página branca com um botão solto.
+
+### 7.9 Animações
+
+- Botão: encolhe de leve ao clicar.
+- Barra e anel de progresso: enchem do zero até o valor ao abrir a tela.
+- Aviso de salvo: aparece embaixo da tela com ícone de check em verde, fica uns 3 segundos e some. No celular, aparece acima da barra de abas. Usa os textos "Salvou" da seção 6. Leitores de tela também ouvem o aviso.
+- Cartões: sobem de leve ao passar o mouse, só quando são clicáveis.
+- Animações curtas (até meio segundo). Quem pede menos movimento no aparelho não vê animação.
+
+### 7.10 Página inicial
+
+Textos da seção 6.1. Precisa ter cara de site de produto.
+
+1. **Topo:** logo à esquerda. À direita, "Entrar" (botão discreto) e "Criar conta" (botão roxo).
+2. **Destaque:** título forte e grande, subtítulo e os botões "Criar conta" e "Entrar". Ao lado, no computador, ou abaixo, no celular, uma prévia do app.
+3. **Prévia do app:** um desenho da tela "Hoje" dentro de uma moldura de janela, com dados de exemplo. Não é foto de tela de pessoa real. Para leitores de tela, a descrição é "Prévia da tela Hoje do StudyFlow". Dados de exemplo, texto exato: "Oi, Ana!", "Seu plano de hoje", "Você tem 1 h 30 min livres hoje.", "Banco de Dados: 45 min", "Algoritmos: 30 min", "Projeto de React: 15 min" e "5 dias seguidos estudando".
+4. **Benefícios:** título da seção e 3 cartões com os benefícios da seção 3, cada um com ícone num círculo roxo claro.
+5. **Como funciona:** os 3 passos, com números em círculos.
+6. **Chamada final:** faixa roxa com a chamada final e o botão "Criar conta".
+7. **Rodapé:** igual à seção 6.1.
+
+As telas de Criar conta e Entrar ficam num cartão branco centralizado, com o logo em cima.
+
+### 7.11 Tom
+
+Direto, leve e próximo, como um colega de turma que já se organizou. Frases curtas, tratamento por "você", sem jargão. Comemora o avanço sem exagero e nunca dá bronca por atraso.
 
 **Evitar:** números de usuários, depoimentos, parcerias, preços ou planos pagos. Nada disso existe.
 
@@ -506,5 +650,6 @@ Branco é o fundo neutro. Transparências e degradês dessas cores são permitid
 5. Apagar a conta apaga todos os dados dela.
 6. Todos os textos estão iguais a este briefing.
 7. Os e-mails da lista de espera continuam salvos, e a exclusão deles continua funcionando.
+8. O app tem cara de produto moderno: segue a seção 7 em 360 px e no computador, nos modos claro e escuro, com contraste e foco do teclado visíveis.
 
 As decisões técnicas são do CTO.

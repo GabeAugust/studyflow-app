@@ -1,6 +1,6 @@
 # Plano técnico: StudyFlow App, versão 1
 
-Este plano transforma o `briefing.md` (versão 3) em tarefas. Os textos das telas ficam no briefing: copie de lá, sem mudanças. O que vem depois está no `roadmap.md` e não entra agora. O plano do teste (lista de espera) está no histórico do repositório `GabeAugust/studyflow`.
+Este plano transforma o `briefing.md` (versão 3, com a fase 4: visual profissional) em tarefas. Os textos das telas ficam no briefing: copie de lá, sem mudanças. O que vem depois está no `roadmap.md` e não entra agora. O plano do teste (lista de espera) está no histórico do repositório `GabeAugust/studyflow`.
 
 ## 1. Autorização e escopo
 
@@ -26,6 +26,8 @@ Palavras do Gabriel, dono do projeto, enviadas pelo Marketing:
 | Sessão | Cookie `sessao`, valor aleatório. O banco guarda só o SHA-256 dele | Quem lê o banco não consegue entrar como ninguém |
 | Datas | Dia em `America/Sao_Paulo` (`zoneinfo` + pacote `tzdata`). Semana de segunda a domingo | Briefing 5.2 |
 | IDs | Números inteiros. Toda consulta filtra pelo dono | A proteção é o filtro, não o número difícil |
+| Visual (fase 4) | Tailwind CSS 4 (`@tailwindcss/vite`), componentes do shadcn/ui em JavaScript (`components.json` com `"tsx": false`), ícones `lucide-react`. Cores do briefing 7.2 como variáveis CSS, com modo escuro por `prefers-color-scheme` | Pedido do Gabriel. shadcn/ui usa Radix, que já cuida de foco e teclado. Sem botão de tema, nada fica salvo no navegador |
+| Fonte | Inter pelo pacote `@fontsource-variable/inter`, servida pelo próprio app, com a fonte do sistema como reserva | Grátis. Sem pedido a Google Fonts, então a privacidade (6.13) continua certa |
 | Navegador | Só o cookie de sessão. Nada em `localStorage`, `sessionStorage` ou outro cookie | O texto de privacidade (6.13) diz isso |
 
 ## 3. Como trabalhamos
@@ -229,8 +231,10 @@ Objeto: `{id, materia_id, materia_nome, materia_cor, minutos, dia}`.
  "livre_dia": 60, "livre_hoje": 40,
  "blocos": [{"meta_id": 7, "materia_id": 3, "materia_nome": "Banco de Dados", "materia_cor": "verde", "minutos": 40}],
  "tarefas": [{"meta_id": 9, "materia_id": 5, "descricao": "Terminar o módulo 3", "materia_nome": "Algoritmos", "materia_cor": "rosa"}],
- "sequencia": 2}
+ "sequencia": 2, "semana_min": 95}
 ```
+
+- `semana_min`: soma dos minutos dos registros da pessoa de segunda-feira desta semana até hoje. Vem em todos os estados (`0` se não há registro). Usado no cartão "Nesta semana" (fase 4).
 
 - `livre_dia`: tempo livre de hoje. `livre_hoje`: o que sobra depois do estudo já registrado hoje. Ambos `null` se o tempo livre nunca foi salvo.
 - `tarefas`: metas de tarefa abertas da semana. Vêm em todos os estados.
@@ -325,6 +329,8 @@ Sequência (tempo livre de todos os dias maior que 0, exceto onde dito):
 
 ## 8. Regras das telas
 
+- Visual pela seção 7 do briefing (fase 4): cores dos modos claro e escuro, Inter, cartões, ícones, barra lateral a partir de 1024 px e abas embaixo no celular, telas vazias, animações. Contraste de pelo menos 4,5:1 e foco do teclado visível nos dois modos.
+- Cada tela da fase 4 usa os componentes da base (tarefa 30). Classes do `estilo.css` antigo só nas telas ainda não refeitas. Ele sai na tarefa 37.
 - Textos exatamente como no briefing, seção 6. Formato de tempo: `frontend/src/tempo.js` (`45 min`, `1 h`, `1 h 30 min`).
 - Celular primeiro. Em `/hoje`, o plano e o botão "Registrar estudo" aparecem sem rolar numa tela de 360 × 640.
 - Menu (6.4) fácil de alcançar com o polegar no celular. "Sair" chama `DELETE /api/sessao` e vai para `/`.
@@ -390,8 +396,19 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 24 | API: apagar a conta | Dev Back | 6 | pronta | [#20](https://github.com/GabeAugust/studyflow-app/pull/20) |
 | 25 | Tela: apagar a conta | Dev Front | 5, 17, 24 | pronta | [#21](https://github.com/GabeAugust/studyflow-app/pull/21) |
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | pronta | [#26](https://github.com/GabeAugust/studyflow-app/pull/26) |
-| 27 | Teste final e conta de teste do Gabriel | QA | todas | fazendo | — |
+| 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
+| 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | fazendo | — |
+| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | fazendo | — |
+| 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
+| 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
+| 33 | Visual: tela Progresso | Dev Front | 30 | a fazer | — |
+| 34 | Visual: tela Configurações | Dev Front | 30 | a fazer | — |
+| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30 | a fazer | — |
+| 36 | Visual: página inicial com prévia do app | Dev Front | 30 | a fazer | — |
+| 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
+
+Ordem (pedido do Gabriel): a fase 4 (29 a 37) vem antes do teste final (27) e da troca do site antigo (28). O Gabriel aprova só a prévia da tarefa 30. As outras seguem o fluxo normal: QA na prévia e merge do CTO.
 
 ### Detalhes
 
@@ -780,11 +797,11 @@ Pronto quando:
 #### 27. Teste final e conta de teste do Gabriel
 
 - **Quem:** QA (sem PR)
-- **Depende de:** todas as outras e a publicação
+- **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação
 
 Pronto quando:
 
-- [ ] No endereço público: os critérios de sucesso do briefing (seção 8), com duas contas `@exemplo.com` trocando ids em todas as rotas.
+- [ ] No endereço público: os critérios de sucesso do briefing (seção 8, incluindo o 8: visual em 360 px e no computador, modos claro e escuro), com duas contas `@exemplo.com` trocando ids em todas as rotas.
 - [ ] Exclusão da lista de espera funcionando no endereço público, e os e-mails da lista continuam no banco do teste.
 - [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
 - [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
@@ -807,3 +824,138 @@ Pronto quando:
 - [ ] `POST /api/inscritos` não grava mais nada.
 - [ ] `/painel` continua abrindo no site do teste.
 - [ ] O total de inscritos no banco do teste é o mesmo antes e depois.
+
+#### 29. API: minutos da semana no plano de hoje
+
+- **Quem:** Dev Back
+- **O que fazer:** `GET /api/hoje` ganha `semana_min` (seção 6.10): soma dos minutos dos registros da pessoa de segunda-feira desta semana até hoje, em todos os estados. Nada mais muda na resposta.
+- **Arquivos:** `backend/plano.py`, testes em `backend/tests/`
+- **Branch:** `feat/api-minutos-semana`
+- **Depende de:** tarefa 21
+
+Pronto quando:
+
+- [ ] Sem registros, `semana_min` é `0`, em todos os estados (inclusive `sem_materias`).
+- [ ] Com registros de hoje, de segunda desta semana e do domingo passado, só os dois primeiros somam.
+- [ ] Os registros de outra conta não somam.
+- [ ] Os testes que já existiam continuam passando.
+
+#### 30. Visual: base, menu e tela Hoje
+
+- **Quem:** Dev Front
+- **O que fazer:**
+  - Base: Tailwind CSS 4 e shadcn/ui em JavaScript, ícones `lucide-react`, Inter (`@fontsource-variable/inter`). Cores do briefing 7.2 como variáveis, claro e escuro. Componentes que as outras telas vão usar: botão, cartão, campo, janela, tela vazia (7.8) e aviso de salvo (7.9).
+  - Menu (7.6): barra lateral a partir de 1024 px, com logo e "Sair" no pé; abas embaixo no celular. "Sair" no celular vai para Configurações na tarefa 34; até lá, continua acessível no celular.
+  - Tela Hoje (7.7): cartões Seu plano de hoje, Sequência, Nesta semana (`semana_min`), Metas desta semana (`GET /api/metas`) e Tarefas da semana. Textos novos da 6.5 e a regra do nome na saudação. A janela Registrar estudo no visual novo.
+  - As outras telas continuam funcionando com o CSS antigo.
+- **Arquivos:** `frontend/package.json`, `frontend/vite.config.js`, `frontend/components.json`, `frontend/src/` (base, `Menu.jsx`, `AreaApp.jsx`, `Hoje.jsx`, `RegistrarEstudo.jsx`, novos componentes)
+- **Branch:** `feat/visual-base-hoje`
+- **Depende de:** tarefas 22 e 29
+- **Antes do merge:** o CTO manda o link da prévia ao Marketing, que leva ao Gabriel. Merge só com a aprovação dele e do QA.
+
+Pronto quando:
+
+- [ ] Em 360 × 640: abas embaixo sem texto cortado, e o plano de hoje e o botão "Registrar estudo" visíveis sem rolar.
+- [ ] Em 1280 px: barra lateral com o item aberto em roxo claro e o painel em duas colunas (7.7).
+- [ ] Modo escuro do sistema muda as cores para as da 7.2, com contraste de 4,5:1 e foco visível.
+- [ ] Registrar um estudo atualiza na hora plano, sequência, semana e metas, e mostra o aviso de salvo.
+- [ ] Saudação: "ANA PAULA" vira "Oi, Ana!". Textos iguais ao briefing 6.5.
+
+#### 31. Visual: tela Metas
+
+- **Quem:** Dev Front
+- **O que fazer:** Tela Metas no visual da base: cartões, barras verdes que enchem ao abrir, tela vazia (7.8), aviso de salvo. Botão de repetir metas e janelas de confirmação com os componentes da base.
+- **Arquivos:** `frontend/src/paginas/Metas.jsx`
+- **Branch:** `feat/visual-metas`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Criar, mudar, marcar, apagar e repetir metas funcionam como antes.
+- [ ] Sem metas, aparece a tela vazia da 7.8 com o texto e o botão da 6.
+- [ ] Itens comuns do QA para tarefas visuais (abaixo).
+
+#### 32. Visual: tela Matérias
+
+- **Quem:** Dev Front
+- **O que fazer:** Tela Matérias no visual da base, com a cor da matéria em bolinha ou faixa (7.2), tela vazia e aviso de salvo.
+- **Arquivos:** `frontend/src/paginas/Materias.jsx`, `frontend/src/componentes/CorMateria.jsx`
+- **Branch:** `feat/visual-materias`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Criar, mudar e apagar matérias funcionam como antes.
+- [ ] Escolha de cor usável pelo teclado e com o nome da cor para leitor de tela.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+#### 33. Visual: tela Progresso
+
+- **Quem:** Dev Front
+- **O que fazer:** Tela Progresso no visual da base: metas com barra ou anel verde, sequência com fogo laranja, lista de registros em cartão.
+- **Arquivos:** `frontend/src/paginas/Progresso.jsx`
+- **Branch:** `feat/visual-progresso`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Apagar registro funciona como antes, com confirmação.
+- [ ] Barras e anéis enchem ao abrir, menos com `prefers-reduced-motion`.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+#### 34. Visual: tela Configurações
+
+- **Quem:** Dev Front
+- **O que fazer:** Configurações no visual da base: cartões de tempo livre e de apagar a conta, e "Sair" nesta tela no celular (7.6).
+- **Arquivos:** `frontend/src/paginas/Configuracoes.jsx`, `frontend/src/componentes/TempoLivre.jsx`, `frontend/src/componentes/ApagarConta.jsx`, `frontend/src/componentes/Menu.jsx`
+- **Branch:** `feat/visual-configuracoes`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Salvar tempo livre mostra o aviso de salvo; apagar a conta funciona como antes.
+- [ ] No celular, "Sair" aparece em Configurações e funciona.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+#### 35. Visual: telas Criar conta e Entrar
+
+- **Quem:** Dev Front
+- **O que fazer:** As duas telas num cartão branco centralizado, com o logo em cima (7.10, último parágrafo).
+- **Arquivos:** `frontend/src/paginas/CriarConta.jsx`, `frontend/src/paginas/Entrar.jsx`
+- **Branch:** `feat/visual-acesso`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Criar conta, entrar, erros dos campos e o aviso de sessão terminada funcionam como antes.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+#### 36. Visual: página inicial com prévia do app
+
+- **Quem:** Dev Front
+- **O que fazer:** Página inicial pela 7.10: topo, destaque com a prévia da tela Hoje (desenho em código, com os dados de exemplo exatos da 7.10 e a descrição para leitor de tela), benefícios, como funciona, chamada final e rodapé.
+- **Arquivos:** `frontend/src/paginas/Inicio.jsx`, `frontend/src/componentes/Topo.jsx`, `Beneficios.jsx`, `ComoFunciona.jsx`, `Rodape.jsx`, um componente novo da prévia
+- **Branch:** `feat/visual-inicio`
+- **Depende de:** tarefa 30
+
+Pronto quando:
+
+- [ ] Os dados de exemplo da prévia são exatamente os da 7.10, e o leitor de tela lê "Prévia da tela Hoje do StudyFlow".
+- [ ] Com sessão aberta, a página continua levando ao app como antes.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+#### 37. Visual: Privacidade, página não encontrada e saída do CSS antigo
+
+- **Quem:** Dev Front
+- **O que fazer:** Privacidade (com o formulário de exclusão da lista de espera) e a página não encontrada no visual da base. Depois, o `estilo.css` antigo sai, porque nenhuma tela usa mais.
+- **Arquivos:** `frontend/src/paginas/Privacidade.jsx`, `frontend/src/paginas/NaoEncontrada.jsx`, `frontend/src/componentes/ApagarDados.jsx`, `frontend/src/estilo.css`
+- **Branch:** `feat/visual-fim`
+- **Depende de:** tarefas 31 a 36
+
+Pronto quando:
+
+- [ ] A exclusão da lista de espera responde como antes (200 com a mesma mensagem; 422 para e-mail inválido).
+- [ ] Nenhuma tela perde estilo depois que o `estilo.css` sai.
+- [ ] Itens comuns do QA para tarefas visuais.
+
+Testes do QA em toda tarefa visual (31 a 37), além dos itens dela: 360 px e computador (1280 px), modos claro e escuro, contraste de 4,5:1, foco do teclado visível em todo item clicável, `prefers-reduced-motion` sem animação, textos iguais ao briefing e as funções da tela iguais às de antes. Teste na prévia da Vercel do PR.
