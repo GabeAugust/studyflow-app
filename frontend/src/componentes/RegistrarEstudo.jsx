@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import CorMateria from "./CorMateria.jsx";
 import { Link } from "../navegacao.jsx";
 import { criarRegistro, listarMaterias, listarMetas } from "../api.js";
+import { Button } from "@/componentes/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/componentes/ui/dialog";
+import { Input } from "@/componentes/ui/input";
 
 // Textos do briefing 6.9 e 6.14
 const ERRO_TEMPO = "Use de 5 minutos a 12 horas.";
@@ -15,6 +18,11 @@ const ATALHOS = [
   { texto: "1 h", minutos: 60 },
 ];
 
+const GRUPO = "m-0 min-w-0 border-0 p-0";
+const ROTULO = "mb-1 p-0 text-[15px] font-semibold";
+const OPCAO = "m-0 flex min-h-11 cursor-pointer items-center gap-3";
+const RADIO = "m-0 size-5 shrink-0 accent-roxo";
+
 // Data local do navegador no formato AAAA-MM-DD, voltando "diasAtras" dias
 function dataLocal(diasAtras) {
   const d = new Date();
@@ -24,7 +32,8 @@ function dataLocal(diasAtras) {
 }
 
 // Janela para registrar estudo.
-// Props: materiaId e minutos (opcionais, já preenchidos), aoFechar, aoSalvar(registro) (opcional).
+// Props: materiaId e minutos (opcionais, já preenchidos), aoFechar, aoSalvar(registro).
+// Depois de salvar, quem abriu a janela fecha e mostra o aviso de salvo.
 export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar }) {
   const [materias, setMaterias] = useState(null); // null = carregando
   const [metas, setMetas] = useState([]);
@@ -36,20 +45,13 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
   const [tarefa, setTarefa] = useState(""); // "" = Nenhuma
   const [erro, setErro] = useState(null); // { campo: "tempo" | "dia" | "geral", texto }
   const [enviando, setEnviando] = useState(false);
-  const [salvou, setSalvou] = useState(false);
   const jaEnviando = useRef(false); // trava na hora, mesmo antes da tela atualizar
   const janela = useRef(null);
   const campoTempo = useRef(null);
   const campoDia = useRef(null);
 
-  // Abre como janela modal e, ao sair, devolve o foco ao botão que abriu
-  useEffect(() => {
-    const quemAbriu = document.activeElement;
-    janela.current.showModal();
-    return () => {
-      if (quemAbriu && quemAbriu.focus) quemAbriu.focus();
-    };
-  }, []);
+  // Quem abriu a janela: o foco volta para lá quando ela fecha
+  const quemAbriu = useRef(document.activeElement);
 
   // Quando o conteúdo aparece, leva o foco para o primeiro campo
   useEffect(() => {
@@ -74,22 +76,6 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
   useEffect(() => {
     carregar();
   }, []);
-
-  // Esc fecha; Tab fica preso dentro da janela
-  function teclado(e) {
-    if (e.key !== "Tab") return;
-    const itens = [...janela.current.querySelectorAll("button, input, select")].filter((el) => !el.disabled && el.type !== "hidden");
-    if (itens.length === 0) return;
-    const primeiro = itens[0];
-    const ultimo = itens[itens.length - 1];
-    if (e.shiftKey && document.activeElement === primeiro) {
-      e.preventDefault();
-      ultimo.focus();
-    } else if (!e.shiftKey && document.activeElement === ultimo) {
-      e.preventDefault();
-      primeiro.focus();
-    }
-  }
 
   function trocarMateria(id) {
     setMateria(id);
@@ -122,8 +108,7 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
     jaEnviando.current = false;
     setEnviando(false);
     if (r.estado === "ok") {
-      setSalvou(true);
-      if (aoSalvar) aoSalvar(r.registro);
+      aoSalvar(r.registro);
     } else if (r.estado === "erro" && r.codigo === "tempo_fora") {
       setErro({ campo: "tempo", texto: ERRO_TEMPO });
     } else if (r.estado === "erro") {
@@ -139,19 +124,14 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
   const erroDia = erro && erro.campo === "dia";
 
   let conteudo;
-  if (salvou) {
-    conteudo = (
-      <>
-        <p className="mensagem sucesso" role="status">Estudo registrado. Boa!</p>
-        <button type="button" onClick={aoFechar}>Fechar</button>
-      </>
-    );
-  } else if (falhouAbrir && materias === null) {
+  if (falhouAbrir && materias === null) {
     conteudo = (
       <>
         <p className="mensagem erro" role="alert">{FALHA_ABRIR}</p>
-        <button type="button" onClick={() => { setFalhouAbrir(false); carregar(); }}>Tentar de novo</button>
-        <button type="button" className="secundario" onClick={aoFechar}>Cancelar</button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => { setFalhouAbrir(false); carregar(); }}>Tentar de novo</Button>
+          <Button variante="contorno" onClick={aoFechar}>Cancelar</Button>
+        </div>
       </>
     );
   } else if (materias === null) {
@@ -159,51 +139,53 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
   } else if (materias.length === 0) {
     conteudo = (
       <>
-        <p>Você ainda não cadastrou nenhuma matéria. <Link href="/materias">Ir para matérias</Link></p>
-        <button type="button" className="secundario" onClick={aoFechar}>Cancelar</button>
+        <p>Você ainda não cadastrou nenhuma matéria. <Link className="text-link" href="/materias">Ir para matérias</Link></p>
+        <Button variante="contorno" onClick={aoFechar}>Cancelar</Button>
       </>
     );
   } else {
     conteudo = (
-      <form className="form form-registro" onSubmit={salvar} noValidate>
-        <fieldset className="grupo-registro">
-          <legend>Em que você estudou?</legend>
+      <form className="flex flex-col gap-3" onSubmit={salvar} noValidate>
+        <fieldset className={GRUPO}>
+          <legend className={ROTULO}>Em que você estudou?</legend>
           {materias.map((m) => (
-            <label key={m.id} className="opcao-registro">
-              <input type="radio" name="materia" value={m.id} checked={materia === String(m.id)} onChange={() => trocarMateria(String(m.id))} />
+            <label key={m.id} className={OPCAO}>
+              <input className={RADIO} type="radio" name="materia" value={m.id} checked={materia === String(m.id)} onChange={() => trocarMateria(String(m.id))} />
               <CorMateria cor={m.cor} />
               <span>{m.nome}</span>
             </label>
           ))}
         </fieldset>
 
-        <label htmlFor="registro-tempo">Quanto tempo?</label>
-        <div className="tempo-registro">
-          <input
-            id="registro-tempo" type="text" inputMode="numeric" autoComplete="off" ref={campoTempo}
+        <div>
+          <label className={"block " + ROTULO} htmlFor="registro-tempo">Quanto tempo?</label>
+          <div className="flex items-center gap-2">
+          <Input
+            className="w-28" id="registro-tempo" type="text" inputMode="numeric" autoComplete="off" ref={campoTempo}
             value={tempo} onChange={(e) => setTempo(e.target.value)}
             aria-invalid={erroTempo ? true : undefined}
             aria-describedby={erroTempo ? "erro-registro-tempo" : undefined}
           />
-          <span aria-hidden="true">min</span>
+            <span aria-hidden="true">min</span>
+          </div>
         </div>
-        <div className="atalhos-tempo">
+        <div className="flex flex-wrap gap-2">
           {ATALHOS.map((a) => (
-            <button key={a.texto} type="button" className="secundario" onClick={() => setTempo(String(a.minutos))}>{a.texto}</button>
+            <Button key={a.texto} variante="contorno" onClick={() => setTempo(String(a.minutos))}>{a.texto}</Button>
           ))}
         </div>
         {erroTempo && <p id="erro-registro-tempo" className="mensagem erro" role="alert">{erro.texto}</p>}
 
-        <fieldset className="grupo-registro" aria-describedby={erroDia ? "erro-registro-dia" : undefined}>
-          <legend>Quando?</legend>
+        <fieldset className={GRUPO} aria-describedby={erroDia ? "erro-registro-dia" : undefined}>
+          <legend className={ROTULO}>Quando?</legend>
           {[["hoje", "Hoje"], ["ontem", "Ontem"], ["outro", "Outro dia"]].map(([id, nome]) => (
-            <label key={id} className="opcao-registro">
-              <input type="radio" name="dia" value={id} checked={dia === id} onChange={() => setDia(id)} />
+            <label key={id} className={OPCAO}>
+              <input className={RADIO} type="radio" name="dia" value={id} checked={dia === id} onChange={() => setDia(id)} />
               <span>{nome}</span>
             </label>
           ))}
           {dia === "outro" && (
-            <input
+            <Input
               type="date" aria-label="Outro dia" ref={campoDia}
               min={dataLocal(6)} max={dataLocal(0)} value={outroDia} onChange={(e) => setOutroDia(e.target.value)}
               aria-invalid={erroDia ? true : undefined}
@@ -213,15 +195,15 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
         </fieldset>
         {erroDia && <p id="erro-registro-dia" className="mensagem erro" role="alert">{erro.texto}</p>}
 
-        <fieldset className="grupo-registro">
-          <legend>Concluiu alguma tarefa desta matéria?</legend>
-          <label className="opcao-registro">
-            <input type="radio" name="tarefa" value="" checked={tarefa === ""} onChange={() => setTarefa("")} />
+        <fieldset className={GRUPO}>
+          <legend className={ROTULO}>Concluiu alguma tarefa desta matéria?</legend>
+          <label className={OPCAO}>
+            <input className={RADIO} type="radio" name="tarefa" value="" checked={tarefa === ""} onChange={() => setTarefa("")} />
             <span>Nenhuma</span>
           </label>
           {tarefasAbertas.map((t) => (
-            <label key={t.id} className="opcao-registro">
-              <input type="radio" name="tarefa" value={t.id} checked={tarefa === String(t.id)} onChange={() => setTarefa(String(t.id))} />
+            <label key={t.id} className={OPCAO}>
+              <input className={RADIO} type="radio" name="tarefa" value={t.id} checked={tarefa === String(t.id)} onChange={() => setTarefa(String(t.id))} />
               <span>{t.descricao}</span>
             </label>
           ))}
@@ -229,20 +211,24 @@ export default function RegistrarEstudo({ materiaId, minutos, aoFechar, aoSalvar
 
         {erro && erro.campo === "geral" && <p className="mensagem erro" role="alert">{erro.texto}</p>}
 
-        <button type="submit" disabled={enviando}>{enviando ? "Salvando..." : "Salvar registro"}</button>
-        <button type="button" className="secundario" onClick={aoFechar} disabled={enviando}>Cancelar</button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={enviando}>{enviando ? "Salvando..." : "Salvar registro"}</Button>
+          <Button variante="contorno" onClick={aoFechar} disabled={enviando}>Cancelar</Button>
+        </div>
       </form>
     );
   }
 
   return (
-    <dialog
-      ref={janela} className="janela-registro" aria-labelledby="titulo-registro"
-      onCancel={(e) => { e.preventDefault(); if (!enviando) aoFechar(); }}
-      onKeyDown={teclado}
-    >
-      <h2 id="titulo-registro">Registrar estudo</h2>
-      {conteudo}
-    </dialog>
+    <Dialog open onOpenChange={(aberta) => { if (!aberta && !enviando) aoFechar(); }}>
+      <DialogContent
+        ref={janela}
+        onInteractOutside={(e) => e.preventDefault()} // clicar fora não fecha
+        onCloseAutoFocus={(e) => { e.preventDefault(); quemAbriu.current?.focus(); }}
+      >
+        <DialogTitle>Registrar estudo</DialogTitle>
+        {conteudo}
+      </DialogContent>
+    </Dialog>
   );
 }

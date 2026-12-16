@@ -1,0 +1,79 @@
+/* Base visual (briefing 7). A ordem das camadas faz o Tailwind ganhar do CSS antigo.
+   Sem o "preflight" do Tailwind, para não mudar as telas ainda não refeitas. */
+@layer theme, antigo, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./estilo.css" layer(antigo);
+/* ".container" já existe no CSS antigo: o Tailwind não pode criar outra */
+@source not inline("container");
+
+/* Cores 7.2, modo claro */
+:root {
+  --fundo: #F8FAFC;
+  --cartao-cor: #FFFFFF;
+  --borda: #E2E8F0;
+  --texto-cor: #0F172A;
+  --secundario: #64748B;
+  --roxo: #4F46E5;
+  --roxo-escuro: #4338CA;
+  --link: #4F46E5;
+  --ativo: #EEF2FF;
+  --verde: #10B981;
+  --verde-texto: #047857;
+  --laranja: #F97316;
+  --laranja-texto: #C2410C;
+  --erro: #DC2626;
+}
+/* Modo escuro: segue o sistema, sem botão */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0B1120;
+    --cartao-cor: #1E293B;
+    --borda: #334155;
+    --texto-cor: #F1F5F9;
+    --secundario: #94A3B8;
+    --link: #A5B4FC;
+    --ativo: #312E81;
+    --verde: #34D399;
+    --verde-texto: #34D399;
+    --laranja: #FB923C;
+    --laranja-texto: #FB923C;
+    --erro: #F87171;
+  }
+}
+
+/* Nomes usados nas classes do Tailwind: bg-cartao, text-secundario... */
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao-cor);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto-cor);
+  --color-secundario: var(--secundario);
+  --color-roxo: var(--roxo);
+  --color-roxo-escuro: var(--roxo-escuro);
+  --color-link: var(--link);
+  --color-ativo: var(--ativo);
+  --color-verde: var(--verde);
+  --color-verde-texto: var(--verde-texto);
+  --color-laranja: var(--laranja);
+  --color-laranja-texto: var(--laranja-texto);
+  --color-erro: var(--erro);
+  --animate-encher: encher 0.5s ease-out;
+  --animate-subir: subir 0.25s ease-out;
+  @keyframes encher { from { width: 0; } }
+  @keyframes subir { from { opacity: 0; transform: translateY(8px); } }
+}
+
+@layer base {
+  body { font-family: var(--font-sans); }
+  button, input, select, textarea { font-family: inherit; }
+  /* Telas já refeitas */
+  body:has(.app-novo) { background: var(--fundo); }
+  .app-novo, .janela { color-scheme: light dark; }
+  .app-novo :focus-visible, .janela :focus-visible, .menu :focus-visible { outline-color: var(--link); }
+  .app-novo .mensagem.erro, .janela .mensagem.erro { border-left-color: var(--erro); }
+  /* O formulário de tempo livre ainda usa o CSS antigo: aqui só trocamos as cores */
+  .app-novo .tempo-livre .form { background: var(--cartao-cor); color: var(--texto-cor); border: 1px solid var(--borda); box-shadow: none; }
+  .app-novo .tempo-livre .form input { background: var(--cartao-cor); color: var(--texto-cor); border: 1px solid var(--secundario); }
+}

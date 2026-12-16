@@ -4,6 +4,9 @@ import Rodape from "./Rodape.jsx";
 import { irParaEntrarSemSessao } from "../navegacao.jsx";
 import { lerConta } from "../api.js";
 
+// Telas já no visual novo (fase 4). As outras continuam com o CSS antigo, sempre claras.
+const TELAS_NOVAS = ["/hoje"];
+
 // Invólucro de toda tela do app: confere a sessão, mostra o menu e só então a tela.
 // Sem sessão (401), vai para /entrar com o aviso. Enquanto confere, não mostra conteúdo.
 // render: função que recebe o nome da pessoa e devolve o conteúdo da tela.
@@ -45,11 +48,13 @@ export default function AreaApp({ rota, render }) {
 
   if (nome === null) return null;
 
+  const nova = TELAS_NOVAS.includes(rota);
   return (
-    <>
+    // No computador sobra o espaço da barra lateral; no celular, o das abas
+    <div className={"min-h-dvh pb-16 lg:pb-0 lg:pl-60 " + (nova ? "app-novo text-texto" : "bg-white text-[#0F172A]")}>
       <Menu rota={rota} />
-      <main className="container conta">{render(nome)}</main>
+      <main className={nova ? "mx-auto max-w-[1100px] p-4 lg:p-8" : "container conta"}>{render(nome)}</main>
       <Rodape />
-    </>
+    </div>
   );
 }
