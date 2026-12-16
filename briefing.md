@@ -436,6 +436,7 @@ A troca de nome, e-mail e senha não entra nesta versão.
 | Rótulo da senha | Digite sua senha para confirmar |
 | Botão | Apagar minha conta |
 | Botão de cancelar | Cancelar |
+| Erro: senha vazia | Digite sua senha. |
 | Erro: senha errada | Senha incorreta. |
 | Erro: falha | Não foi possível apagar sua conta. Tente de novo em instantes. |
 | Depois de apagar (na página inicial) | Sua conta e seus dados foram apagados. |
