@@ -7,6 +7,7 @@ import { irParaInicioContaApagada } from "../navegacao.jsx";
 
 // Textos do briefing 6.12 e 6.3
 const ERRO_SENHA = "Senha incorreta.";
+const ERRO_VAZIA = "Digite sua senha.";
 const ERRO_MUITAS = "Muitas tentativas. Espere alguns minutos e tente de novo.";
 const ERRO_FALHA = "Não foi possível apagar sua conta. Tente de novo em instantes.";
 
@@ -34,7 +35,7 @@ export default function ApagarConta() {
     if (jaEnviando.current) return; // não envia duas vezes
     if (senha === "") {
       // Senha vazia: nem chama a API
-      setErro(ERRO_SENHA);
+      setErro(ERRO_VAZIA);
       campoSenha.current.focus();
       return;
     }
