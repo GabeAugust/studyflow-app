@@ -399,8 +399,8 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
-| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | em teste | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
-| 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
+| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | pronta | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
+| 31 | Visual: tela Metas | Dev Front | 30 | fazendo | — |
 | 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
 | 33 | Visual: tela Progresso | Dev Front | 30 | a fazer | — |
 | 34 | Visual: tela Configurações | Dev Front | 30 | a fazer | — |
@@ -859,11 +859,11 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Em 360 × 640: abas embaixo sem texto cortado, e o plano de hoje e o botão "Registrar estudo" visíveis sem rolar.
-- [ ] Em 1280 px: barra lateral com logo, item aberto em roxo claro e pé da barra (7.6); faixa de 4 indicadores e duas colunas da mesma altura (7.7). Janela Registrar estudo sem rolar em 1366 × 768 e 1280 × 720.
-- [ ] Modo escuro do sistema muda as cores para as da 7.2, com contraste de 4,5:1 e foco visível.
-- [ ] Registrar um estudo atualiza na hora barras, indicadores e metas, e mostra o aviso de salvo. Marcar e desmarcar tarefa funciona.
-- [ ] Saudação: "ANA PAULA" vira "Oi, Ana!". Textos iguais ao briefing 6.5.
+- [x] Em 360 × 640: abas embaixo sem texto cortado, e o plano de hoje e o botão "Registrar estudo" visíveis sem rolar.
+- [x] Em 1280 px: barra lateral com logo, item aberto em roxo claro e pé da barra (7.6); faixa de 4 indicadores e duas colunas da mesma altura (7.7). Janela Registrar estudo sem rolar em 1366 × 768 e 1280 × 720.
+- [x] Modo escuro do sistema muda as cores para as da 7.2, com contraste de 4,5:1 e foco visível.
+- [x] Registrar um estudo atualiza na hora barras, indicadores e metas, e mostra o aviso de salvo. Marcar e desmarcar tarefa funciona.
+- [x] Saudação: "ANA PAULA" vira "Oi, Ana!". Textos iguais ao briefing 6.5.
 
 #### 31. Visual: tela Metas
 
