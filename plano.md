@@ -398,7 +398,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | pronta | [#26](https://github.com/GabeAugust/studyflow-app/pull/26) |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
-| 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | em teste | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
+| 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | fazendo | — |
 | 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
 | 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
@@ -798,14 +798,14 @@ Pronto quando:
 
 - **Quem:** QA (sem PR)
 - **Depende de:** todas as outras, incluindo a fase 4 (29 a 37), e a publicação
-- **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), e a conta do Gabriel foi criada. Falta repetir o visual e os textos (critério 8) depois da fase 4.
+- **Andamento:** em 16/12 a parte funcional e de segurança passou no endereço público (65/65), A conta do Gabriel foi criada, mas saiu na limpeza da pausa. Depois da fase 4 falta: o visual e os textos (critério 8), o plano com a data real, repetir metas e criar de novo a conta do Gabriel com o arquivo.
 
 Pronto quando:
 
 - [ ] No endereço público: os critérios de sucesso do briefing (seção 8, incluindo o 8: visual em 360 px e no computador, modos claro e escuro), com duas contas `@exemplo.com` trocando ids em todas as rotas.
 - [x] Exclusão da lista de espera funcionando no endereço público, e os e-mails da lista continuam no banco do teste.
-- [x] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
-- [x] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
+- [ ] Conta de teste do Gabriel criada no endereço público (e-mail `@exemplo.com`, senha forte aleatória) com 2 matérias, 2 metas, tempo livre e 1 registro.
+- [ ] E-mail e senha só em `/home/gabrielpereira/OpenBot/Shared/studyflow-conta-teste.txt`, com `chmod 600`.
 - [x] As outras contas criadas pela equipe no endereço público foram apagadas.
 
 #### 28. Site do teste manda as visitas para o app
@@ -836,10 +836,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Sem registros, `semana_min` é `0`, em todos os estados (inclusive `sem_materias`).
-- [ ] Com registros de hoje, de segunda desta semana e do domingo passado, só os dois primeiros somam.
-- [ ] Os registros de outra conta não somam.
-- [ ] Os testes que já existiam continuam passando.
+- [x] Sem registros, `semana_min` é `0`, em todos os estados (inclusive `sem_materias`).
+- [x] Com registros de hoje, de segunda desta semana e do domingo passado, só os dois primeiros somam.
+- [x] Os registros de outra conta não somam.
+- [x] Os testes que já existiam continuam passando.
 
 #### 30. Visual: base, menu e tela Hoje
 
