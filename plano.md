@@ -399,12 +399,12 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
 | 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
-| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | em teste | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
+| 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | fazendo | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
 | 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
 | 33 | Visual: tela Progresso | Dev Front | 30 | a fazer | — |
 | 34 | Visual: tela Configurações | Dev Front | 30 | a fazer | — |
-| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30 | a fazer | — |
+| 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
 | 36 | Visual: página inicial com prévia do app | Dev Front | 30 | a fazer | — |
 | 37 | Visual: Privacidade, página não encontrada e saída do CSS antigo | Dev Front | 31 a 36 | a fazer | — |
 
@@ -847,8 +847,11 @@ Pronto quando:
 - **O que fazer:**
   - Base: Tailwind CSS 4 e shadcn/ui em JavaScript, ícones `lucide-react`, Inter (`@fontsource-variable/inter`). Cores do briefing 7.2 como variáveis, claro e escuro. Componentes que as outras telas vão usar: botão, cartão, campo, janela, tela vazia (7.8) e aviso de salvo (7.9).
   - Menu (7.6): barra lateral a partir de 1024 px, com logo e "Sair" no pé; abas embaixo no celular. "Sair" no celular vai para Configurações na tarefa 34; até lá, continua acessível no celular.
-  - Tela Hoje (7.7): cartões Seu plano de hoje, Sequência, Nesta semana (`semana_min`), Metas desta semana (`GET /api/metas`) e Tarefas da semana. Textos novos da 6.5 e a regra do nome na saudação. A janela Registrar estudo no visual novo.
+  - Tela Hoje (7.7): topo com saudação, data e "Registrar estudo"; faixa de 4 indicadores; plano de hoje com barra por bloco; Tarefas da semana com caixa de marcar; Metas desta semana só com metas de tempo e porcentagem; colunas da mesma altura. Textos da 6.5, com as regras do nome, da data e da porcentagem.
+  - Janela Registrar estudo pela 7.13.
+  - Ajustes do Gabriel na primeira prévia (itens 1 a 13): logo da 7.6, menu com pé da barra (Privacidade, pessoa logada, Configurações, Sair), sem rodapé dentro do app; o texto "StudyFlow é um projeto criado para fins de estudo." e, no celular, "Sair" e "Privacidade" vão para o fim de Configurações (6.11).
   - As outras telas continuam funcionando com o CSS antigo.
+- **Dados da tela Hoje, sem mudar a API:** indicadores e cartões vêm de `GET /api/hoje` (sequência, `semana_min`, `livre_hoje`, `hoje`) e `GET /api/metas` (metas concluídas, metas de tempo, tarefas). A barra de cada bloco usa `GET /api/registros`: feito = soma dos registros com `dia` igual ao `hoje` da API e a mesma `materia_id`; tempo = feito + `minutos` do bloco. Marcar tarefa usa `PATCH /api/metas/{id}/concluida`.
 - **Arquivos:** `frontend/package.json`, `frontend/vite.config.js`, `frontend/components.json`, `frontend/src/` (base, `Menu.jsx`, `AreaApp.jsx`, `Hoje.jsx`, `RegistrarEstudo.jsx`, novos componentes)
 - **Branch:** `feat/visual-base-hoje`
 - **Depende de:** tarefas 22 e 29
@@ -857,9 +860,9 @@ Pronto quando:
 Pronto quando:
 
 - [ ] Em 360 × 640: abas embaixo sem texto cortado, e o plano de hoje e o botão "Registrar estudo" visíveis sem rolar.
-- [ ] Em 1280 px: barra lateral com o item aberto em roxo claro e o painel em duas colunas (7.7).
+- [ ] Em 1280 px: barra lateral com logo, item aberto em roxo claro e pé da barra (7.6); faixa de 4 indicadores e duas colunas da mesma altura (7.7). Janela Registrar estudo sem rolar em 1366 × 768 e 1280 × 720.
 - [ ] Modo escuro do sistema muda as cores para as da 7.2, com contraste de 4,5:1 e foco visível.
-- [ ] Registrar um estudo atualiza na hora plano, sequência, semana e metas, e mostra o aviso de salvo.
+- [ ] Registrar um estudo atualiza na hora barras, indicadores e metas, e mostra o aviso de salvo. Marcar e desmarcar tarefa funciona.
 - [ ] Saudação: "ANA PAULA" vira "Oi, Ana!". Textos iguais ao briefing 6.5.
 
 #### 31. Visual: tela Metas
@@ -907,7 +910,7 @@ Pronto quando:
 #### 34. Visual: tela Configurações
 
 - **Quem:** Dev Front
-- **O que fazer:** Configurações no visual da base: cartões de tempo livre e de apagar a conta, e "Sair" nesta tela no celular (7.6).
+- **O que fazer:** Configurações no visual da base: cartões de tempo livre e de apagar a conta. "Sair", "Privacidade" e o texto do fim (6.11) já entram na tarefa 30.
 - **Arquivos:** `frontend/src/paginas/Configuracoes.jsx`, `frontend/src/componentes/TempoLivre.jsx`, `frontend/src/componentes/ApagarConta.jsx`, `frontend/src/componentes/Menu.jsx`
 - **Branch:** `feat/visual-configuracoes`
 - **Depende de:** tarefa 30
@@ -915,16 +918,16 @@ Pronto quando:
 Pronto quando:
 
 - [ ] Salvar tempo livre mostra o aviso de salvo; apagar a conta funciona como antes.
-- [ ] No celular, "Sair" aparece em Configurações e funciona.
+- [ ] No celular, "Sair" e "Privacidade" continuam em Configurações e funcionam.
 - [ ] Itens comuns do QA para tarefas visuais.
 
 #### 35. Visual: telas Criar conta e Entrar
 
 - **Quem:** Dev Front
-- **O que fazer:** As duas telas num cartão branco centralizado, com o logo em cima (7.10, último parágrafo).
+- **O que fazer:** As duas telas em tela dividida pela 7.11: formulário num cartão de um lado; do outro, fundo roxo com logo, slogan, frase e a imagem do app (a mesma da tarefa 36). No celular, só logo e formulário.
 - **Arquivos:** `frontend/src/paginas/CriarConta.jsx`, `frontend/src/paginas/Entrar.jsx`
 - **Branch:** `feat/visual-acesso`
-- **Depende de:** tarefa 30
+- **Depende de:** tarefas 30 e 36 (imagem do app)
 
 Pronto quando:
 
@@ -934,7 +937,7 @@ Pronto quando:
 #### 36. Visual: página inicial com prévia do app
 
 - **Quem:** Dev Front
-- **O que fazer:** Página inicial pela 7.10: topo, destaque com a prévia da tela Hoje (desenho em código, com os dados de exemplo exatos da 7.10 e a descrição para leitor de tela), benefícios, como funciona, chamada final e rodapé.
+- **O que fazer:** Página inicial pela 7.10: menu no topo com o logo da 7.6, destaque com a imagem do app à direita do título (desenho em código, com os dados de exemplo exatos da 7.10 e a descrição para leitor de tela), benefícios, como funciona, chamada final e rodapé.
 - **Arquivos:** `frontend/src/paginas/Inicio.jsx`, `frontend/src/componentes/Topo.jsx`, `Beneficios.jsx`, `ComoFunciona.jsx`, `Rodape.jsx`, um componente novo da prévia
 - **Branch:** `feat/visual-inicio`
 - **Depende de:** tarefa 30
@@ -948,7 +951,7 @@ Pronto quando:
 #### 37. Visual: Privacidade, página não encontrada e saída do CSS antigo
 
 - **Quem:** Dev Front
-- **O que fazer:** Privacidade (com o formulário de exclusão da lista de espera) e a página não encontrada no visual da base. Depois, o `estilo.css` antigo sai, porque nenhuma tela usa mais.
+- **O que fazer:** Privacidade pela 7.12 (menu do topo, botão "Voltar" para /hoje com sessão ou / sem sessão, texto em cartão, com o formulário de exclusão da lista de espera) e a página não encontrada no visual da base. Depois, o `estilo.css` antigo sai, porque nenhuma tela usa mais.
 - **Arquivos:** `frontend/src/paginas/Privacidade.jsx`, `frontend/src/paginas/NaoEncontrada.jsx`, `frontend/src/componentes/ApagarDados.jsx`, `frontend/src/estilo.css`
 - **Branch:** `feat/visual-fim`
 - **Depende de:** tarefas 31 a 36
