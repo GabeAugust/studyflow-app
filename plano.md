@@ -402,7 +402,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | pronta | [#28](https://github.com/GabeAugust/studyflow-app/pull/28) |
 | 31 | Visual: tela Metas | Dev Front | 30 | pronta | [#29](https://github.com/GabeAugust/studyflow-app/pull/29) |
 | 32 | Visual: tela Matérias | Dev Front | 30 | pronta | [#30](https://github.com/GabeAugust/studyflow-app/pull/30) |
-| 33 | Visual: tela Progresso | Dev Front | 30 | fazendo | — |
+| 33 | Visual: tela Progresso | Dev Front | 30 | em teste | [#31](https://github.com/GabeAugust/studyflow-app/pull/31) |
 | 34 | Visual: tela Configurações | Dev Front | 30 | a fazer | — |
 | 35 | Visual: telas Criar conta e Entrar | Dev Front | 30, 36 | a fazer | — |
 | 36 | Visual: página inicial com prévia do app | Dev Front | 30 | a fazer | — |
