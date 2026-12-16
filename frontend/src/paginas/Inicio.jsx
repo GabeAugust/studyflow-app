@@ -24,16 +24,16 @@ export default function Inicio() {
   }, []);
 
   return (
-    <>
+    <div className="app-novo flex min-h-dvh flex-col text-texto">
       {contaApagada && (
-        <div className="container">
-          <p className="mensagem sucesso" role="status">Sua conta e seus dados foram apagados.</p>
-        </div>
+        <p className="mensagem sucesso mx-4 my-3" role="status">Sua conta e seus dados foram apagados.</p>
       )}
       <Topo />
-      <Beneficios />
-      <ComoFunciona />
-      <Rodape />
-    </>
+      <main className="flex-1">
+        <Beneficios />
+        <ComoFunciona />
+      </main>
+      <Rodape novo />
+    </div>
   );
 }
