@@ -5,7 +5,7 @@ import { irParaEntrarSemSessao } from "../navegacao.jsx";
 import { lerConta } from "../api.js";
 
 // Telas já no visual novo (fase 4). As outras continuam com o CSS antigo, sempre claras.
-const TELAS_NOVAS = ["/hoje"];
+const TELAS_NOVAS = ["/hoje", "/metas"];
 
 // Invólucro de toda tela do app: confere a sessão, mostra o menu e só então a tela.
 // Sem sessão (401), vai para /entrar com o aviso. Enquanto confere, não mostra conteúdo.
