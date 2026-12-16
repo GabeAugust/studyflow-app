@@ -1,4 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { CircleAlert } from "lucide-react";
+import AvisoSalvo from "./AvisoSalvo.jsx";
+import TelaVazia from "./TelaVazia.jsx";
+import { Button } from "@/componentes/ui/button";
+import { CardTitle } from "@/componentes/ui/card";
+import { Input } from "@/componentes/ui/input";
 import { lerTempoLivre, salvarTempoLivre } from "../api.js";
 import { formatarMinutos } from "../tempo.js";
 
@@ -17,12 +23,13 @@ function lerMinutos(texto) {
   return n <= 720 ? n : null;
 }
 
+// Vai dentro de um cartão (Configurações e Plano de hoje).
 // Funciona sozinho: carrega e salva o tempo livre. aoSalvar(dias) é opcional.
 export default function TempoLivre({ aoSalvar }) {
   const [valores, setValores] = useState(null); // 7 textos; null = carregando
   const [falhouAbrir, setFalhouAbrir] = useState(false);
   const [erro, setErro] = useState(null); // { texto, campos: [índices inválidos] }
-  const [aviso, setAviso] = useState(""); // texto lido em voz alta (aria-live)
+  const [aviso, setAviso] = useState(""); // aviso de salvo (7.9), some sozinho
   const [enviando, setEnviando] = useState(false);
   const jaEnviando = useRef(false); // trava na hora, mesmo antes da tela atualizar
   const campos = useRef([]);
@@ -76,49 +83,56 @@ export default function TempoLivre({ aoSalvar }) {
     }
   }
 
+  const titulo = <CardTitle id="titulo-tempo-livre">Seu tempo livre</CardTitle>;
+
   if (falhouAbrir && valores === null) {
     return (
       <>
-        <p className="mensagem erro" role="alert">{FALHA_ABRIR}</p>
-        <button type="button" onClick={() => { setFalhouAbrir(false); carregar(); }}>Tentar de novo</button>
+        {titulo}
+        <div className="mt-3">
+          <TelaVazia icone={CircleAlert} texto={FALHA_ABRIR} role="alert">
+            <Button onClick={() => { setFalhouAbrir(false); carregar(); }}>Tentar de novo</Button>
+          </TelaVazia>
+        </div>
       </>
     );
   }
-  if (valores === null) return null; // ainda carregando
+  if (valores === null) return titulo; // ainda carregando
 
   // Total muda enquanto a pessoa digita; valores inválidos não entram na soma
   const total = valores.reduce((soma, v) => soma + (lerMinutos(v) || 0), 0);
 
   return (
-    <section className="tempo-livre" aria-labelledby="titulo-tempo-livre">
-      <h2 id="titulo-tempo-livre">Seu tempo livre</h2>
-      <p>Quantos minutos você tem para estudar em cada dia? Use 0 para dia de folga.</p>
+    <div>
+      {titulo}
+      <p className="mb-4 mt-2 text-secundario">Quantos minutos você tem para estudar em cada dia? Use 0 para dia de folga.</p>
 
-      <form className="form" onSubmit={salvar} noValidate>
+      <form className="m-0" onSubmit={salvar} noValidate>
         {DIAS.map((dia, i) => {
           const invalido = erro && erro.campos.includes(i);
           return (
-            <div className="dia-tempo" key={dia}>
-              <label htmlFor={`tempo-dia-${i}`}>{dia}</label>
-              <input
+            <div className="mb-2 flex items-center gap-3" key={dia}>
+              <label className="m-0 flex-1 font-medium" htmlFor={`tempo-dia-${i}`}>{dia}</label>
+              <Input
                 id={`tempo-dia-${i}`} type="text" inputMode="numeric" autoComplete="off"
+                className={"w-24 text-right" + (invalido ? " border-2 border-[var(--erro)]" : "")}
                 ref={(el) => (campos.current[i] = el)}
                 value={valores[i]} onChange={(e) => mudar(i, e.target.value)}
                 aria-invalid={invalido ? true : undefined}
                 aria-describedby={invalido ? "erro-tempo-livre" : undefined}
               />
-              <span aria-hidden="true">min</span>
+              <span className="text-secundario" aria-hidden="true">min</span>
             </div>
           );
         })}
 
-        <p className="total-tempo">Total na semana: {formatarMinutos(total)}</p>
+        <p className="my-4 font-bold">Total na semana: {formatarMinutos(total)}</p>
 
-        {erro && <p id="erro-tempo-livre" className="mensagem erro" role="alert">{erro.texto}</p>}
+        {erro && <p id="erro-tempo-livre" className="mensagem erro mb-4 mt-0" role="alert">{erro.texto}</p>}
 
-        <button type="submit" disabled={enviando}>Salvar tempo livre</button>
+        <Button type="submit" className="w-full" disabled={enviando}>Salvar tempo livre</Button>
       </form>
-      <p className="mensagem sucesso" aria-live="polite">{aviso}</p>
-    </section>
+      <AvisoSalvo texto={aviso} aoSumir={() => setAviso("")} />
+    </div>
   );
 }
