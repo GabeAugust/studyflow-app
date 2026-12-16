@@ -12,18 +12,19 @@ import { lerConta } from "../api.js";
 // Página de privacidade (texto do briefing 6.13) com o formulário de exclusão da lista de espera
 export default function Privacidade() {
   // O botão "Apagar minha conta" só aparece para quem está logado (a página continua pública)
-  const [comSessao, setComSessao] = useState(false);
+  // null = ainda conferindo a sessão (o topo não mostra os botões para eles não piscarem)
+  const [comSessao, setComSessao] = useState(null);
   useEffect(() => {
     let ativo = true;
     lerConta().then((r) => {
-      if (ativo && r.estado === "ok") setComSessao(true);
+      if (ativo) setComSessao(r.estado === "ok");
     });
     return () => { ativo = false; };
   }, []);
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <MenuPublico />
+      <MenuPublico semBotoes={comSessao !== false} />
       <main className="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 lg:py-10">
         {/* Volta para Hoje com sessão; sem sessão, para a página inicial */}
         <Button asChild variante="discreto" className="-ml-3 mb-3 px-3">
