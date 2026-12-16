@@ -1,4 +1,4 @@
-import Logo from "./Logo.jsx";
+import MenuPublico from "./MenuPublico.jsx";
 import PreviaApp from "./PreviaApp.jsx";
 import { Link } from "../navegacao.jsx";
 import { Button } from "@/componentes/ui/button";
@@ -7,15 +7,7 @@ import { Button } from "@/componentes/ui/button";
 export default function Topo() {
   return (
     <>
-      <header className="border-0 border-b border-solid border-borda bg-cartao">
-        <nav className="mx-auto flex max-w-[1100px] items-center justify-between gap-2 px-3 py-2 sm:px-4 lg:px-8">
-          <Logo />
-          <div className="flex gap-1 sm:gap-2">
-            <Button asChild variante="discreto" className="whitespace-nowrap px-2 sm:px-4"><Link href="/entrar">Entrar</Link></Button>
-            <Button asChild className="whitespace-nowrap px-3 sm:px-4"><Link href="/criar-conta">Criar conta</Link></Button>
-          </div>
-        </nav>
-      </header>
+      <MenuPublico />
 
       {/* No computador a prévia fica à direita; no celular, embaixo */}
       <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] items-center gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-12 lg:px-8 lg:py-16">

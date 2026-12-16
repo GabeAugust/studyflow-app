@@ -24,7 +24,7 @@ export default function Inicio() {
   }, []);
 
   return (
-    <div className="app-novo flex min-h-dvh flex-col text-texto">
+    <div className="flex min-h-dvh flex-col text-texto">
       {contaApagada && (
         <p className="mensagem sucesso mx-4 my-3" role="status">Sua conta e seus dados foram apagados.</p>
       )}
@@ -33,7 +33,7 @@ export default function Inicio() {
         <Beneficios />
         <ComoFunciona />
       </main>
-      <Rodape novo />
+      <Rodape />
     </div>
   );
 }

@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import MenuPublico from "../componentes/MenuPublico.jsx";
 import Rodape from "../componentes/Rodape.jsx";
 import ApagarDados from "../componentes/ApagarDados.jsx";
 import ApagarConta from "../componentes/ApagarConta.jsx";
 import { Link } from "../navegacao.jsx";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/componentes/ui/button";
+import { Card } from "@/componentes/ui/card";
 import { lerConta } from "../api.js";
 
 // Página de privacidade (texto do briefing 6.13) com o formulário de exclusão da lista de espera
@@ -18,40 +22,48 @@ export default function Privacidade() {
   }, []);
 
   return (
-    <>
-      <main className="container privacidade">
-        <h1>Privacidade no StudyFlow</h1>
-        <p>O StudyFlow é um projeto criado para fins de estudo. Ele funciona de verdade, mas ainda está em fase de testes.</p>
+    <div className="flex min-h-dvh flex-col">
+      <MenuPublico />
+      <main className="mx-auto w-full max-w-[720px] flex-1 px-4 py-6 lg:py-10">
+        {/* Volta para Hoje com sessão; sem sessão, para a página inicial */}
+        <Button asChild variante="discreto" className="-ml-3 mb-3 px-3">
+          <Link href={comSessao ? "/hoje" : "/"}>
+            <ArrowLeft aria-hidden="true" />
+            Voltar
+          </Link>
+        </Button>
+        <h1 className="m-0 mb-4 text-2xl font-bold lg:text-[28px]">Privacidade no StudyFlow</h1>
+        <Card>
+          <p className="mt-0">O StudyFlow é um projeto criado para fins de estudo. Ele funciona de verdade, mas ainda está em fase de testes.</p>
 
-        <h2>Quais dados guardamos</h2>
-        <ul>
-          <li>Da sua conta: nome, e-mail e senha. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.</li>
-          <li>Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo.</li>
-          <li>Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas.</li>
-          <li>Quando alguém erra a senha, guardamos por 15 minutos uma versão embaralhada do e-mail digitado. Isso serve só para bloquear quem tenta adivinhar senhas.</li>
-        </ul>
+          <h2 className="mb-2 mt-7 text-lg font-bold">Quais dados guardamos</h2>
+          <ul className="pl-5">
+            <li>Da sua conta: nome, e-mail e senha. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.</li>
+            <li>Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo.</li>
+            <li>Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas.</li>
+            <li>Quando alguém erra a senha, guardamos por 15 minutos uma versão embaralhada do e-mail digitado. Isso serve só para bloquear quem tenta adivinhar senhas.</li>
+          </ul>
 
-        <h2>Para que usamos</h2>
-        <ul>
-          <li>Para montar seu plano de estudos e mostrar seu progresso.</li>
-          <li>Não vendemos seus dados e não enviamos propaganda.</li>
-        </ul>
+          <h2 className="mb-2 mt-7 text-lg font-bold">Para que usamos</h2>
+          <ul className="pl-5">
+            <li>Para montar seu plano de estudos e mostrar seu progresso.</li>
+            <li>Não vendemos seus dados e não enviamos propaganda.</li>
+          </ul>
 
-        <h2>Onde ficam</h2>
-        <p>Os dados ficam em serviços de hospedagem e de banco de dados contratados para manter o site no ar. Só você vê os dados da sua conta.</p>
-        <p>A hospedagem também pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando.</p>
+          <h2 className="mb-2 mt-7 text-lg font-bold">Onde ficam</h2>
+          <p>Os dados ficam em serviços de hospedagem e de banco de dados contratados para manter o site no ar. Só você vê os dados da sua conta.</p>
+          <p>A hospedagem também pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando.</p>
 
-        <h2>Como apagar sua conta</h2>
-        <p>Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora.</p>
-        {comSessao && <ApagarConta />}
+          <h2 className="mb-2 mt-7 text-lg font-bold">Como apagar sua conta</h2>
+          <p>Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora.</p>
+          {comSessao && <ApagarConta />}
 
-        <h2>Lista de espera</h2>
-        <p>Se você entrou na lista de espera antes do app existir, guardamos seu e-mail, a data, a origem, a resposta opcional e seu convite. Para apagar esses dados, digite o e-mail abaixo.</p>
-        <ApagarDados />
-
-        <p><Link href="/">Voltar ao início</Link></p>
+          <h2 className="mb-2 mt-7 text-lg font-bold">Lista de espera</h2>
+          <p>Se você entrou na lista de espera antes do app existir, guardamos seu e-mail, a data, a origem, a resposta opcional e seu convite. Para apagar esses dados, digite o e-mail abaixo.</p>
+          <ApagarDados />
+        </Card>
       </main>
       <Rodape semPrivacidade />
-    </>
+    </div>
   );
 }

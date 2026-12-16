@@ -8,7 +8,7 @@ import { Card } from "@/componentes/ui/card";
 // computador em duas metades (roxa e formulário); celular só com logo e formulário.
 export default function TelaAcesso({ titulo, children }) {
   return (
-    <div className="app-novo flex min-h-dvh flex-col text-texto">
+    <div className="flex min-h-dvh flex-col text-texto">
       <div className="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-2">
         {/* Metade roxa: some no celular */}
         <div className="hidden flex-col items-center justify-center bg-roxo px-8 py-10 text-white lg:flex [&_a:focus-visible]:outline-white">
@@ -32,7 +32,7 @@ export default function TelaAcesso({ titulo, children }) {
           </Card>
         </main>
       </div>
-      <Rodape novo />
+      <Rodape />
     </div>
   );
 }

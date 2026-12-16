@@ -1,14 +1,11 @@
-/* Base visual (briefing 7). A ordem das camadas faz o Tailwind ganhar do CSS antigo.
-   Sem o "preflight" do Tailwind, para não mudar as telas ainda não refeitas. */
-@layer theme, antigo, base, components, utilities;
+/* Base visual (briefing 7). Sem o "preflight" do Tailwind: o resto é o padrão do navegador. */
+@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "./estilo.css" layer(antigo);
-/* ".container" já existe no CSS antigo: o Tailwind não pode criar outra */
-@source not inline("container");
 
 /* Cores 7.2, modo claro */
 :root {
+  color-scheme: light dark;
   --fundo: #F8FAFC;
   --cartao-cor: #FFFFFF;
   --borda: #E2E8F0;
@@ -66,13 +63,33 @@
 }
 
 @layer base {
-  body { font-family: var(--font-sans); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    color: var(--texto-cor);
+    background: var(--fundo);
+  }
   button, input, select, textarea { font-family: inherit; }
-  /* Telas já refeitas */
-  body:has(.app-novo) { background: var(--fundo); }
+  h1 { line-height: 1.2; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
   /* No celular, o foco não pode ficar escondido atrás das abas */
-  @media (max-width: 1023px) { html:has(.app-novo) { scroll-padding-bottom: 5rem; } }
-  .app-novo, .janela { color-scheme: light dark; }
-  .app-novo :focus-visible, .janela :focus-visible, .menu :focus-visible { outline-color: var(--link); }
-  .app-novo .mensagem.erro, .janela .mensagem.erro { border-left-color: var(--erro); }
+  @media (max-width: 1023px) { html:has(.menu) { scroll-padding-bottom: 5rem; } }
+}
+
+@layer components {
+  /* Aviso com barra do lado. O parágrafo vazio não aparece. */
+  .mensagem { margin: 0; }
+  .mensagem:not(:empty) {
+    margin-top: 12px; padding: 10px 12px; border-left: 6px solid #4F46E5;
+    background: rgba(79, 70, 229, 0.08); border-radius: 4px;
+  }
+  .mensagem.erro { border-left-color: var(--erro); }
+  .mensagem.sucesso { border-left-color: #10B981; background: rgba(16, 185, 129, 0.12); }
+  /* Bolinha com a cor da matéria */
+  .bolinha-cor { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%; }
+  /* Texto só para leitor de tela */
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
