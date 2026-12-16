@@ -229,3 +229,6 @@ __marimo__/
 node_modules/
 .vercel/
 .env.*
+
+# A pasta de apoio do front-end não é a lib/ do Python
+!frontend/src/lib/

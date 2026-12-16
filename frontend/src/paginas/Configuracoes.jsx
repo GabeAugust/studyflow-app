@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import TempoLivre from "../componentes/TempoLivre.jsx";
 import ApagarConta from "../componentes/ApagarConta.jsx";
-import { Link } from "../navegacao.jsx";
-import { lerConta } from "../api.js";
+import { Link, ir } from "../navegacao.jsx";
+import { lerConta, sairDaConta } from "../api.js";
 
 // Tela 6.11
 export default function Configuracoes() {
@@ -13,6 +13,11 @@ export default function Configuracoes() {
       if (r.estado === "ok") setConta({ nome: r.nome, email: r.email });
     });
   }, []);
+
+  async function sair() {
+    await sairDaConta();
+    ir("/", true);
+  }
 
   return (
     <>
@@ -31,6 +36,10 @@ export default function Configuracoes() {
         <p><Link href="/privacidade">Privacidade</Link></p>
         <ApagarConta />
       </section>
+
+      {/* No computador, "Sair" fica na barra lateral */}
+      <button type="button" className="secundario lg:hidden" onClick={sair}>Sair</button>
+      <p className="mt-6 text-center text-sm text-[#475569]">StudyFlow é um projeto criado para fins de estudo.</p>
     </>
   );
 }
