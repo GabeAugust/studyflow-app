@@ -337,6 +337,8 @@ O visual desta tela segue a seção 7.7.
 | Botão de repetir | Repetir metas da semana passada |
 | Lista vazia | Nenhuma meta para esta semana ainda. |
 | Sem matérias | Cadastre uma matéria antes de criar metas. |
+| Botão sem matérias | Ir para matérias |
+| Meta de tempo ainda não cumprida | Sem etiqueta. Mostra só "{feito} de {meta}" e a barra. |
 | Confirmação de apagar | Apagar esta meta? Seus registros de estudo continuam salvos. |
 | Botões da confirmação | Sim, apagar / Cancelar |
 | Salvou | Meta salva. |
