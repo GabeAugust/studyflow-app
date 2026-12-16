@@ -398,7 +398,7 @@ Até a Vercel existir, o QA testa no computador. Depois, testa também na prévi
 | 26 | Endereço do app no compartilhamento | Dev Front | 2 e o projeto da Vercel | pronta | [#26](https://github.com/GabeAugust/studyflow-app/pull/26) |
 | 27 | Teste final e conta de teste do Gabriel | QA | todas | a fazer | — |
 | 28 | Site do teste manda as visitas para o app (repositório antigo) | Dev Front | 27 | a fazer | — |
-| 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | em teste | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
+| 29 | API: minutos da semana no plano de hoje | Dev Back | 21 | pronta | [#27](https://github.com/GabeAugust/studyflow-app/pull/27) |
 | 30 | Visual: base, menu e tela Hoje (o Gabriel aprova a prévia) | Dev Front | 22, 29 | fazendo | — |
 | 31 | Visual: tela Metas | Dev Front | 30 | a fazer | — |
 | 32 | Visual: tela Matérias | Dev Front | 30 | a fazer | — |
@@ -836,10 +836,10 @@ Pronto quando:
 
 Pronto quando:
 
-- [ ] Sem registros, `semana_min` é `0`, em todos os estados (inclusive `sem_materias`).
-- [ ] Com registros de hoje, de segunda desta semana e do domingo passado, só os dois primeiros somam.
-- [ ] Os registros de outra conta não somam.
-- [ ] Os testes que já existiam continuam passando.
+- [x] Sem registros, `semana_min` é `0`, em todos os estados (inclusive `sem_materias`).
+- [x] Com registros de hoje, de segunda desta semana e do domingo passado, só os dois primeiros somam.
+- [x] Os registros de outra conta não somam.
+- [x] Os testes que já existiam continuam passando.
 
 #### 30. Visual: base, menu e tela Hoje
 
