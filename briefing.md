@@ -455,9 +455,9 @@ Texto da página (texto exato):
 >
 > **Quais dados guardamos**
 >
-> - Da sua conta: nome, e-mail e senha. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.
-> - Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo.
-> - Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas.
+> - Da sua conta: nome, e-mail, senha e a data de criação. A senha fica guardada de forma embaralhada, e nem a equipe consegue lê-la.
+> - Do seu uso: matérias, cursos, metas, tempo livre e registros de estudo, cada um com a data em que foi criado.
+> - Um cookie de sessão, que mantém você conectado. Ele não serve para propaganda nem para medir visitas. No servidor, guardamos uma versão embaralhada desse cookie e a data em que ele vence. A sessão dura até 30 dias, ou até você sair.
 > - Quando alguém erra a senha, guardamos por 15 minutos uma versão embaralhada do e-mail digitado. Isso serve só para bloquear quem tenta adivinhar senhas.
 >
 > **Para que usamos**
@@ -473,7 +473,7 @@ Texto da página (texto exato):
 >
 > **Como apagar sua conta**
 >
-> Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora.
+> Entre no app e use o botão "Apagar minha conta". Tudo é apagado na hora, inclusive as sessões.
 >
 > **Lista de espera**
 >
