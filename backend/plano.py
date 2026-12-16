@@ -117,8 +117,11 @@ def calcular_hoje(usuario, hoje):
     materias_pessoa = banco.listar_materias(usuario["id"])
     metas_pessoa = [metas.como_json(l) for l in banco.listar_metas(usuario["id"])]
     livre = banco.ler_tempo_livre(usuario["id"])
-    # Estudo de hoje: dos registros dos últimos 7 dias, só os de hoje.
-    estudado_hoje = sum(r[4] for r in banco.listar_registros(usuario["id"]) if r[5] == hoje.isoformat())
+    # Registros dos últimos 7 dias (só da pessoa, até hoje). A semana inteira cabe nesses 7 dias.
+    ultimos = banco.listar_registros(usuario["id"])
+    estudado_hoje = sum(r[4] for r in ultimos if r[5] == hoje.isoformat())
+    segunda = (hoje - timedelta(days=hoje.weekday())).isoformat()
+    semana_min = sum(r[4] for r in ultimos if r[5] >= segunda)  # de segunda até hoje
 
     i = hoje.weekday()
     livre_dia = None if livre is None else livre[i]
@@ -133,7 +136,7 @@ def calcular_hoje(usuario, hoje):
                for m in metas_pessoa if m["tipo"] == "tarefa" and not m["concluida"]]
     return {"nome": usuario["nome"], "hoje": hoje.isoformat(), "estado": estado,
             "livre_dia": livre_dia, "livre_hoje": livre_hoje, "blocos": blocos, "tarefas": tarefas,
-            "sequencia": calcular_sequencia(usuario["id"], hoje)}
+            "sequencia": calcular_sequencia(usuario["id"], hoje), "semana_min": semana_min}
 
 
 @router.get("/api/hoje")

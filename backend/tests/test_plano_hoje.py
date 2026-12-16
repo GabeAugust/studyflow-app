@@ -89,7 +89,7 @@ class PlanoDeHoje(unittest.TestCase):
         self.assertEqual((r["estado"], r["livre_dia"], r["livre_hoje"]), ("plano", 60, 60))
         self.assertEqual(self.minutos(r), [("Banco de Dados", 60)])
         self.assertEqual([t["materia_nome"] for t in r["tarefas"]], ["Algoritmos"])
-        self.assertEqual(set(r), {"nome", "hoje", "estado", "livre_dia", "livre_hoje", "blocos", "tarefas", "sequencia"})
+        self.assertEqual(set(r), {"nome", "hoje", "estado", "livre_dia", "livre_hoje", "blocos", "tarefas", "sequencia", "semana_min"})
         self.assertEqual(set(r["blocos"][0]), {"meta_id", "materia_id", "materia_nome", "materia_cor", "minutos"})
         self.assertEqual(set(r["tarefas"][0]), {"meta_id", "materia_id", "descricao", "materia_nome", "materia_cor"})
         self.assertEqual(r["hoje"], HOJE)
@@ -208,6 +208,40 @@ class PlanoDeHoje(unittest.TestCase):
         r = self.hoje(b)
         self.assertEqual((r["estado"], r["livre_dia"], r["blocos"], r["tarefas"], r["sequencia"]),
                          ("sem_materias", None, [], [], 0))
+
+    # --- semana_min (tarefa 29). Sem o estado tempo_usado, que só existe com registro hoje. ---
+    def test_19_semana_min_zero_sem_registros(self):
+        c = api.nova_conta()
+        vistos = []
+
+        def conferir():
+            r = self.hoje(c)
+            self.assertEqual(r["semana_min"], 0)
+            vistos.append(r["estado"])
+
+        conferir()
+        bd = self.materia(c, "BD")
+        conferir()
+        tarefa = self.meta_tarefa(c, bd)
+        conferir()
+        self.tempo_livre(c, TL120)
+        conferir()
+        self.tempo_livre(c, [0] * 7)
+        conferir()
+        s, _, _ = api.pedir("PATCH", "/api/metas/%d/concluida" % tarefa, {"concluida": True}, c)
+        self.assertEqual(s, 200)
+        conferir()
+        self.assertEqual(vistos, ["sem_materias", "sem_metas", "sem_tempo_livre", "plano", "folga", "todas_cumpridas"])
+
+    def test_20_semana_min_soma_so_a_semana_e_o_dono(self):
+        a, b = api.nova_conta(), api.nova_conta()
+        bd, redes = self.materia(a, "BD"), self.materia(b, "Redes")
+        self.registrar(bd, HOJE, 25)
+        self.registrar(bd, ANTES, 70)          # segunda desta semana
+        self.registrar(bd, "2026-12-13", 40)   # domingo passado: não soma
+        self.registrar(redes, HOJE, 300)       # outra conta
+        self.assertEqual(self.hoje(a)["semana_min"], 95)
+        self.assertEqual(self.hoje(b)["semana_min"], 300)
 
     def test_18_funcao_pura(self):
         meta = {"id": 1, "materia_id": 1, "materia_nome": "A", "materia_cor": "azul", "alvo_min": 60, "feito_min": 0}
